@@ -1,19 +1,25 @@
-# Conceptual Roadmap
+# Proposed Implementation Roadmap
 
-| Milestone | Scope | Proposed exit gate |
-|---|---|---|
-| H0 — Foundation | Identity, principles, requirements, risks, decisions, English documentation | Founder review and explicitly recorded open items |
-| H1 — Core | Persistent project, controlled tools, planning, skills, memory, permissions | Reviewed tests for core contracts and safety boundaries |
-| H2 — Photovoltaics | End-to-end rooftop PV engineering specialization | Traceable, reviewed calculations and consistent artifacts |
-| H3 — Integrated validation | Reference benchmarks, failure injection, independent audits | Predefined acceptance criteria and human review |
-| H4 — Ecosystem consolidation | More capable supervised autonomy, reviewed learning, community pathways | Robust governance and evidence-based capability evaluation |
-| H5 — Expansion | Additional electrical engineering specialization | Demonstrated core reuse without major redesign |
+**Status:** provisional sequencing under DT-001–DT-010. No schedule, effort, budget, stack, or implementation authorization is implied. Each milestone needs a bounded founder-approved scope and exit review.
 
-## Current state
-H0 documentation has been established but awaits final founder review. No H1–H5 functionality is claimed.
+AI is present from the first usable functional milestone (DT-003, DT-007), but is constrained to interpretation, planning, explanation and authorized orchestration. Deterministic computation and validation remain independently usable without an LLM. The steps below are complete vertical capabilities, not a mandate to build every conceptual module first.
 
-## Before coding
-Codex should examine the requirements and decision log, identify contradictions, propose technology options with costs and risks, define an incremental technical architecture, propose testable acceptance thresholds, and obtain explicit authorization for implementation. Do not interpret this roadmap as a scheduling commitment.
+| Milestone | User-visible and engineering capability | Main dependencies | Security and validation gates | Proposed exit evidence and founder gate |
+|---|---|---|---|---|
+| **M0 — Technical foundation** | Approved contracts, stack, local execution model, threat model, reference and synthetic benchmark specification. | DT-001–DT-010, audit of standards/data rights, cost/hardware assumptions. | Threat model; dependency policy; approval categories; predefined acceptance criteria. | Consolidated design and decision register. Founder approves stack, scope, data policy and implementation budget before code. |
+| **M1 — Persistent AI-assisted project intake** | Create/resume local project; enter objective and structured scope; AI proposes interpretation, missing inputs and a plan; user reviews/edits. | Project/revision contract, local persistence, one provider adapter or reviewed local route, typed AI response. | No tool execution beyond approved reads; private data defaults; project/session separation; prompt injection tests; user approval states. | Revision survives restart; conversation cannot silently alter authoritative facts; AI fails safely. Founder approves specific provider/data-egress choice. |
+| **M2 — Deterministic assessment foundation** | Import synthetic demand/resource series; validate units/times; calculate scoped generation/energy balance; show provenance, quality findings and uncertainty. | Data contracts, PV calculation boundary, approved methodology/model complexity, independent reference. | V1–V4 evidence; adverse data cases; no regulatory/design claim; no unreviewed external tools. | Reproducible outputs and quantity-specific tolerances approved before benchmark. Founder approves PV case and model inputs. |
+| **M3 — Controlled integrated agent** | Agent selects among allowlisted assessment operations, requests approval where required, invokes computation, explains returned results and unresolved issues. | Tool contracts, authorization service, approval binding, audit record, independent verification. | Deny-by-default, forged/stale approval tests, sandbox and resource boundaries, data egress controls, tool failure handling. | Every operation maps to action, parameters, scope and revision; agent cannot make calculation truth or approval decisions. Founder approves autonomy categories. |
+| **M4 — Dependency invalidation and traceable report** | Change an input; display affected artifacts as outdated; selectively recompute/revalidate; generate report linked to evidence; resume project. | Dependency graph, artifact lifecycle, export/reporting, migration and backup/restore. | Invalidation, approval invalidation, integrity, export/privacy and cross-project tests. | No stale result presented current; report reconciles with revision. Founder approves lifecycle statuses and report claims. |
+| **M5 — First complete demonstration review** | Integrated bounded photovoltaic energy assessment using synthetic cases and optionally reviewed licensed references. | M0–M4, accessible UI, accepted benchmark, operations documentation. | V1–V4 as applicable; V5 only if verified jurisdictional rules are added; security review and risk acceptance. | Preapproved acceptance thresholds, independent review evidence, known limitations and demo decision. Founder accepts/rejects demonstration; this is not certification. |
+| **M6 — Progressive specialization and collaboration** | Additional PV design capabilities, regulatory packs, other electrical specializations, multi-user collaboration, or specialist agents as justified. | Demonstrated core reuse, verified sources, legal/privacy review, multi-user identity and tenant model. | Expanded threat model, V5/V6 validation, governance and operating budget. | Separate decision/approval per capability; no automatic transition to high autonomy. |
 
-## Pending resources
-No timeframe, effort estimate, cloud budget, model quota, infrastructure provider, or detailed implementation stack has been approved. The long-term level-4 autonomy goal does not imply that a first release should operate at that level.
+Milestone scope, design recommendation, implementation dependency, test approach, proposed exit evidence and founder decision gate are elaborated in [`TECHNICAL_DESIGN.md`](TECHNICAL_DESIGN.md).
+
+## Dependency order and critical path
+
+M0 is a gate. M1 and computational-method research may proceed in parallel at design level, but a functional milestone must include AI early. M2 needs a frozen calculation boundary and independent reference before thresholds can be approved. M3 depends on M1/M2 contracts and tested authorization. M4 depends on stable revision and artifact identities. M5 is a review gate over integrated evidence, not a promise of completion date. Any major privacy, licensing, safety, or budget uncertainty can block the affected capability without blocking unrelated documentation work.
+
+## Explicit exclusions from the first demonstration proposal
+
+Unless separately approved, do not include storage, export limitation, detailed roof geometry/layout, electrical equipment sizing, protection/grounding, normative compliance conclusions, financial evaluation, real equipment operation, real customer benchmarks, multi-user cloud hosting, or autonomous external publication. Exact scope remains a founder decision.

@@ -1,52 +1,63 @@
 # Photovoltaic Engineering — First Specialization
 
-**Approved:** photovoltaic engineering is the first specialization. **Proposed demonstration scope:** grid-connected commercial/industrial rooftop PV for self-consumption, without storage. Confirm project type, jurisdiction, limits, and acceptance criteria before implementation.
+**Approved:** photovoltaic engineering is ElectriForge's first specialization (DC-002, DT-003).
+**Proposed demonstration:** a grid-connected rooftop commercial/industrial self-consumption energy assessment without storage. This detailed project type is not approved; scope, jurisdiction, model level and acceptance criteria require founder review.
 
-## Candidate skills
-| ID | Engineering skill | Main output and control |
+## First demonstration boundary proposal
+
+Start with synchronized demand and PV AC generation (or the lowest model level approved after method comparison) and calculate import/export/self-consumption by interval. Include AI-assisted objective interpretation, data quality, uncertainty, method planning, tool coordination and traceable explanation from the first functional milestone. Keep calculations deterministic and independently verifiable.
+
+Do not imply roof geometry/layout, module or inverter selection, string design, conductor sizing, protection/grounding, regulatory compliance, storage, export limitation or financial performance in the first assessment unless separately scoped and approved. `REF-PV-001` remains restricted and non-executable until its documented permission and review gates are met.
+
+## Candidate engineering skills (not implemented or validated)
+
+| ID | Procedure | Principal outputs / controls |
 |---|---|---|
-| PV-001 | Demand characterization | Load profile and coverage/quality assessment |
-| PV-002 | Time-series processing | Alignment, timezone, missing-versus-zero handling |
-| PV-003 | Solar resource | Source, plane, units, resolution, and uncertainty |
-| PV-004 | Orientation assessment | Azimuth, tilt, conventions, and consequences |
-| PV-005 | Roof geometry | Usable area, obstacles, safety and access constraints |
-| PV-006 | Module layout | Reproducible count, spacing, exclusion zones |
-| PV-007 | Datasheet analysis | Versioned module/equipment electrical parameters |
+| PV-001 | Demand characterization | Load profile, coverage and data quality |
+| PV-002 | Time-series processing | Alignment, time zone, interval semantics, missing-vs-zero findings |
+| PV-003 | Solar resource characterization | Source, plane, units, resolution and uncertainty |
+| PV-004 | Orientation assessment | Azimuth/tilt conventions and consequences |
+| PV-005 | Roof geometry | Usable area, obstacles, access and safety constraints |
+| PV-006 | Module layout | Reproducible count, spacing and exclusion zones |
+| PV-007 | Datasheet analysis | Versioned equipment parameters and source |
 | PV-008 | Inverter selection | Electrical and operational compatibility |
-| PV-009 | PV string configuration | Voltage/current checks at expected extremes |
-| PV-010 | Energy simulation | Documented AC energy estimates and losses |
-| PV-011 | Energy balance | Self-consumption, imports, exports, and coverage |
-| PV-012 | Conductors | Ampacity, voltage drop, temperature and installation conditions |
-| PV-013 | Protection and grounding | Applicable protection, bonding, and standards checks |
-| PV-014 | Financial analysis | Cash flows, NPV, IRR, payback, assumptions, scenarios |
-| PV-015 | Multi-criteria comparison | Feasible alternatives, priorities, sensitivity |
-| PV-016 | Independent audit | Consistency, reproducibility, evidence, open issues |
+| PV-009 | PV string configuration | Voltage/current checks under specified conditions |
+| PV-010 | Energy simulation | Documented AC estimate, model and losses |
+| PV-011 | Energy balance | Self-consumption, imports, exports and distinct ratios |
+| PV-012 | Conductors | Ampacity, voltage drop, temperature and installation assumptions |
+| PV-013 | Protection and grounding | Applicable reviewed protection and grounding checks |
+| PV-014 | Financial analysis | Cash flows, NPV, IRR, payback and scenarios |
+| PV-015 | Multi-criteria comparison | Feasible alternatives, priorities and sensitivity |
+| PV-016 | Independent audit | Consistency, reproducibility, evidence and open issues |
 
-These skills are proposed procedures, not validated or implemented functionality.
+Each skill should eventually have a stable ID/version, objective, typed required inputs/units, preconditions, method, allowed tools, restrictions, outputs, validation requirements, sources, authorization requirements and limitations. Procedure texts do not establish validated competence.
 
-## Simplified energy-balance invariant
-For synchronized intervals with AC generation G and load demand D, expressed as non-negative kWh across the same energy boundary, and **without storage or curtailment**:
+## Energy balance definitions
 
-- Self-consumption A = min(G, D)
-- Export X = max(G - D, 0)
-- Import I = max(D - G, 0)
-- Check: G = A + X, and D = A + I
+For aligned intervals with nonnegative AC generation `G` and demand `D` expressed as energy on the same boundary, without storage, curtailment or export constraints:
 
-Across a series:
-- Demand coverage = sum(A) / sum(D).
-- Relative PV generation = sum(G) / sum(D).
-- PV self-consumption ratio = sum(A) / sum(G).
+- Self-consumption `A = min(G, D)`.
+- Export `X = max(G - D, 0)`.
+- Import `I = max(D - G, 0)`.
+- Invariant: `G = A + X` and `D = A + I` per interval and in sum.
+- **Demand coverage / self-sufficiency ratio:** `sum(A) / sum(D)`.
+- **PV self-consumption ratio:** `sum(A) / sum(G)`.
+- **Generation-to-demand ratio:** `sum(G) / sum(D)`.
 
-Where a denominator is zero, the ratio is undefined. Do not apply these relations unchanged to battery operation, export limits, time-aggregation artifacts, multiple metering boundaries, or curtailed generation. Matching annual totals alone is not enough; the balance must be evaluated on aligned time intervals.
+These are distinct quantities. Each ratio is undefined when its denominator is zero. Annual totals alone may conceal interval mismatch. Do not apply the equations unchanged to batteries, curtailment, export caps, mismatched meter boundaries or interval aggregation artifacts.
 
-## Simulation and electrical design constraints
-Document irradiance transposition to the array plane, temperature, shading, availability, clipping, electrical and inverter losses, and uncertainty according to the approved scope. Never treat missing observations as measured zero. Never confuse W and Wh.
+## Scientific methodology candidates
 
-Use actual equipment documentation, local environmental conditions, and applicable electrical standards when assessing PV strings, conductors, protection, grounding, interconnection, and safety distances. A rule of thumb is never a substitute for a reviewed final design.
+Choose complexity according to the question and reference evidence:
 
-## Required outputs
-Engineering calculation report; supported drawings and equipment specifications; time series, reproducible scripts and data provenance; energy and economic analysis; alternative comparison; decisions and assumptions log; independent validation report; human approval record.
+1. **Balance-only:** supplied AC generation series plus demand; validates balance and data pipeline, but does not model PV yield.
+2. **Energy estimate:** irradiance/resource, plane-of-array conversion where needed, module temperature, DC/AC conversion and declared losses; produces an estimate conditional on the input resource and assumptions.
+3. **Expanded simulation:** shading, availability, inverter efficiency/clipping and selected electrical constraints, with appropriate input/source quality.
 
-Changing a module, inverter, layout, tariff, or source dataset must trigger a dependency review and possible recomputation.
+The first demonstration's method level remains open. Potential scientific library candidate: `pvlib-python`; its presence does not settle model selection, input quality or independent validation. Compare selected methods against independent analytical and software references. Record algorithm, package/software versions, model parameters, units, time resolution, uncertainty and limitations.
 
-See the privacy-preserving [reference case plan](../benchmarks/REFERENCE_PV_001.md).
+Time-series requirements: define sample start/end and timezone; align intervals; convert power to energy using interval duration and documented integration assumptions; preserve daylight-saving/source-time semantics; reject or explicitly handle missing, duplicate and irregular samples. Missing data is not measured zero. Do not sum kW values as kWh without integration.
+
+## Evidence and scope limitation
+
+Use the validation framework in `../VALIDATION.md`. V1–V3 are mandatory for a bounded energy assessment; V4 applies within the selected physical energy model; V5 is not claimed without verified applicable rules; V6 is limited to consistency of the assessment's inputs, calculations, decisions and report. A numerical output is not professional design approval.

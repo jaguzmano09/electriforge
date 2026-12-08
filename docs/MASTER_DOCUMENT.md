@@ -1,64 +1,62 @@
-# ElectriForge — Master Conceptual Document
+# ElectriForge — Master Conceptual and Technical Design
 
-**Version:** 1.2, English conceptual foundation. **State:** founder review; no implementation or verified benchmark.
+**Version:** 1.3 — conceptual foundation and proposed technical design.
+**Status:** DT-001 through DT-010 approved on 2026-12-08; technology selection and implementation remain unapproved. No implemented product, executed benchmark, regulatory assessment, or professional validation is claimed.
 
-## 1. Identity and motivation
-ElectriForge is an open ecosystem of intelligence applied to electrical engineering. Its name combines electrical engineering with the idea of forging: researching, designing, building, checking, and improving engineering solutions. It is not intended to be merely a chatbot that produces plausible technical text.
+## 1. Identity and purpose
 
-The motivating experience comes from iterative photovoltaic engineering: incomplete inputs, changing equipment, coupled calculations, multiple design alternatives, and deliverables that must remain consistent. These lessons inform the vision but are not independently verified benchmark results.
+ElectriForge is an open-source ecosystem of intelligence applied to electrical engineering. It combines AI-assisted reasoning with scientific knowledge, reusable engineering skills, deterministic computation, external tools, persistent projects, independent validation, and human supervision. It is not merely a chatbot, a calculator collection, an LLM wrapper, a PV simulator, or a static knowledge repository.
 
-## 2. Mission and vision
-**Mission:** make capable electrical engineering workflows more accessible through open tools, critical reasoning, transparent assumptions, reproducible computations, and human oversight.
+**Brand:** ElectriForge. **Descriptor:** Open Engineering Intelligence. **Motto:** Built on knowledge. Forged through discovery.
 
-**Vision:** a sustainable, extensible ecosystem of agents, engineering skills, deterministic engines, validated knowledge, and project workspaces, progressively supported by an open community.
+## 2. Vision and scope
 
-## 3. Users and scope
-Potential users include students, professional engineers, researchers, educators, organizations, and developers. Academic, professional, and research operating modes have been proposed but are not approved features. Nothing in the platform removes the need for licensed professional judgment where required.
+The long-term aim is to support engineering project lifecycles for engineers, students, researchers, educators, technical professionals, and organizations. Electrical engineering is the initial domain; photovoltaic engineering is the first specialization, not the boundary of the ecosystem. Future candidate areas include power systems, substations, protection, installations, grounding, power quality, storage, transients, machines, control, automation, and energy markets.
 
-The initial discipline is electrical engineering. The first specialization is photovoltaic engineering; future candidates include power systems, substations, protection, storage, grounding, installations, and power quality.
+The motivating PV experience informs the problem space, but private project materials are not validated public evidence or authorized benchmark inputs.
 
-## 4. Agency and human oversight
-The approved role is a **critical engineering collaborator**. It should challenge contradictions and unsafe assumptions, recommend alternatives, explain computations, and disclose uncertainty.
+## 3. Approved technical design baseline
 
-The approved long-term autonomy **goal** is internally described as level 4, supervised semiautonomy; the level is not an external industry standard. Early releases may have substantially less autonomy. Human approval is mandatory for critical assumptions, material scope changes, final design selections, safety decisions, publication, spending, and any physical action.
+The founder-approved baseline is DT-001–DT-010 in the [decision register](DECISIONS.md): local-first and web-ready; Colombia-first regulatory structure; AI-assisted PV energy assessment first; hybrid progressive benchmarking; persistent project-centered state; supervised dependency invalidation and recomputation; progressive provider-independent AI; selective technology reuse with an independent engineering core; evolutionary modular monolith with hexagonal architecture; and security/privacy by design with defense in depth.
 
-## 5. Methodology
-Engineering workflows are **dynamic and supervised** rather than fixed linear checklists. A project may include scoping, characterization, feasibility, conceptual design, basic design, detailed design, economic evaluation, verification, documentation, and closure. The agent can adapt order and revisit phases without bypassing mandatory safety, normative, or approval gates.
+These decisions do not select a language, framework, model, provider, database, UI, hosting service, numerical tolerance, or final PV scope. They also do not authorize implementation. Earlier conceptual decisions remain in the history and are interpreted through DT-001–DT-010 where relevant.
 
-Every engineering activity should capture: input values and provenance; units; assumptions; methods and tool versions; calculation artifacts; alternatives; validation evidence; unresolved risks; decisions; and approval status.
+## 4. Engineering intelligence and human responsibility
 
-## 6. Core concepts
-**Project:** persistent goals, requirements, data, alternatives, decisions, calculations, dependencies, approvals, and deliverables. Using a project as the fundamental work unit is a proposal to ratify.
+The principal agent should progressively support the cycle **Understand -> Plan -> Execute -> Verify -> Reflect -> Adapt -> Document**. Initially, specialist capabilities may be logical roles invoked by an application-controlled workflow; independent agents or distributed orchestration require demonstrated value. The system should challenge contradictions, surface uncertainty, explain evidence, and decline unsupported or unsafe conclusions.
 
-**Agent:** plans, delegates, reasons, and coordinates within authority.
+Autonomy is supervised and progressive. Proposed authorization categories are: Category I, routine reversible operations within approved scope; Category II, operations within explicit constraints and budgets; Category III, critical engineering decisions, sensitive data transfers, external consequential actions, installations, publication, or other high-impact operations requiring human approval. Approval must bind to an action, parameters, scope, and project revision. Execution approval does not approve engineering design. The model is not the enforcement mechanism.
 
-**Skill:** versioned, reusable engineering procedure with contracts and validation.
+ElectriForge does not certify engineering, sign on behalf of a professional, or control real electrical equipment by default.
 
-**Tool:** executable capability with declared permissions, input/output schema, errors, and traceable executions.
+## 5. Engineering concepts and knowledge
 
-**Knowledge:** versioned scientific, technical, and normative foundations, clearly separated from private project memory.
+An **agent** reasons and coordinates authorized actions; a **skill** is a versioned reusable procedure; a **tool** executes a declared capability; **knowledge** provides traceable scientific, technical, or regulatory foundations; a **project** stores authoritative engineering context and results. Full definitions are in the [glossary](GLOSSARY.md).
 
-A changing input must invalidate affected downstream results or produce a documented reason why those results remain valid.
+The project is the fundamental unit of execution. Conversation history is supporting context, not authoritative engineering state. General foundations, specialized knowledge, private project information, individual experience, and reviewed collective knowledge remain separate. Private project lessons never become shared rules automatically.
 
-## 7. Conceptual architecture
-An **approved hierarchical hybrid architecture** has one project-level coordinating agent and task-specific engineering specialists. It combines AI reasoning with deterministic calculation, explicit project memory, controlled tools, human approvals, and independent verification. A specialist is a logical role, not necessarily a separate process or model. See [architecture](ARCHITECTURE.md).
+## 6. Proposed architecture
 
-## 8. Learning and governance
-**Supervised hybrid learning** is approved. Distinguish universal scientific foundations, specialization knowledge, private project records, personal experience, and reviewed shared knowledge. Project-specific lessons must never automatically become universal rules. Proposed improvements require privacy checks, experimentation, validation, human review, versioning, and the possibility of rollback. See [governance](GOVERNANCE.md).
+The proposed design is an evolutionary modular monolith with hexagonal boundaries. Its domain and deterministic computation remain independent from presentation, persistence, external providers, and tools. Application use cases enforce project revision checks, authorization, and human approvals. Typed ports make local and future remote adapters replaceable without introducing distributed services prematurely. See the [technical architecture proposal](ARCHITECTURE.md).
 
-## 9. Initial photovoltaic demonstration
-The proposed first reference workflow is a grid-connected rooftop commercial or industrial self-consumption project without storage. Its final scope remains to be approved. It should cover consumption, resource assessment, geometry, layout, components, energy simulation, electrical dimensioning, grid exchange, economics, alternatives, documentation, and evidence-based review. See [photovoltaic specialization](specializations/PHOTOVOLTAIC.md).
+Project revisions, provenance, assumptions, calculations, dependencies, approvals, validation records, and artifacts are authoritative. AI sessions may be stored separately as private supporting records. Input origin, calculation method, consistency/quality, and validation state should be represented as separate dimensions; existing terms are preserved pending a detailed data-contract decision.
 
-## 10. Quality, safety, and responsibility
-Verify input data, mathematical reasoning, software behavior, physical plausibility, applicable standards, and cross-document coherence. Treat external information as untrusted. Protect credentials and private engineering data; isolate execution; require human review of critical decisions. The platform does not certify, commission, or operate electrical facilities by default. See [validation](VALIDATION.md) and [security](SECURITY.md).
+## 7. First photovoltaic demonstration
 
-## 11. Open ecosystem and economics
-The approved license for original software is **Apache-2.0**. Initially, the ecosystem aims to be free of ElectriForge subscription charges; external computational, hosting, model, or data costs must be disclosed and cannot be assumed to be zero. Future business models require a new explicit decision. Open-source software does not mean open user projects or unrestricted redistribution of standards.
+Approved DT-003 requires an AI-assisted photovoltaic **energy assessment** that interprets objectives, characterizes demand and solar resource, assesses input quality and uncertainty, plans a method, invokes deterministic simulation and energy balance calculations, supports independent checks, documents evidence, and keeps a human in the loop.
 
-## 12. Implementation boundary
-A centralized repository and future implementation through Codex are approved. This version is documentation only. Technical stack, infrastructure, computational budget, security threat model, precise acceptance thresholds, and deployment model remain undecided. Codex should first inspect, critique, and propose the technical architecture; implementation requires a separate instruction.
+The proposed initial boundary is a synchronized, grid-connected PV/load energy balance without storage, clipping/export constraints, or electrical design. Whether this is the founder-approved project type, dataset format, model complexity, and report scope remains open. Detailed layout, electrical dimensioning, regulatory assessment, and economic analysis are progressive extensions. The private REF-PV-001 case is not an authorized executable public benchmark. See [PV specialization](specializations/PHOTOVOLTAIC.md) and [benchmark plan](benchmarks/REFERENCE_PV_001.md).
 
-## 13. Status and next gates
-The conceptual foundation awaits founder review. A safe implementation transition requires: documented decisions, English-only repository files, correct software license, scoped requirements, privacy-aware reference data, technical architecture proposal, risk review, and explicit authorization. See [decisions](DECISIONS.md), [requirements](REQUIREMENTS.md), [roadmap](ROADMAP.md), [brand](BRAND.md), and [glossary](GLOSSARY.md).
+## 8. Validation, safety, and privacy
 
-This document is a planning source of truth, **not** a claim of functioning software, completed simulation, formal compliance assessment, or professional validation.
+Use six evidence levels: data, mathematics, computation, physical plausibility, applicable standards, and integrated engineering consistency. A numerical solver run, software test, second LLM answer, or matching annual total is not by itself independent engineering validation. Acceptance thresholds are to be agreed before evaluation. See [validation](VALIDATION.md).
+
+Security and privacy apply from the start: private by default, least privilege, deny-by-default tool access, explicit data egress, project isolation, protected credentials, defense in depth, safe failure, traceability, user-controlled data access/export/deletion, telemetry off by default, and consent for collective learning. External agents, providers, plugins, and sandboxes are not the sole security boundary. Colombian privacy/legal requirements and professional responsibility need qualified review before public operation. See [security](SECURITY.md).
+
+## 9. Open source, economics, governance, and brand
+
+Apache License 2.0 applies to original software. It does not grant redistribution rights to standards, third-party software, datasets, project information, or ElectriForge trademarks. The original documentation license remains undecided. Free access is an aim, not a claim that local computation, APIs, storage, hosting, or maintenance cost nothing. See [governance](GOVERNANCE.md) and [brand](BRAND.md).
+
+## 10. Implementation boundary and next gates
+
+This repository remains in technical design. The [roadmap](ROADMAP.md) proposes complete functional milestones, and the [technical design evaluation](TECHNICAL_DESIGN.md) compares candidate technologies and records evidence. Schedule, effort, budget, stack, providers, model/hardware targets, and acceptance thresholds are unresolved. Implementation requires separate explicit founder authorization. Documentation consolidation does not constitute that authorization.
