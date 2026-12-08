@@ -1,0 +1,21 @@
+# Glossary
+
+- **Agent:** system that reasons, plans, delegates, and coordinates authorized actions.
+- **Coordinating agent:** project-level agent responsible for maintaining scope and delegating specialist tasks.
+- **Specialist:** bounded delegated engineering role; not necessarily a separate AI model.
+- **Engineering skill:** reusable, versioned procedure with inputs, outputs, constraints, and verification.
+- **Tool:** executable capability for calculation, retrieval, transformation, or visualization.
+- **Knowledge:** traceable scientific, technical, or normative foundation with explicit applicability.
+- **Project:** persistent collection of objectives, inputs, assumptions, decisions, computations, and deliverables.
+- **Benchmark:** reproducible reference case with known data rights, inputs, and comparison criteria.
+- **Validation:** evidence-based assessment against defined criteria; not automatically certification.
+- **Traceability:** links among sources, assumptions, requirements, computations, decisions, tests, and deliverables.
+- **Provenance:** origin and permissible use of an input or knowledge claim.
+- **Uncertainty:** limitations or estimation range associated with data, methods, and conclusions.
+- **Level 4 autonomy:** an internal target for supervised semiautonomous behavior, not a formal external standard.
+- **PV:** photovoltaic.
+- **kWp:** nameplate DC peak power under specified module test conditions.
+- **kWh:** unit of energy; distinct from instantaneous power in kW.
+- **Self-consumption:** generated energy consumed inside an explicitly defined project boundary.
+- **Export:** energy supplied across the declared grid interconnection boundary.
+- **Engineering approval gate:** decision that must be authorized by a qualified human before proceeding.
