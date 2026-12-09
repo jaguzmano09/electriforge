@@ -12,7 +12,10 @@
 - **Traceability:** links among sources, assumptions, requirements, computations, decisions, tests, and deliverables.
 - **Provenance:** origin and permissible use of an input or knowledge claim.
 - **Uncertainty:** limitations or estimation range associated with data, methods, and conclusions.
-- **Level 4 autonomy:** an internal target for supervised semiautonomous behavior, not a formal external standard.
+- **DC-004 Level 4 autonomy goal:** the historical long-term concept for supervised semiautonomous behavior; not a formal external standard or permission level.
+- **L1–L4 authorization levels:** DI-009 operational risk categories. L1 is authorized low-risk autonomy; L2 is supervised reversible execution; L3 requires explicit human approval; L4 is prohibited in the initial phase. These are distinct from the DC-004 autonomy aspiration.
+- **B1–B7 benchmark categories:** DI-008 categories for unit, scientific, tool, agent, project, adversarial, and generalization evaluation.
+- **Engineering project management:** transversal planning, monitoring, change, risk, resource, decision, and acceptance-evidence capability; not limited to task listing.
 - **PV:** photovoltaic.
 - **kWp:** nameplate DC peak power under specified module test conditions.
 - **kWh:** unit of energy; distinct from instantaneous power in kW.

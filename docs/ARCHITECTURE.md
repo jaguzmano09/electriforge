@@ -10,6 +10,8 @@
 - Enforce security and approval policy outside the model (DT-010).
 - Use logical specialist roles first; add independent agents only after a measured need (DT-007).
 - Keep photovoltaic details in a specialization module, not the shared project kernel.
+- Treat engineering project management as a cross-cutting application capability that owns plans, requirements, dependencies, risks, decisions, evidence and progress; it is not merely a task list.
+- Keep M0 delivery management for ElectriForge itself separate from future project-management records managed by the product.
 
 ## Proposed component view
 
@@ -49,6 +51,7 @@ No dynamic plugin system is required initially. Prefer explicit registration of 
 |---|---|---|---|---|
 | Engineering domain | Project, revision, scope, assumptions, artifact and lifecycle concepts; no I/O | Domain value types and invariants only | Reject invalid transitions; no secrets or external side effects | Unit and property tests; specialization-specific aggregates only when necessary |
 | Application use cases | Create/resume project; ingest dataset; request assessment; approve; recalculate; export | Domain + outbound ports | Validate authorization and revision before effects; typed errors | Use-case tests with fake ports; add use cases, not service processes |
+| Engineering project management | Objectives, requirements, constraints, WBS/activities, dependencies, risks/issues, decisions, resource/budget, progress, change control and acceptance evidence | Application use cases + project domain/persistence ports | Agent may draft/track/forecast but cannot silently baseline scope, approve design, assign authority or mark acceptance | Plan/dependency/resource consistency tests; compare agent proposals to authorized baseline; report evidence not code volume |
 | Project lifecycle/persistence | Revisioned authoritative state, transaction boundary, migrations | Persistence port implemented by local adapter | Project isolation, integrity checks, safe migration/backup | Repository contract tests; swap adapter later |
 | AI orchestration | Interpret, plan, request structured tool operations, explain outputs | Application ports + provider-neutral model interface | Treat responses as untrusted; schema-validate; no direct shell/db | Recorded/mock model tests and provider contract tests |
 | AI provider adapters | Translate provider requests/responses and capabilities | Provider interface; external SDK/API only | Data egress consent; credential isolation; timeouts/rate limits | Adapter contract tests; add provider by implementation of interface |
@@ -58,7 +61,7 @@ No dynamic plugin system is required initially. Prefer explicit registration of 
 | Validation | V1–V6 evidence, independent methods, status and findings | Calculation results and reference criteria | A failed/blocked check prevents relevant validated state | Independent reference, seeded faults, adversarial cases |
 | Regulatory knowledge | Jurisdiction, source citation, edition, date, applicability, permitted excerpt/reference | Knowledge port and reviewer workflow | Copyright/provenance controls; unresolved conflicts block affected conclusion | Source/provenance checks; jurisdiction packs added only after review |
 | Tool registry/execution | Allowlisted typed operations, capabilities, schemas, limits, execution record | Application gateway and approved adapters | OS isolation and authorization are external enforcement layers; deny by default | Contract and adversarial permission tests; no generic shell tool |
-| Authorization/approval | Category I–III policy, decision, approver, exact action/parameters/scope/project revision | Application use cases; independent of LLM | Invalid/expired/revision-mismatched approval denied | Positive/negative authorization matrix and bypass tests |
+| Authorization/approval | Approved L1–L4 direction; decision, approver, exact action/parameters/scope/project revision | Application use cases; independent of LLM | L4 denied; invalid/expired/revision-mismatched approval denied | Positive/negative authorization matrix and bypass tests |
 | Artifact/provenance | Input/output hashes, source, versions, execution environment, links, export | Artifact port; project lifecycle | Access control, retention, safe paths and export | Integrity, isolation, restore and traceability tests |
 | Presentation | Accessible project views, plan/approval/results status | Application APIs only | Session authorization, CSRF/auth when remotely exposed | Keyboard/screen-reader and responsive acceptance later |
 | PV specialization | Demand/resource characterization, PV simulation and energy balance contracts | Shared domain, skills, computation and validation ports | No unsupported compliance, storage, or final design claim | Synthetic PV contract and independent benchmark cases |

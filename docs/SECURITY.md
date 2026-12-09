@@ -45,7 +45,9 @@ Codex development permissions are not ElectriForge product-agent permissions. Ac
 
 ## Authorization model
 
-Category I covers routine, reversible actions within approved project scope. Category II allows only actions within explicit limits, capabilities, budgets and preapproved criteria. Category III requires human approval for critical engineering choices, high-impact data transfer, infrastructure/spending, publication, final design decisions, or other consequential actions. Exact policy and examples require founder approval.
+DI-009 approves a four-level operational direction. **L1** covers specifically authorized low-risk autonomous actions. **L2** covers supervised, bounded and reversible operations. **L3** requires explicit human approval for critical/consequential operations. **L4** is prohibited in the initial phase. Concrete operation mappings, approver roles, and implementation controls require design and acceptance before enabling any action. The model cannot grant permissions or alter the level.
+
+The initial-phase L4 prohibition includes physical control of real electrical infrastructure, professional certification/signature, agent self-authorization, unrestricted arbitrary shell/filesystem/network access, unreviewed external publication, and any action that would exceed the USD 0 budget. This list reinforces existing policy; any later change requires a founder decision and new risk review.
 
 Every approval records actor, timestamp, project revision, action identifier, canonical parameters, scope, purpose, decision, expiry and relevant evidence. Any material parameter/revision change invalidates the approval. A user approving execution does not approve the engineering result. Safety-critical contradiction or compliance failure blocks the affected operation pending qualified review.
 

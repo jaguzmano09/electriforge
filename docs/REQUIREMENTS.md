@@ -1,6 +1,6 @@
 # Preliminary Requirements and Traceability
 
-These are proposed implementation requirements under approved DT-001–DT-010. They are not implemented capabilities. Priority **M** denotes needed for the first coherent demonstration; **E** denotes later evolution. Exact criteria and tolerances remain subject to pre-evaluation approval.
+These are proposed product requirements under approved DT-001–DT-010 and DI-001–DI-012. They are not implemented capabilities. Priority **M** denotes needed for the first coherent demonstration; **E** denotes later evolution. Exact criteria and tolerances remain subject to pre-evaluation approval. M0 management requirements follow the product requirements.
 
 | ID | Priority | Requirement | Decision trace | Proposed acceptance evidence |
 |---|---|---|---|---|
@@ -16,6 +16,9 @@ These are proposed implementation requirements under approved DT-001–DT-010. T
 | FR-10 | M | Demonstrate bounded photovoltaic energy assessment using authorized synthetic or independently licensed data. | DT-003, DT-004 | Reviewed case reruns; REF-PV-001 is excluded until permission and validation gates pass. |
 | FR-11 | E | Delegate bounded work to specialist roles or agents only when justified. | DT-007 | Compare with single-agent baseline; validate returned work and maintain authority boundaries. |
 | FR-12 | E | Promote project experience into shared knowledge only after abstraction, rights/privacy review, validation and human approval. | DT-005, DT-010 | Provenance and consent trail; private inputs absent from shared artifact. |
+| FR-13 | M1 | Help the user establish and maintain project objectives, scope, requirements, constraints, deliverables, decisions and plans as versioned project state. | DT-005, DI-005, DI-006, DI-012 | User can review/change a proposed baseline; revision history records changes; chat is not the sole record. |
+| FR-14 | E | Provide transversal engineering project-management assistance for WBS, dependency schedule, risks/issues, resources/budget, change control, progress, evidence and lessons learned. | DI-005, DI-010, DI-012 | Traceable status/forecast based on accepted work and recorded effort; unknown capacity remains unknown; agent suggestions do not authorize changes. |
+| FR-15 | E | Manage professional-tool operations and their engineering artifacts as project activities with version, provenance, permission, validation and recovery records. | DT-005, DT-008, DI-007, DI-009 | Artifact and tool history links to project revision, approved action and independent inspection evidence. |
 | NFR-01 | M | Enforce least-privilege local tool execution, project isolation and secure failure. | DT-001, DT-010 | Adversarial permission, traversal, symlink, cross-project and resource-bound tests. |
 | NFR-02 | M | Keep projects private by default and control transfer, retention, export and deletion. | DT-001, DT-005, DT-010 | Data-flow and lifecycle tests; no external transmission absent explicit policy. |
 | NFR-03 | M | Reproduce results for pinned inputs, algorithms and execution environment to approved criteria. | DT-004, DT-006 | Repeatability and provenance comparison. |
@@ -25,6 +28,22 @@ These are proposed implementation requirements under approved DT-001–DT-010. T
 | NFR-07 | M | Provide accessible workflows, with later quantitative target selected before UI acceptance. | DT-009, DT-010 | Keyboard, screen reader, contrast and WCAG target checks once chosen. |
 | NFR-08 | E | Replace AI providers through explicit provider interfaces without silently assuming behavioral equivalence. | DT-001, DT-007 | Provider substitution and capability/failure comparison. |
 | NFR-09 | M | Preserve project revision, audit event and artifact integrity across backup/restore. | DT-005, DT-010 | Recovery and integrity checks. |
+
+## M0 project management requirements
+
+| ID | Priority | Requirement | Decision trace | M0 acceptance evidence |
+|---|---|---|---|---|
+| PM-01 | M0 | Maintain a charter and scope baseline with sponsor, authority, constraints, deliverables, exclusions and change control. | DI-010, DI-012 | `docs/project-management/PROJECT_CHARTER.md`, `SCOPE_BASELINE.md` |
+| PM-02 | M0 | Maintain a hierarchical deliverable-oriented WBS with stable IDs, relationships, deliverables, acceptance, priority, status, dependencies, owner/effort fields and risk. | DI-012 | `WORK_BREAKDOWN_STRUCTURE.md`; unknown fields explicitly `TBD`; M0 decomposed, later milestones rolling-wave |
+| PM-03 | M0 | Maintain dependency-based master schedule and report planned, actual and forecast dates/effort separately. | DI-012 | `MASTER_SCHEDULE.md`; no fabricated dates or capacity assumptions |
+| PM-04 | M0 | Report current milestone, work-package status, evidence, risks/blockers, resource/budget use and next authorized actions after each session. | DI-010, DI-012 | `PROJECT_STATUS.md` updated at session close |
+| PM-05 | M0 | Trace decisions and requirements through work packages, designs, verification evidence and acceptance. | DT-004, DT-005, DI-008, DI-012 | `REQUIREMENTS_TRACEABILITY.md` and references in WBS |
+| PM-06 | M0 | Record risks, issues, decisions, changes, resource limits, costs and lessons without duplicating authoritative design details. | DI-010–DI-012 | Registers linked from PM index; actual spend remains at or below USD 0 |
+| PM-07 | M0 | Require founder acceptance of M0 evidence and separate authorization before M1–M7. | DI-012 | M0 acceptance checklist/status; no later milestone functionality before gate |
+
+## Cross-cutting project controls
+
+Engineering project management is a transversal product capability, not simply a task list. Future user-project requirements shall cover scope, objectives, requirements, constraints, plans, activities, dependencies, decisions, risks, resources, approvals, artifacts, validation, history, reporting and recovery. The current M0 records manage ElectriForge's own development and do not assert those product capabilities are implemented. See [`project-management/README.md`](project-management/README.md).
 
 ## Requirement traceability
 

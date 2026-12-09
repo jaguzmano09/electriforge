@@ -1,7 +1,7 @@
 # ElectriForge — Master Conceptual and Technical Design
 
 **Version:** 1.3 — conceptual foundation and proposed technical design.
-**Status:** DT-001 through DT-010 approved on 2026-12-08; technology selection and implementation remain unapproved. No implemented product, executed benchmark, regulatory assessment, or professional validation is claimed.
+**Status:** DT-001–DT-010 and DI-001–DI-012 approved on 2026-12-08; M0 authorized, M1–M7 not authorized. No implemented product, executed benchmark, regulatory assessment, or professional validation is claimed.
 
 ## 1. Identity and purpose
 
@@ -17,15 +17,15 @@ The motivating PV experience informs the problem space, but private project mate
 
 ## 3. Approved technical design baseline
 
-The founder-approved baseline is DT-001–DT-010 in the [decision register](DECISIONS.md): local-first and web-ready; Colombia-first regulatory structure; AI-assisted PV energy assessment first; hybrid progressive benchmarking; persistent project-centered state; supervised dependency invalidation and recomputation; progressive provider-independent AI; selective technology reuse with an independent engineering core; evolutionary modular monolith with hexagonal architecture; and security/privacy by design with defense in depth.
+The founder-approved baseline includes DT-001–DT-010 and DI-001–DI-012 in the [decision register](DECISIONS.md). Implementation directions now include Python-first development, selected scientific ecosystem, application-controlled AI, USD 0 initial budget, SQLite/local artifacts, a local browser workspace, project management, integrated PV assessment and professional tool evolution, B1–B7 benchmarking, L1–L4 authorization, Codex-assisted quality workflows, Apache-2.0 code licensing/privacy, and milestone-based delivery. M0 is authorized; M1–M7 require later approval.
 
-These decisions do not select a language, framework, model, provider, database, UI, hosting service, numerical tolerance, or final PV scope. They also do not authorize implementation. Earlier conceptual decisions remain in the history and are interpreted through DT-001–DT-010 where relevant.
+The decisions establish directions, not exact package versions, frontend framework, model/provider, database schema, host, professional application, numerical tolerance or final PV scope. The zero-dollar cap is binding; no paid service is allowed. Earlier conceptual decisions remain in history and yield to the approved technical and implementation baseline where applicable.
 
 ## 4. Engineering intelligence and human responsibility
 
 The principal agent should progressively support the cycle **Understand -> Plan -> Execute -> Verify -> Reflect -> Adapt -> Document**. Initially, specialist capabilities may be logical roles invoked by an application-controlled workflow; independent agents or distributed orchestration require demonstrated value. The system should challenge contradictions, surface uncertainty, explain evidence, and decline unsupported or unsafe conclusions.
 
-Autonomy is supervised and progressive. Proposed authorization categories are: Category I, routine reversible operations within approved scope; Category II, operations within explicit constraints and budgets; Category III, critical engineering decisions, sensitive data transfers, external consequential actions, installations, publication, or other high-impact operations requiring human approval. Approval must bind to an action, parameters, scope, and project revision. Execution approval does not approve engineering design. The model is not the enforcement mechanism.
+Autonomy is supervised and progressive. DI-009 approves L1 authorized low-risk autonomous operations, L2 supervised reversible operations, L3 critical actions requiring explicit human approval, and L4 operations prohibited in the initial phase. Concrete operation mappings remain to be designed. Approval must bind to action, parameters, scope and project revision. Execution approval does not approve engineering design. The model is not the enforcement mechanism.
 
 ElectriForge does not certify engineering, sign on behalf of a professional, or control real electrical equipment by default.
 
@@ -33,7 +33,7 @@ ElectriForge does not certify engineering, sign on behalf of a professional, or 
 
 An **agent** reasons and coordinates authorized actions; a **skill** is a versioned reusable procedure; a **tool** executes a declared capability; **knowledge** provides traceable scientific, technical, or regulatory foundations; a **project** stores authoritative engineering context and results. Full definitions are in the [glossary](GLOSSARY.md).
 
-The project is the fundamental unit of execution. Conversation history is supporting context, not authoritative engineering state. General foundations, specialized knowledge, private project information, individual experience, and reviewed collective knowledge remain separate. Private project lessons never become shared rules automatically.
+The project is the fundamental unit of execution and its management is a transversal intelligence capability: planning scope, requirements, work packages, dependencies, risks, decisions, resources, change, progress and acceptance evidence. Conversation history is supporting context, not authoritative engineering state. General foundations, specialized knowledge, private project information, individual experience, and reviewed collective knowledge remain separate. Private project lessons never become shared rules automatically.
 
 ## 6. Proposed architecture
 
@@ -45,7 +45,7 @@ Project revisions, provenance, assumptions, calculations, dependencies, approval
 
 Approved DT-003 requires an AI-assisted photovoltaic **energy assessment** that interprets objectives, characterizes demand and solar resource, assesses input quality and uncertainty, plans a method, invokes deterministic simulation and energy balance calculations, supports independent checks, documents evidence, and keeps a human in the loop.
 
-The proposed initial boundary is a synchronized, grid-connected PV/load energy balance without storage, clipping/export constraints, or electrical design. Whether this is the founder-approved project type, dataset format, model complexity, and report scope remains open. Detailed layout, electrical dimensioning, regulatory assessment, and economic analysis are progressive extensions. The private REF-PV-001 case is not an authorized executable public benchmark. See [PV specialization](specializations/PHOTOVOLTAIC.md) and [benchmark plan](benchmarks/REFERENCE_PV_001.md).
+The approved high-level project direction is a grid-connected photovoltaic energy assessment without storage (DI-007). A minimal synchronized PV/load balance is a proposed starting method, not a complete method decision. Metering boundary, clipping/export assumptions, input format, model complexity, jurisdictional claims and report scope remain open. Detailed layout, electrical dimensioning, regulatory assessment and economic analysis are progressive extensions. The private REF-PV-001 case is not an authorized executable public benchmark. See [PV specialization](specializations/PHOTOVOLTAIC.md) and [benchmark plan](benchmarks/REFERENCE_PV_001.md).
 
 ## 8. Validation, safety, and privacy
 
@@ -57,6 +57,6 @@ Security and privacy apply from the start: private by default, least privilege, 
 
 Apache License 2.0 applies to original software. It does not grant redistribution rights to standards, third-party software, datasets, project information, or ElectriForge trademarks. The original documentation license remains undecided. Free access is an aim, not a claim that local computation, APIs, storage, hosting, or maintenance cost nothing. See [governance](GOVERNANCE.md) and [brand](BRAND.md).
 
-## 10. Implementation boundary and next gates
+## 10. Project management and implementation boundary
 
-This repository remains in technical design. The [roadmap](ROADMAP.md) proposes complete functional milestones, and the [technical design evaluation](TECHNICAL_DESIGN.md) compares candidate technologies and records evidence. Schedule, effort, budget, stack, providers, model/hardware targets, and acceptance thresholds are unresolved. Implementation requires separate explicit founder authorization. Documentation consolidation does not constitute that authorization.
+The project is in M0. The [roadmap](ROADMAP.md) and [project-management records](project-management/README.md) define scope, WBS, dependency-based sequencing, risks, requirements traceability and session status. M0 documentation and non-executing local configuration are authorized; M1 workspace and all later functionality are not. No dates or effort estimates are invented while founder availability is unknown. The [technical design evaluation](TECHNICAL_DESIGN.md) compares candidates; selected packages, provider, hardware, detailed PV boundary and thresholds remain open. No spend is authorized. Documentation or M0 preparation does not authorize M1.

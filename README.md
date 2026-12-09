@@ -5,13 +5,13 @@
 
 ElectriForge is an open-source ecosystem of intelligence applied to electrical engineering. Its approved direction combines AI-assisted reasoning, scientific knowledge, reusable engineering skills, deterministic computation, external tools, persistent engineering projects, independent validation, and human supervision.
 
-> **Status:** conceptual foundation and proposed technical design only. No application implementation, certified engineering product, completed benchmark, or deployment is claimed. Implementation has not been authorized.
+> **Status:** conceptual foundation and proposed technical design, with M0 — Technical Foundation authorized. No application implementation, certified engineering product, completed benchmark, or deployment is claimed. M1–M7 remain unauthorized.
 
 ## Approved technical baseline
 
-Founder-approved decisions DT-001 through DT-010 establish a local-first, web-ready architecture; Colombia-first regulatory structure; AI-assisted photovoltaic energy assessment as the first functional demonstration; hybrid progressive benchmarking; persistent project-centered state; supervised dependency management; progressive provider-independent AI; selective external technology reuse; an evolutionary modular monolith with hexagonal architecture; and security/privacy by design. See the [decision register](docs/DECISIONS.md).
+Founder-approved decisions DT-001 through DT-010 establish the technical baseline. Decisions DI-001 through DI-012 establish the Python-first direction, zero-spend constraint, SQLite/local artifact direction, browser workspace, project management, validation, authorization, licensing, and milestone gates. See the [decision register](docs/DECISIONS.md) and [project-management records](docs/project-management/README.md).
 
-No programming language, framework, model provider, database, frontend, hosting platform, detailed PV demonstration scope, or quantitative acceptance threshold has been selected. The baseline is not authorization to implement.
+Python, SQLite/local artifact storage, and a local browser workspace are approved architectural directions; exact versions, dependencies, AI provider/model, frontend framework, hosting, detailed PV scope, and quantitative acceptance thresholds remain open. M0 is authorized; M1–M7 require separate approval.
 
 ## Project scope
 
@@ -26,6 +26,7 @@ Photovoltaics is the first specialization, not the final boundary. Future specia
 - [Security and privacy proposal](docs/SECURITY.md)
 - [Validation and benchmark proposal](docs/VALIDATION.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Project management and M0 status](docs/project-management/README.md)
 - [Photovoltaic specialization](docs/specializations/PHOTOVOLTAIC.md)
 - [REF-PV-001 restricted-input benchmark plan](docs/benchmarks/REFERENCE_PV_001.md)
 - [Contributor guidance](CONTRIBUTING.md)

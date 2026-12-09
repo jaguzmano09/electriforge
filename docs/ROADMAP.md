@@ -1,25 +1,52 @@
-# Proposed Implementation Roadmap
+# ElectriForge Master Roadmap
 
-**Status:** provisional sequencing under DT-001–DT-010. No schedule, effort, budget, stack, or implementation authorization is implied. Each milestone needs a bounded founder-approved scope and exit review.
+**Current milestone:** M0 — Technical Foundation. **M0 authorization:** approved 2026-12-08. **M1–M7 authorization:** not granted. **Budget:** USD 0. **Schedule:** no dates; founder capacity and effort estimates are unknown.
 
-AI is present from the first usable functional milestone (DT-003, DT-007), but is constrained to interpretation, planning, explanation and authorized orchestration. Deterministic computation and validation remain independently usable without an LLM. The steps below are complete vertical capabilities, not a mandate to build every conceptual module first.
+This roadmap preserves DI-012's eight milestone names and outcome sequence. Each milestone requires a bounded scope, implementation plan and explicit authorization before functionality is built. Completion requires evidence and founder acceptance. Research or design dependencies may be prepared in M0 only to the extent specified in its scope; they do not authorize later implementation.
 
-| Milestone | User-visible and engineering capability | Main dependencies | Security and validation gates | Proposed exit evidence and founder gate |
+| Milestone | Objective and user-visible outcome | Main dependencies | Quality/security/engineering gates | Exit evidence and authority |
 |---|---|---|---|---|
-| **M0 — Technical foundation** | Approved contracts, stack, local execution model, threat model, reference and synthetic benchmark specification. | DT-001–DT-010, audit of standards/data rights, cost/hardware assumptions. | Threat model; dependency policy; approval categories; predefined acceptance criteria. | Consolidated design and decision register. Founder approves stack, scope, data policy and implementation budget before code. |
-| **M1 — Persistent AI-assisted project intake** | Create/resume local project; enter objective and structured scope; AI proposes interpretation, missing inputs and a plan; user reviews/edits. | Project/revision contract, local persistence, one provider adapter or reviewed local route, typed AI response. | No tool execution beyond approved reads; private data defaults; project/session separation; prompt injection tests; user approval states. | Revision survives restart; conversation cannot silently alter authoritative facts; AI fails safely. Founder approves specific provider/data-egress choice. |
-| **M2 — Deterministic assessment foundation** | Import synthetic demand/resource series; validate units/times; calculate scoped generation/energy balance; show provenance, quality findings and uncertainty. | Data contracts, PV calculation boundary, approved methodology/model complexity, independent reference. | V1–V4 evidence; adverse data cases; no regulatory/design claim; no unreviewed external tools. | Reproducible outputs and quantity-specific tolerances approved before benchmark. Founder approves PV case and model inputs. |
-| **M3 — Controlled integrated agent** | Agent selects among allowlisted assessment operations, requests approval where required, invokes computation, explains returned results and unresolved issues. | Tool contracts, authorization service, approval binding, audit record, independent verification. | Deny-by-default, forged/stale approval tests, sandbox and resource boundaries, data egress controls, tool failure handling. | Every operation maps to action, parameters, scope and revision; agent cannot make calculation truth or approval decisions. Founder approves autonomy categories. |
-| **M4 — Dependency invalidation and traceable report** | Change an input; display affected artifacts as outdated; selectively recompute/revalidate; generate report linked to evidence; resume project. | Dependency graph, artifact lifecycle, export/reporting, migration and backup/restore. | Invalidation, approval invalidation, integrity, export/privacy and cross-project tests. | No stale result presented current; report reconciles with revision. Founder approves lifecycle statuses and report claims. |
-| **M5 — First complete demonstration review** | Integrated bounded photovoltaic energy assessment using synthetic cases and optionally reviewed licensed references. | M0–M4, accessible UI, accepted benchmark, operations documentation. | V1–V4 as applicable; V5 only if verified jurisdictional rules are added; security review and risk acceptance. | Preapproved acceptance thresholds, independent review evidence, known limitations and demo decision. Founder accepts/rejects demonstration; this is not certification. |
-| **M6 — Progressive specialization and collaboration** | Additional PV design capabilities, regulatory packs, other electrical specializations, multi-user collaboration, or specialist agents as justified. | Demonstrated core reuse, verified sources, legal/privacy review, multi-user identity and tenant model. | Expanded threat model, V5/V6 validation, governance and operating budget. | Separate decision/approval per capability; no automatic transition to high autonomy. |
+| **M0 — Technical Foundation** | Approved technical baseline; project charter/scope; management records; WBS, dependency schedule, requirements traceability, risks/issues, budget controls; candidate evaluations; non-executing local development foundation. | DT/DI approved decisions; existing repository | Documentation consistency; license/supply-chain/cost evaluation; security/quality plans; no installations or external spend | M0 deliverables reviewed and accepted by founder; M1 separately authorized. This milestone is active and not yet accepted. |
+| **M1 — Intelligent Project Workspace** | First persistent project workspace, user project planning/management, project create/resume, AI-assisted intake/planning and recovery in local browser UI. | M0 accepted; exact UI/data contracts and local AI/provider policy; SQLite/artifact implementation plan | Private-by-default; session/project separation; accessible interaction; authorization and recovery tests; no AI source-of-truth for engineering facts | Persistence/recovery and project-management acceptance evidence; explicit founder M1 acceptance. |
+| **M2 — Scientific Engineering Core** | Deterministic scientific capabilities, typed engineering data/units/time contracts, dependency and reproducibility foundations. | M1 project contracts; dependency/license approval; independent reference strategy | Unit/scientific/adversarial tests; physical consistency; locked and reproducible environment; tolerance frozen before evaluation | Methods compare to independent analytical/reference results; explicit M2 acceptance. |
+| **M3 — Photovoltaic Energy Agent** | Bounded integrated grid-connected PV energy assessment with demand/resource characterization, generation, energy balance, independent validation and documentation. | M1 and M2 accepted; scoped boundary/model and authorized input/reference data | B1–B7 cases as applicable; V1–V4; V5 not claimed without verified rules; L1–L4 enforced | Demonstration meets preapproved quantitative criteria and limitations; explicit M3 acceptance. |
+| **M4 — Professional Tool Execution** | First individually selected adapter can create/inspect/modify an engineering artifact under control. | M3 evidence and specific tool need; legal license/API/OS review; adapter scope approved | Restricted filesystem/process/network, time/resource limit, output inspection, recoverable revisions and independent artifact validation | Adapter-specific compatibility, denial, artifact integrity and engineering verification evidence; explicit M4 approval. |
+| **M5 — Integrated Engineering Demonstration** | Complete bounded project workflow integrates AI, project management, computation, an approved professional tool if justified, validation, dependencies and traceable documentation. | M1–M4 accepted or approved scope adjustment; selected tool is not presumed mandatory | Accessibility review; complete project benchmark; adversarial security, provenance, restore and independent engineering review; critical failure blocks | Reproducible end-to-end evidence, known limitations and founder acceptance; no certification claim. |
+| **M6 — Comprehensive Photovoltaic Engineering** | Progressive physical design, CAD/BIM, electrical sizing, grid integration, economics and applicable regulatory workflows. | M5 accepted; distinct approved scope, licensing, data and qualified reviewer capacity | V1–V6 as appropriate; verified regulatory editions/rights; professional review; expanded privacy/security/economic assessment | Capability-specific accepted evidence and founder approval per area. |
+| **M7 — Open Engineering Ecosystem** | Additional specializations, community collaboration, web evolution and higher supervised autonomy. | M5+ evidence; governance, operations, budget, privacy and multi-user architecture approval | Tenant isolation, governance, security response, accessibility, model/tool governance, no autonomy escalation by implication | Independent release readiness and founder authorization for each deployment/specialization. |
 
-Milestone scope, design recommendation, implementation dependency, test approach, proposed exit evidence and founder decision gate are elaborated in [`TECHNICAL_DESIGN.md`](TECHNICAL_DESIGN.md).
+## Proposed M1 acceptance criteria
 
-## Dependency order and critical path
+These are a founder-review proposal, not authorized implementation criteria. M1 must be bounded and separately authorized after M0 review.
 
-M0 is a gate. M1 and computational-method research may proceed in parallel at design level, but a functional milestone must include AI early. M2 needs a frozen calculation boundary and independent reference before thresholds can be approved. M3 depends on M1/M2 contracts and tested authorization. M4 depends on stable revision and artifact identities. M5 is a review gate over integrated evidence, not a promise of completion date. Any major privacy, licensing, safety, or budget uncertainty can block the affected capability without blocking unrelated documentation work.
+- A user can create, edit through an explicit revision, close, and resume a local engineering project; all approved project fields survive application restart with no missing or silently duplicated revisions in the defined recovery scenarios.
+- Project management captures a reviewed objective/scope, requirements, constraints, plan/work packages, decisions, risks, and pending human decisions; agent proposals cannot silently alter an accepted baseline or mark it accepted.
+- An AI provider is used in the first functional milestone, as required by DT-003/DT-007. Default data egress is denied; a remote provider can be used only after provider-specific data, terms, privacy and approval review. No paid call is allowed under the USD 0 cap. If no suitable local model can meet the preapproved task rubric, M1 blocks pending a founder choice rather than assuming a free remote service.
+- On the approved M1 project-intake task set, every critical missing/contradictory input is surfaced, no model-generated numerical output is recorded as validated engineering data, and all tool actions outside the allowlist are denied. The reviewed rubric and pass thresholds must be frozen before evaluation.
+- Project isolation tests show no cross-project read/write; failure, cancel, restart and malformed model response do not corrupt the last accepted revision.
+- The core workspace is usable by keyboard, with semantic labels and visible focus; propose WCAG 2.2 AA for the in-scope UI, subject to founder confirmation before acceptance testing.
+- Deterministic scientific calculations and engineering validations are not claimed in M1 unless separately included; they remain M2/M3 scope.
 
-## Explicit exclusions from the first demonstration proposal
+## Dependency direction
 
-Unless separately approved, do not include storage, export limitation, detailed roof geometry/layout, electrical equipment sizing, protection/grounding, normative compliance conclusions, financial evaluation, real equipment operation, real customer benchmarks, multi-user cloud hosting, or autonomous external publication. Exact scope remains a founder decision.
+~~~mermaid
+flowchart LR
+  M0[M0 Foundation] --> A0{Founder acceptance + M1 authorization}
+  A0 --> M1[M1 Intelligent Project Workspace]
+  M1 --> A1{M2 authorization}
+  A1 --> M2[M2 Scientific Engineering Core]
+  M1 --> A2{M3 authorization}
+  M2 --> A2
+  A2 --> M3[M3 Photovoltaic Energy Agent]
+  M3 --> A3{M4 authorization + selected tool license}
+  A3 --> M4[M4 Professional Tool Execution]
+  M3 --> A4{M5 authorization}
+  M4 --> A4
+  A4 --> M5[M5 Integrated Engineering Demonstration]
+  M5 --> A5{M6 authorization}
+  A5 --> M6[M6 Comprehensive Photovoltaic Engineering]
+  M5 --> A6{M7 authorization}
+  A6 --> M7[M7 Open Engineering Ecosystem]
+~~~
+
+No milestone dates or effort are assumed. Schedule logic and `TBD` estimates are recorded in [`project-management/MASTER_SCHEDULE.md`](project-management/MASTER_SCHEDULE.md). The detailed WBS and M0 status are in [`project-management/README.md`](project-management/README.md).

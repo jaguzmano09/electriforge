@@ -1,7 +1,7 @@
 # Photovoltaic Engineering — First Specialization
 
 **Approved:** photovoltaic engineering is ElectriForge's first specialization (DC-002, DT-003).
-**Proposed demonstration:** a grid-connected rooftop commercial/industrial self-consumption energy assessment without storage. This detailed project type is not approved; scope, jurisdiction, model level and acceptance criteria require founder review.
+**Approved initial project direction (DI-007):** integrated grid-connected photovoltaic energy assessment without storage. The rooftop/commercial-industrial user segment is not specified. Exact metering boundary, input format, model level, jurisdictional claims and acceptance criteria still require design/review; implementation is not authorized before M3 approval.
 
 ## First demonstration boundary proposal
 

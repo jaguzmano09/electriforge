@@ -1,6 +1,6 @@
 # Decision Register
 
-This register distinguishes founder-approved decisions from historical decisions, proposals, and unresolved questions. The ten technical decisions below were explicitly approved by the founder on 2026-12-08 and form the current technical design baseline. Approval establishes direction, not implementation authorization or a technology selection.
+This register distinguishes founder-approved decisions from historical decisions, proposals, and unresolved questions. DT-001–DT-010 and DI-001–DI-012 were explicitly approved by the founder on 2026-12-08. The implementation decisions authorize M0 only; M1–M7 remain unauthorized. An approved direction does not automatically approve a specific package, version, model, service, implementation detail, or spend.
 
 ## Approved technical decisions
 
@@ -16,6 +16,23 @@ This register distinguishes founder-approved decisions from historical decisions
 | DT-008 | Approved | Selectively reuse suitable scientific libraries, application APIs, documented CLIs, and controlled adapters while retaining authority over project state, calculations, dependencies, validation, regulatory knowledge, security, authorization, and approvals. | Evaluate suitability, security, privacy, licensing, maintenance, dependencies, costs, reproducibility, and integration. Keep external components replaceable where practical. |
 | DT-009 | Approved | Evolutionary modular monolith with hexagonal architecture, explicit versioned contracts, dependency inversion, testable modules, and domain independence from infrastructure. | Use OOP where suitable and pure/immutable numerical methods where they improve reproducibility. No microservices, distributed infrastructure, or dynamic plugins without demonstrated justification. |
 | DT-010 | Approved | Security and privacy by design/default with least privilege, zero implicit trust, defense in depth, secure failure, data minimization, oversight, traceability, and accountability. | Private by default; controlled tools and credentials; project isolation; prompt-injection defenses; explicit approvals; optional telemetry off by default; user-controlled data rights; consent for collective learning. External frameworks/prompts/providers/plugins are never the sole security boundary. |
+
+## Approved implementation decisions
+
+| ID | Status | Decision | Consequences and traceability |
+|---|---|---|---|
+| DI-001 | Approved | Python is the primary implementation language; additional languages require measurable justification. Use OOP where useful, composition, explicit contracts, typing, and modular boundaries. | Python version, packaging backend and source layout remain M0 selections. |
+| DI-002 | Approved | Establish a broad scientific ecosystem from the beginning by evaluating NumPy, SciPy, pandas, SymPy, Pint, Pydantic, Matplotlib, Plotly, NetworkX, pvlib, pandapower, PyPSA, Pyomo, CVXPY, statsmodels, Shapely, and pyproj. | Candidate list only. Add only dependencies justified by an approved capability and screened for license, maintenance, compatibility, supply chain, and cost. |
+| DI-003 | Approved | Use hybrid AI orchestration controlled by ElectriForge; selectively reuse frameworks/SDKs when justified. | ElectriForge retains authority over state, permissions, calculations, tools, validation, approvals, dependencies, and security. |
+| DI-004 | Approved | Hybrid accessible AI with initial monetary budget USD 0; prioritize local/open resources and authorized free services. | No paid service, quota circumvention, or assumption of permanent free tiers. Hardware and resource costs still exist. Engineering core works without AI. |
+| DI-005 | Approved | Local-first persistence using SQLite and local artifact storage as initial architectural direction, replaceable behind ports with future PostgreSQL evolution. Engineering project management is a transversal intelligence capability. | Preserve requirements, constraints, activities, decisions, calculations, artifacts, dependencies, approvals, risks, validation evidence, and history. No database package/service installed or provisioned by this decision. |
+| DI-006 | Approved | Build a modular local browser-based engineering workspace integrating agent interaction, project management, scientific visualization, calculations, artifacts, approvals, validation, and documentation progressively. | Responsive/accessibility requirements; presentation remains independent of engineering core. Framework and implementation remain milestone-gated. |
+| DI-007 | Approved | First integrated PV energy-assessment project and progressive ability to create, inspect, modify, validate, and manage artifacts in professional engineering software. | AutoCAD, Revit, FreeCAD, LibreCAD, IfcOpenShell, Bonsai, MATLAB, GNU Octave, PowerFactory, OpenDSS, MATPOWER, ATPDraw, QGIS, KiCad, LibreOffice, Excel and LaTeX are candidates, not mandatory dependencies. Prefer native APIs/SDKs, documented CLIs and structured files. Proprietary apps remain optional and require legitimate user licenses. |
+| DI-008 | Approved | Use seven benchmark categories: B1 Unit, B2 Scientific, B3 Tool, B4 Agent, B5 Project, B6 Adversarial, B7 Generalization. | Independent references and preapproved quantitative tolerances. Critical engineering, security, privacy or authorization failure blocks that capability regardless of aggregate score. |
+| DI-009 | Approved | Risk-based supervised autonomy with L1 authorized low-risk autonomous, L2 supervised reversible, L3 explicit approval for critical operations, L4 prohibited in initial phase. | Model cannot grant permissions. Approval binds action, parameters, scope and project revision. Prefer reversible changes. Concrete operation mapping needs threat-model design. |
+| DI-010 | Approved | Codex is principal development collaborator; use incremental requirements, tests, scientific/security validation, reproducible environments, documentation, dependency governance and improvement. | Codex development skills are separate from ElectriForge engineering skills. Tool/skill installation still requires separate permission. |
+| DI-011 | Approved | Apache-2.0 source licensing; private-by-default project data, telemetry off by default, authorized collective learning, respect third-party rights, progressive Colombia-first legal readiness. | Original documentation license remains open; no legal compliance/certification claim without qualified evaluation. |
+| DI-012 | Approved | Use incremental functional milestones and supervised acceptance; ElectriForge development itself is managed as an engineering project. | M0 is authorized. M1–M7 require subsequent founder authorization. |
 
 ## Historical conceptual decisions
 
@@ -52,19 +69,24 @@ The earlier DC register below preserves history. Where a former decision could b
 
 **Language note:** DC-026 expressly requires English repository documentation. English identifiers, comments, commits, issues, and pull requests are the established repository convention in `AGENTS.md`; the product may support multiple languages.
 
-## Proposed technical choices (not approved)
+## Proposed concrete technical choices (not approved)
 
-The architecture and technology reports may recommend a Python-centered deterministic computation core, SQLite for an initial local persistence adapter, a local browser UI, typed tool contracts, an explicit state machine, and provider adapters. These remain proposals until founder approval. Any specific package, framework, model, vendor, schema, implementation status, or quantitative threshold must be recorded separately before adoption.
+Python, SQLite/local artifacts and a local browser workspace have approved direction under DI-001, DI-005 and DI-006. Specific Python versions, package set, packaging/lock tool, UI framework, provider/model, schemas and numerical thresholds remain proposals until selected and recorded. The technical evaluation report is a candidate comparison, not evidence of installed/tested capabilities.
+
+## Authorization state
+
+M0 is authorized as of 2026-12-08. M1 through M7 are not authorized. Installing dependencies or skills, using AI providers/services, remote GitHub operations, committing/pushing, expenditure, and implementation of later milestones need separate explicit authorization as specified in `AGENTS.md` and `docs/project-management/`.
 
 ## Open decisions and investigations
 
-- Exact first-demonstration project type, system boundary, inputs, and deliverable scope.
+- Detailed first-demonstration metering/system boundary, data contract, input sources, chosen model complexity, deliverables, and quantitative acceptance criteria (the high-level grid-connected, no-storage direction is approved by DI-007).
 - Specific Colombian and international normative editions, permitted reference access, and rules requiring qualified legal/engineering review.
-- Technology stack, local model/hardware targets, provider policy, persistence details, UI, and execution isolation mechanism.
+- Exact Python compatibility range, dependency/package manager/toolchain versions, local model/hardware targets, provider/data-egress policy, persistence schema/backup details, browser framework, and execution isolation mechanism.
 - Quantified accuracy, physical plausibility, reproducibility, security, accessibility, and cost acceptance criteria.
 - Privacy retention, consent, data export/deletion, incident response, external transfer, and multi-user access policies.
 - Documentation-specific license, trademark policy, public release policy, maintainer roles, contribution agreement, appeals, and knowledge promotion controls.
-- Authorization boundaries for Categories I–III and review responsibilities for safety-relevant actions.
+- Concrete operation mapping for L1–L4 and review responsibilities for safety-relevant actions.
+- Product project-management record schema, planning-agent responsibilities, allowed baseline updates, forecasting methods, and authority boundaries.
 - Status of public security reports and exact revisions for candidate third-party agent runtimes before any experiment.
 
 ## Register management

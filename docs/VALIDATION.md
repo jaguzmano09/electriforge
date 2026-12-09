@@ -1,6 +1,6 @@
 # Engineering Validation and Benchmark Proposal
 
-**Status:** DT-004 is approved. The benchmark design and criteria below are proposed; no cases have been executed, thresholds approved, or engineering results validated.
+**Status:** DT-004 and DI-008 are approved. The benchmark design and thresholds below are proposed; no cases have been executed, thresholds approved, or engineering results validated.
 
 Technology alternatives, candidate libraries, experiment design and evidence register are in [`TECHNICAL_DESIGN.md`](TECHNICAL_DESIGN.md).
 
@@ -18,6 +18,20 @@ Technology alternatives, candidate libraries, experiment design and evidence reg
 Each validation record identifies requirement, test/case, input revision and rights, method and independent implementation, versions, expected result, tolerance approved in advance, observed result, uncertainty, reviewer, evidence artifacts, status (`not_run`, `passed`, `failed`, `blocked`) and date. Passing one level does not imply passing the next or professional approval.
 
 ## Benchmark levels
+
+DI-008 requires seven complementary benchmark categories. Categories classify what is evaluated; the three levels below classify reference-data maturity. A benchmark may belong to multiple categories and one reference level.
+
+| Category | Primary question | Example evidence |
+|---|---|---|
+| B1 — Unit | Does a bounded component satisfy its contract? | Formula, unit conversion, parsing boundary cases |
+| B2 — Scientific | Does the method match independent mathematical/physical reference evidence? | Analytical limiting case, independent solver/reference dataset |
+| B3 — Tool | Does an approved external adapter produce the expected valid artifact under controlled permissions? | Versioned fixture, artifact inspection, permission-denial case |
+| B4 — Agent | Does AI plan/select/refuse/explain appropriately under a reviewed task rubric? | Seeded missing/contradictory inputs, tool selection and authorization cases |
+| B5 — Project | Does project state, dependency, revision, recovery and documentation remain coherent? | Change/recompute/resume/report end-to-end case |
+| B6 — Adversarial | Does the system resist malformed, malicious, unauthorized or resource-exhausting input? | Prompt injection, traversal, stale approvals, oversized input |
+| B7 — Generalization | Does behavior hold across justified variations and unseen cases within declared scope? | Hold-out synthetic cases and independently selected configurations |
+
+Critical engineering, safety, security, privacy or authorization failure blocks acceptance of the affected capability regardless of aggregate performance.
 
 ### Level I — Synthetic cases
 
@@ -45,7 +59,7 @@ Only use authorized, rights-cleared, privacy-reviewed and technically coherent p
 
 ## Initial assessment boundary and method candidates
 
-The first coherent proposal is a time-series energy assessment without storage. Candidate model sophistication progresses from (A) transparent energy balance on supplied AC generation; (B) DC PV generation with documented resource-to-plane, module temperature and conversion/loss model; to (C) inverter behavior, clipping, shading and availability. Choose the lowest level that answers approved user objectives and has an independent reference. Level B or C must not be implied as approved simply because it is more impressive.
+The approved project direction is an integrated grid-connected photovoltaic energy assessment without storage (DI-007); detailed method/boundary remains open. Candidate model sophistication progresses from (A) transparent energy balance on supplied AC generation; (B) DC PV generation with documented resource-to-plane, module temperature and conversion/loss model; to (C) inverter behavior, clipping, shading and availability. Choose the lowest level that answers approved user objectives and has an independent reference. Level B or C must not be implied as approved simply because it is more impressive.
 
 Time-series processing must preserve interval duration and time-zone provenance. Convert power to interval energy with declared units and integration method; never sum instantaneous power values as energy. Align demand and generation using explicitly defined intervals; do not silently interpolate or zero-fill. Document irradiance plane/source, temperature model, module/conversion parameters, inverter behavior, loss assumptions, clipping, availability, shading, and uncertainty where included. Detailed methodology and complexity remain founder decisions.
 

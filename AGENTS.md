@@ -1,12 +1,12 @@
 # Instructions for Codex and Other Development Agents
 
 ## Status and authority
-This repository contains a conceptual foundation and technical design proposals. Production or prototype application implementation is **not authorized** unless the founder gives explicit authorization for a bounded scope. Documentation consolidation and non-destructive documentation review are authorized when explicitly requested. Do not install dependencies or skills, provision infrastructure, deploy, spend money, transfer confidential data, publish private information, or operate electrical equipment without explicit authorization.
+The founder authorized M0 — Technical Foundation on 2026-12-08. M0 may update local documentation, establish project-management records, evaluate technologies, prepare non-executing local development configuration, and run safe local checks. Application functionality for M1–M7 is **not authorized**. Installing dependencies or skills, executing unreviewed third-party software, external AI/service use, remote GitHub changes, commits/pushes, deployment, spending, confidential data transfer, publication of private information, and electrical equipment operation each require separate explicit authorization.
 
 **Repository language:** all repository-facing documents, source code, identifiers, comments, issues, pull requests, tests, and commit messages must be in English. Conversation with the founder may be in Spanish. End-user language support is a separate product requirement.
 
 ## Approved technical baseline
-The founder approved DT-001 through DT-010 on 2026-12-08. The authoritative descriptions and traceability are in `docs/DECISIONS.md`:
+The founder approved DT-001 through DT-010 and DI-001 through DI-012 on 2026-12-08. The authoritative descriptions and traceability are in `docs/DECISIONS.md`:
 
 - DT-001: Local-first, web-ready execution.
 - DT-002: Colombia-first, internationally extensible regulatory architecture.
@@ -19,14 +19,28 @@ The founder approved DT-001 through DT-010 on 2026-12-08. The authoritative desc
 - DT-009: Evolutionary modular monolith using hexagonal architecture.
 - DT-010: Security and privacy by design, defense in depth.
 
-These decisions approve architectural direction, not a programming language, framework, database, model, provider, hosting platform, detailed demonstration scope, numerical tolerance, or runtime. Distinguish approved decisions from proposals and unresolved founder choices. Preserve historical decisions and explain supersession rather than silently deleting them.
+Implementation decisions:
+- DI-001: Python-first, multilingual-capable extensibility.
+- DI-002: Broad candidate scientific ecosystem; each dependency remains individually evaluated and approved.
+- DI-003: Application-controlled hybrid AI orchestration.
+- DI-004: Hybrid accessible AI with USD 0 initial monetary budget; no paid services.
+- DI-005: Local-first SQLite and artifact storage direction; engineering project management is a transversal agent capability.
+- DI-006: Modular local browser workspace, responsive and accessible.
+- DI-007: Integrated photovoltaic energy project and progressive professional software integration.
+- DI-008: B1–B7 multidimensional benchmark categories; critical failures block acceptance.
+- DI-009: L1–L4 risk-based execution authorization.
+- DI-010: Codex-led, quality-oriented development; development skills remain distinct from engineering skills.
+- DI-011: Apache-2.0 source license, private-by-default data, telemetry off, progressive legal readiness.
+- DI-012: Milestone-based supervised delivery; M0 authorized, M1–M7 require later authorization.
+
+DI-001 approves Python-first language direction, DI-004 the zero-spend constraint, DI-005 SQLite/local artifact direction, and DI-006 a local browser workspace direction; they do not approve specific versions, packages, providers, models, frontend frameworks, schema, infrastructure, or expenditure. DI-002 is a candidate ecosystem, not blanket dependency authorization. The PV system boundary, numerical tolerances, and concrete implementation plan remain subject to review. Distinguish approved decisions from proposals and unresolved choices. Preserve historical decisions and explain supersession rather than silently deleting them.
 
 ## Required reading order
 1. `README.md`, `CONTRIBUTING.md`, `LICENSE`, and `docs/MASTER_DOCUMENT.md`.
 2. `docs/DECISIONS.md` (approved decisions supersede proposals).
 3. `docs/CONSTITUTION.md` and `docs/REQUIREMENTS.md`.
-4. `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, and `docs/VALIDATION.md`.
-5. `docs/ROADMAP.md`, `docs/GOVERNANCE.md`, `docs/BRAND.md`, and `docs/GLOSSARY.md`.
+4. `docs/ARCHITECTURE.md`, `docs/TECHNICAL_DESIGN.md`, `docs/SECURITY.md`, and `docs/VALIDATION.md`.
+5. `docs/ROADMAP.md`, `docs/project-management/README.md`, `docs/GOVERNANCE.md`, `docs/BRAND.md`, and `docs/GLOSSARY.md`.
 6. For photovoltaic work, `docs/specializations/PHOTOVOLTAIC.md` and `docs/benchmarks/REFERENCE_PV_001.md`.
 
 ## Future engineering workflow (only after implementation authorization)
@@ -36,6 +50,9 @@ These decisions approve architectural direction, not a programming language, fra
 4. Implement incrementally with modular contracts, deterministic engineering computation separated from AI reasoning, and risk-appropriate automated tests.
 5. Record provenance, units, algorithm versions, execution environment, independent checks, errors, and evidence. A successful solver run does not establish physical correctness.
 6. Review the diff, update relevant documentation, and report files changed, checks actually executed, unresolved issues, and required human approvals.
+
+## M0 authorization boundary
+M0 permits local project-management and design documentation, non-executing development configuration, technology research, and safe checks using already available tools. Keep work packages and acceptance evidence in `docs/project-management/`. Do not implement M1 workspace behavior or later milestone functionality. Do not install dependencies or skills, run third-party integrations, activate AI providers, create/modify remote GitHub resources, commit, or push without separate explicit authorization. A permission to execute M0 does not authorize spending or a later milestone.
 
 ## Non-negotiable safeguards
 - Never fabricate measurements, standards, citations, limits, calculations, validation evidence, or completed tests.

@@ -5,10 +5,10 @@
 ## 1. Recommendation summary
 
 1. Retain the approved evolutionary modular monolith with hexagonal ports/adapters (DT-009); start with one application-controlled workflow, not a distributed multi-agent system.
-2. **Proposed stack for approval:** Python as the primary application and deterministic engineering language; standard library plus selectively chosen NumPy, pandas, pvlib, Pydantic and unit-library support. Add SciPy only when a selected method needs it. Keep interfaces/provider adapters behind small contracts.
-3. For the first local single-user store, evaluate SQLite plus a separate content-addressed/artifact directory. Move to PostgreSQL only when remote multi-user concurrency and operations requirements justify a server database. This is a proposed evolution path, not a chosen database.
+2. **Approved direction:** Python-first (DI-001), with a broad scientific candidate ecosystem (DI-002). **Still proposed:** a minimal initial package set such as NumPy and selected data/schema/PV libraries, with exact versions pinned only after compatibility and license review. Add only dependencies required by an approved capability.
+3. SQLite and local artifact storage are the approved initial architectural direction (DI-005), behind replaceable ports. Exact schema, artifact format, encryption/backup approach and package/version are still design work. PostgreSQL remains a future evolution only when multi-user concurrency and operating capacity justify it.
 4. Start AI with a small application-owned state machine/agent loop and one provider adapter plus a mock provider; do not adopt LangGraph or DeepSeek Harness as the core before a proof shows necessary lifecycle complexity. Agency Agents inform selective role prompts. CLI-Anything remains optional for individual application wrappers.
-5. A local browser interface is a strong DT-001 candidate after a CLI or thin UI proves use cases; no frontend framework selected. Accessibility and clear engineering artifact views are requirements, not a framework choice.
+5. A modular local browser workspace is approved direction (DI-006); frontend framework and local serving/security design are not selected. Accessibility and clear engineering artifact views are requirements, not a framework choice.
 6. Keep all external commands behind a typed, allowlisted gateway with operating-system isolation and fail-closed authorization. Framework sandboxing is not the sole security control.
 
 ## 2. Evidence and revision register
@@ -43,17 +43,19 @@ Research was performed 2026-12-08 against official product docs/source repositor
 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) | W3C Recommendation; errata page updated 2026-12-03 | Accessibility requirements | Primary normative source; choose and test a conformance target. |
 | [Colombia Law 1581 of 2012](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php/norma.php?i=49981) | Official legal text | Personal data protection law | Primary source; applicability, regulations, transfers and obligations require qualified legal review. |
 
+Additional primary application documents consulted on 2026-12-08: Autodesk Revit API 2026; GNU Octave 11.1 command options; LibreCAD 2.2 command-line documentation and its GPLv2 license file; IfcOpenShell 0.9.0post1 Python documentation/repository license; current official Bonsai extension listing; current KiCad IPC Python API documentation and source license summary; Microsoft Office Scripts documentation; and the LaTeX Project Public License pages. These are documentation observations only; exact binaries/commits, host-app versions, API availability and redistribution obligations must be pinned and rechecked before any adapter decision. Links are in the tool integration matrix.
+
 The repository's `main` HEAD was locally verified as `9d1f56a` (2026-12-08), with clean worktree at audit start. External source revisions listed as branch tips require pinning before adoption.
 
 ## 3. Language and scientific computation
 
-### Python (recommended primary language proposal)
+### Python (approved primary language direction; details proposed)
 
 **Pros:** directly fits the scientific ecosystem and `pvlib-python`; convenient local scripting/application development; one runtime can support domain logic, data processing, tests and adapters. Python itself uses PSF licensing; package licenses vary. NumPy/SciPy/pandas/pvlib are BSD-family; Pydantic is MIT. These permissive dependencies are compatible in principle with distributing an Apache-2.0 ElectriForge application, subject to exact notices/transitive inventory.
 
 **Risks/costs:** dynamic behavior, packaging/native wheels, dependency supply chain, data coercion and time-series semantics. It does not guarantee numerical accuracy or safety. Use explicit typing, validation, version locks/hashes, reproducible environments, small dependency set and independent numerical tests. RAM/time costs scale with input arrays and selected models; no actual profile or hardware benchmark exists.
 
-**Adoption stage:** M0 approval candidate; use for deterministic PV methods and application core if founder accepts.
+**Adoption stage:** DI-001 approves Python-first. Select supported version/source layout/build tooling in M0; do not install packages until separately authorized.
 
 ### NumPy, pandas, SciPy, pvlib
 
@@ -61,6 +63,32 @@ The repository's `main` HEAD was locally verified as `9d1f56a` (2026-12-08), wit
 - **pandas:** time-indexed and tabular processing, BSD-family. Useful for import/alignment/report preparation. Risks include implicit timezone/index/conversion behavior and memory copies; wrap it behind explicit validated domain contracts.
 - **SciPy:** numerical algorithms/optimization, modified BSD. Add only where a selected, reviewed method requires it; broad inclusion up front increases footprint and maintenance.
 - **pvlib-python:** PV modeling modules, BSD-3-Clause, depends on NumPy/pandas/SciPy versions as declared by repository metadata. Strong candidate for research/implementation comparison, not a black-box authority. Pin model inputs and versions; independently check selected calculations and licensing/data-source terms.
+
+### DI-002 scientific ecosystem review
+
+The founder approved the ecosystem as a set of candidates to evaluate, not as an instruction to install every package. License labels below reflect upstream project declarations known/documented during this review; exact release metadata, bundled components and transitive licenses must be rechecked for the chosen version before installation/distribution.
+
+| Candidate | Likely role | License family declared upstream | Initial-stage recommendation / trade-off |
+|---|---|---|---|
+| [NumPy](https://github.com/numpy/numpy) | Arrays, vectorized numeric operations | BSD-3-Clause | Foundation candidate; retain explicit units and missing-data contracts outside arrays. |
+| [SciPy](https://github.com/scipy/scipy) | Numerical algorithms, optimization/statistics | BSD-3-Clause | Add only for an approved method; broad surface and native binaries add maintenance. |
+| [pandas](https://github.com/pandas-dev/pandas) | Tabular/time-series import and alignment | BSD-3-Clause | Conditional; convenient but memory/coercion/timezone semantics need controlled boundary. |
+| [SymPy](https://github.com/sympy/sympy) | Symbolic algebra, formula derivation | BSD-3-Clause | Research/verification tool, not necessarily runtime dependency. |
+| [Pint](https://github.com/hgrecco/pint) | Unit-aware quantities/conversion | BSD-3-Clause | Prototype before adoption; strong dimensional help but requires serialization/conversion policy. |
+| [Pydantic](https://github.com/pydantic/pydantic) | Runtime parsing/schema validation | MIT | Candidate at trust boundaries; not physical truth, and avoid duplicate domain constraints. |
+| [Matplotlib](https://github.com/matplotlib/matplotlib) | Static scientific plots | Matplotlib license (PSF-derived plus notices) | Candidate for local report figures; confirm notices/transitives. |
+| [Plotly.py](https://github.com/plotly/plotly.py) | Interactive plots | MIT for core; distribution/renderer details vary | Later UI candidate; overlaps with frontend visualization and may affect offline/privacy/asset packaging. |
+| [NetworkX](https://github.com/networkx/networkx) | Graph algorithms | BSD-3-Clause | Defer until dependency graph needs exceed standard-library DAG primitives. |
+| [pvlib-python](https://github.com/pvlib/pvlib-python) | PV performance models | BSD-3-Clause | Key method candidate for M2/M3, with independently checked methods and versioned inputs. |
+| [pandapower](https://github.com/e2nIEE/pandapower) | Power-system analysis | BSD-3-Clause | Later grid/power studies; unnecessary for bounded energy balance. |
+| [PyPSA](https://github.com/PyPSA/PyPSA) | Energy-system/network optimization | MIT | Later system planning; model scope/data complexity too broad for initial PV assessment. |
+| [Pyomo](https://github.com/Pyomo/pyomo) | Algebraic optimization modeling | BSD-3-Clause | Later optimization; solver licenses and solver binaries are separately governed. |
+| [CVXPY](https://github.com/cvxpy/cvxpy) | Convex optimization modeling | Apache-2.0 | Later constrained optimization; solver choice/license remains separate. |
+| [statsmodels](https://github.com/statsmodels/statsmodels) | Statistical models/time-series analysis | BSD-3-Clause | Add only for a defined estimation/uncertainty task; not needed for deterministic balance. |
+| [Shapely](https://github.com/shapely/shapely) | Planar geometry | BSD-3-Clause | Later roof/site geometry; invalid geometry/CRS need explicit validation. |
+| [pyproj](https://github.com/pyproj4/pyproj) | Coordinate reference transformations | MIT | Pair with geospatial requirements; datum/grid data and external data rights need review. |
+
+Selection should score requirement fit, independent scientific evidence, license compatibility, supported Python versions/platforms, release/maintenance health, dependency depth, binary footprint, security history, reproducibility, hardware impact and total operating cost. Do not put a library in the base install solely because it is in DI-002. In M0, define the candidate evaluation and compatibility matrix; installation and runtime PoCs require separate authorization.
 
 ### Typed input and units
 
@@ -74,7 +102,7 @@ Pydantic (MIT) can parse and validate boundary schemas and generate JSON Schema;
 | Rust (MIT/Apache-2.0 ecosystem) | Strong memory/thread safety, high performance, useful for hardened isolated utility | More implementation/FFI complexity; less direct `pvlib` integration; second language doubles skill/build/release burden | Defer to a proven hotspot or security-critical native boundary. |
 | C++ (toolchain/runtime licenses vary; GCC compiler is GPL, but compiler output licensing is a separate legal issue) | Mature numerical and simulation ecosystems; performance | Memory safety/toolchain/ABI burden and integration cost | Do not use for initial application core. Integrate an external solver if a justified need emerges. |
 
-One primary language reduces packaging, skill, testing, and contribution costs. Python is a recommendation, not an approved decision.
+One primary language reduces packaging, skill, testing, and contribution costs. Python-first is approved; whether M1/M2 use Python exclusively remains an implementation proposal. The local interpreter responds as Python 3.14.3, but the supported project range must be set only after the chosen dependency set is checked.
 
 ## 4. Application and AI orchestration
 
@@ -133,10 +161,20 @@ Apply DT-008 in this order: scientific library -> official API -> documented CLI
 | LibreOffice | UNO API with Python binding, documented `--headless`/remote API | MPL-2.0 product with many other licenses; headless process/profile must be isolated | Relevant for report/spreadsheet output; first prefer native document generation or direct ODF/CSV; use UNO only when document fidelity/automation needs it. |
 | MATLAB | Official MATLAB Engine API for Python, same-machine and release/Python compatibility constraints | Proprietary licensed MATLAB required; engine/data transfer limits and license cost; no zero-cost assumption | Optional adapter where a user-authorized MATLAB method/project exists; never a mandatory dependency. |
 | AutoCAD | Official .NET API, ActiveX/COM, ObjectARX; platform/product constraints vary | Proprietary and likely paid; APIs and plugin signing/deployment need vendor review | Defer; no dedicated CLI-Anything adapter evidence from previous review. Prefer official API if user license and need exist. |
+| [Revit](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Introduction/Getting_Started/Revit_API_Revit_API_Developers_Guide_Introduction_Getting_Started_Using_the_Autodesk_Revit_API_html.html) | Official .NET API and SDK/add-in model | Proprietary Autodesk application/API; requires compatible installed Revit and release-specific SDK | BIM/MEP artifact use only; defer until PV scope needs it, never a mandatory dependency. |
+| [LibreCAD](https://docs.librecad.org/en/latest/guides/cmdline.html) | GUI command line and command-file input; structured DXF interchange | GPL-2.0; command interface is interactive and not a fully documented general automation API | Prefer direct DXF library/file exchange for narrow operations; GUI automation only after safety and artifact tests. |
+| [IfcOpenShell](https://github.com/IfcOpenShell/IfcOpenShell) | C++/Python IFC APIs, CLI tools; supports IFC parsing/authoring workflows | LGPL-3.0-or-later for library components; bundled ecosystem includes separately licensed components | Strong openBIM interoperability candidate for future; check component license and IFC schema/profile for each adapter. |
+| [Bonsai](https://extensions.blender.org/add-ons/bonsai/) (Blender add-on) | Python-enabled IFC authoring workflow built on Blender/IfcOpenShell | GPL-3.0-or-later; Blender and add-on release/API compatibility apply | Optional BIM authoring path; assess copyleft integration model and substantial model/artifact test burden. |
+| [GNU Octave](https://docs.octave.org/interpreter/Command-Line-Options.html) | M-language scripts and CLI execution, with MATLAB-oriented compatibility | GPL-3.0-or-later; compatibility is not full MATLAB parity | Potential zero-license-cost numerical alternative for user-provided scripts; do not add a second runtime unless a concrete validated need justifies it. |
 | DIgSILENT PowerFactory | Official Python/DPL and C++ application APIs, version/module/license dependent | Proprietary, licensed modules can affect method availability and costs | Future power-system specialization only. Keep generated scripts under human review; no unsupported universal API assumptions. |
 | ATPDraw / ATP | ATPDraw opens files and invokes configured external ATP solver command; GUI preprocessor emits ATP input | Solver licensing/distribution and user setup vary; ATPDraw CLI is not a general API based on reviewed docs | Treat as later narrow integration, separate model authoring from solver invocation, verify authorized solver/version and output semantics. |
 | OpenDSS (future power-system candidate) | EPRI documents COM; Python bindings include official COM and distinct community engines | Multiple implementations/platform support and API extension differences | Evaluate separately for distribution studies; pin implementation and compare compatibility. |
 | MATPOWER (future power-system candidate) | MATLAB/Octave M-file functions; BSD-3-Clause from v5.1 onward | Requires MATLAB or compatible GNU Octave; case files have separate terms | Useful later for power flow/OPF reference or studies, irrelevant to first PV energy assessment. |
+| [KiCad IPC Python API](https://docs.kicad.org/kicad-python/) | Officially maintained Python bindings to the KiCad IPC API | GPL-3.0-or-later for most application source; Python API/version and enabled IPC server constraints | Future electrical schematics/PCB specialization; versioned fixture tests and license boundary review required. |
+| [Excel Office Scripts](https://learn.microsoft.com/en-us/office/dev/scripts/overview/excel) | Office Scripts API (TypeScript) and platform-dependent Office automation | Proprietary Microsoft 365/Office license and cloud-account/storage policies may apply; Power Automate requires business licensing | Prefer open file formats/CSV/ODS and validated import/export; Excel is optional for user-provided licensed installations. Avoid cloud scripts for private project data without explicit transfer approval. |
+| [LaTeX](https://www.latex-project.org/get/) | Document build through TeX distribution command-line tools and source files | Core LaTeX uses LPPL; TeX distributions and packages include mixed licenses | Strong reproducible technical-report candidate; pin distribution/packages and treat generated PDF separately from engineering validation. |
+
+Tooling and skill-discovery sources reviewed 2026-12-08: [uv repository license and metadata](https://github.com/astral-sh/uv) (current repository; local executable reported 0.13.7, built 2026-11-03, exact binary provenance not independently verified), [uv locking documentation](https://docs.astral.sh/uv/pip/compile/), and [Skill Issue catalog](https://skill-issue.in/) plus its [privacy policy](https://skill-issue.in/privacy) (policy dated 2026-10-13). Skill Issue has no single license covering catalog entries; each original skill governs. Catalog labels include “unverified”; the upstream repository is the source of truth.
 
 Documented compatibility is not independently tested compatibility. The license of an application wrapper does not settle the application, solver, add-on, data or model license.
 
@@ -150,7 +188,7 @@ Documented compatibility is not independently tested compatibility. The license 
 | Hypothesis | Property-based/adversarial input generation | Exact package license/version to confirm during selection; actively documented | Add for invariant/data contract tests, not as replacement for explicit cases. |
 | Ruff | Lint/format Python | Confirm exact release license/package metadata before adoption; active official docs | Prefer one tool for routine lint/format if accepted. |
 | mypy or pyright | Static type checking | Choose one and pin/configure gradually | Add at module boundaries; annotations do not validate runtime/user data. |
-| `uv` or pip-tools | Environment lock/reproducible resolution | `uv.lock` captures exact resolved versions; tool license and supply chain to audit | Compare during M0; lock hashes and verify artifacts; controlled updates under DT-006. |
+| [`uv`](https://github.com/astral-sh/uv) or `pip-tools` | Environment management and reproducible resolution | uv declares MIT OR Apache-2.0 and supports project lock/sync; supply chain and platform binaries still matter | Preferred candidate for one Python project workflow because it combines project metadata, resolution and locking; version 0.13.7 is already available on this machine. Do not install/sync packages until authorized; pin tool version, review license/artifact provenance and lock selected deps. `pip-tools` is simpler/narrower but requires a more explicit environment workflow. |
 | GitHub Actions or another CI | Reproducible checks on PRs | Free quotas have limits and may change; code/metadata execution is supply-chain risk | Select only after repository hosting/quotas decision; pin actions by immutable SHA, minimize permissions, avoid secrets on untrusted PRs. |
 | SBOM and vulnerability scanning | Dependency provenance/known vulnerability discovery | Tool/database coverage is incomplete; scanning can transfer metadata | Require an approved local/CI process and review findings. |
 | Architecture boundary tests | Prevent domain importing adapters and policy bypass | Custom tests | Required with modular monolith. |
@@ -179,7 +217,7 @@ Use `docs/SECURITY.md` as the threat model proposal. OWASP GenAI material highli
 
 ### Inventory inspected
 
-Read-only discovery found local filesystem skills in `C:\Users\lenovo\.codex\skills` and `C:\Users\lenovo\.agents\skills`. Relevant possibilities include `webapp-testing`, `frontend-design`, `responsive-design`, `testing-for-xss-vulnerabilities`, `cli-hub-meta-skill`, `impeccable`, `agents-sdk`, and `sandbox-stable`. Most installed `.agents` skills focus Cloudflare/Supabase/Vercel-specific technologies not approved for ElectriForge; do not apply them absent a matching approved stack. No package/skill instructions were executed or installed. Local skill manifests were enumerated but not all contents, provenance, licenses and version sources were audited, so availability is not an adoption recommendation.
+Read-only discovery found local filesystem skills in `C:\Users\lenovo\.codex\skills` and `C:\Users\lenovo\.agents\skills`. Relevant possibilities include `webapp-testing`, `frontend-design`, `responsive-design`, `testing-for-xss-vulnerabilities`, `cli-hub-meta-skill`, `impeccable`, `agents-sdk`, and `sandbox-stable`. Most installed `.agents` skills focus Cloudflare/Supabase/Vercel-specific technologies not approved for ElectriForge; do not apply them absent a matching approved stack. The public [Skill Issue catalog](https://skill-issue.in/) is a discovery index, not a trust authority: it links upstream skills and visibly labels some listings “unverified”; inspect the original repository, exact revision, license, scripts and permissions before use. Its privacy page says browsing needs no account, while favorites require account data; account creation is unnecessary for discovery. No package/skill instructions were executed or installed. Local skill manifests were enumerated but not all contents, provenance, licenses and version sources were audited, so availability is not an adoption recommendation.
 
 ### Recommended staged skill use
 
@@ -211,18 +249,19 @@ None of these experiments was performed during this documentation phase.
 
 ### Approved
 
-DT-001–DT-010 in `DECISIONS.md`; previous conceptual approved DC decisions retained as history. English repository docs required by DC-026; English source conventions extend that policy.
+DT-001–DT-010 and DI-001–DI-012 in `DECISIONS.md`; M0 only is currently authorized. Python-first, broad scientific candidate ecosystem, SQLite/local artifacts, local browser workspace and USD 0 are approved directions/constraints. English repository docs required by DC-026; English source conventions extend that policy.
 
 ### Proposed for founder review
 
-- Python as sole initial application/scientific language.
-- NumPy/pandas/pvlib/Pydantic candidate stack, with SciPy/Pint justified individually.
-- Local single-user SQLite persistence and separate immutable artifacts.
+- Python supported-version range, packaging/build backend and exact initial package set from the DI-002 candidate ecosystem.
+- NumPy/pandas/pvlib/Pydantic as candidates, with SciPy/Pint and the other DI-002 libraries selected only against use cases.
+- SQLite/local artifact schema, file formats, encryption, backup and restore details.
 - Application-owned single-agent loop with explicit state transitions; no initial LangGraph or DSH runtime.
-- Local browser UI as target interface after core workflows; exact stack open.
+- Local browser workspace as approved direction; exact UI framework and security mechanism open.
 - OS-enforced isolated execution, typed tools and denied network by default.
 - Model-provider adapter contract; one provider at a time; no required API spend.
-- M0–M6 sequence and bounded energy-balance demonstration proposal.
+- M0–M7 sequence and bounded energy-balance demonstration proposal.
+- Project-management record structure and status vocabulary, subject to founder review of M0 evidence.
 - WCAG 2.2-informed accessibility target; exact conformance level open.
 
 ### Rejected/deferred alternatives
@@ -238,11 +277,11 @@ DT-001–DT-010 in `DECISIONS.md`; previous conceptual approved DC decisions ret
 
 ### Open decisions ranked by implementation impact
 
-**P0 — blocks implementation scope:** exact first PV workflow, system boundary and model complexity; target user/OS/hardware; choice of primary language and initial persistence/UI; local-vs-remote provider/data policy; execution isolation mechanism and authorized tool classes; numerical benchmark reference/tolerances; founder approval scope for a prototype.
+**P0 — blocks implementation scope:** exact first PV workflow, system boundary and model complexity; supported Python version/initial package set; local-vs-remote provider/data policy; execution isolation mechanism and authorized tool classes; numerical benchmark reference/tolerances; founder M0 acceptance and bounded M1 authorization.
 
 **P1 — blocks public/credible engineering claims:** Colombian normative sources/editions and rights; qualified reviewer roles; privacy/legal processing and retention; provider terms and international transfers; vulnerability response; license for original documentation; target accessibility criterion; backup/export/deletion guarantees.
 
-**P2 — progressive:** multi-user identity and PostgreSQL, external CAD/GIS/simulation tools, regulatory packs beyond initial scope, specialist independent agents, collective learning, cost model/business support, deployment platform.
+**P2 — progressive:** multi-user identity and PostgreSQL, external CAD/GIS/simulation tools, regulatory packs beyond initial scope, specialist independent agents, collective learning, cost model/business support, deployment platform; developer hardware and calendar capacity needed for model/schedule estimates.
 
 ## 14. Unresolved risks and limitations
 
