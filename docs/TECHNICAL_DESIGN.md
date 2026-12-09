@@ -102,7 +102,61 @@ Pydantic (MIT) can parse and validate boundary schemas and generate JSON Schema;
 | Rust (MIT/Apache-2.0 ecosystem) | Strong memory/thread safety, high performance, useful for hardened isolated utility | More implementation/FFI complexity; less direct `pvlib` integration; second language doubles skill/build/release burden | Defer to a proven hotspot or security-critical native boundary. |
 | C++ (toolchain/runtime licenses vary; GCC compiler is GPL, but compiler output licensing is a separate legal issue) | Mature numerical and simulation ecosystems; performance | Memory safety/toolchain/ABI burden and integration cost | Do not use for initial application core. Integrate an external solver if a justified need emerges. |
 
-One primary language reduces packaging, skill, testing, and contribution costs. Python-first is approved; whether M1/M2 use Python exclusively remains an implementation proposal. The local interpreter responds as Python 3.14.3, but the supported project range must be set only after the chosen dependency set is checked.
+One primary language reduces packaging, skill, testing, and contribution costs. Python-first is approved; whether M1/M2 use Python exclusively remains an implementation proposal. The local interpreter responds as Python 3.14.3, but that local observation is not a project compatibility commitment.
+
+### M0 focused Python technology-readiness assessment
+
+**Status:** evidence-based proposal for founder review; no package installation, environment synchronization, compatibility test, or runtime benchmark was performed. Python-first is approved (DI-001); the supported-version range and tool choices below are recommendations, not approved implementation decisions.
+
+#### Supported Python range
+
+**Preferred baseline to approve:** declare `requires-python = ">=3.12,<3.15"`; run the test matrix on Python 3.12, 3.13, and 3.14. Do not claim support for Python 3.15 until the selected scientific stack publishes compatible releases and ElectriForge verifies it. As of this review date, Python 3.12 remains in security-fix support through October 2028; 3.13 through October 2029; and 3.14 through October 2030. Current NumPy 2.5 supports 3.12–3.14, while SciPy 1.17 documents Python 3.11–3.14. The current pvlib metadata declares Python `>=3.11` and minimum NumPy/pandas/SciPy versions; this is metadata compatibility, not a tested ElectriForge combination. These overlapping support declarations make 3.12–3.14 a reasonable initial intersection, subject to a full resolver and platform matrix before adoption. [Python version lifecycle](https://devguide.python.org/versions/), [NumPy 2.5 release notes](https://numpy.org/doc/stable/release/2.5.0-notes.html), [SciPy 1.17 release notes](https://docs.scipy.org/doc/scipy/release/1.17.0-notes.html), [pvlib project metadata](https://github.com/pvlib/pvlib-python/blob/main/pyproject.toml).
+
+Alternative A, `>=3.12,<3.15`, prioritizes a current and supportable scientific runtime, with three interpreter versions to verify. Alternative B, `>=3.13,<3.15`, reduces the compatibility matrix and avoids supporting the oldest candidate, but shortens the user compatibility range and leaves out Python 3.12 environments. Supporting `<3.16` now would be premature because the present scientific stack evidence does not establish 3.15 compatibility. In all cases, support also depends on OS/architecture wheels, selected transitive dependencies, and CI coverage; declaring a range alone does not prove it.
+
+#### Scientific package compatibility and initial scope
+
+| Candidate | Readiness evidence | M0 recommendation |
+|---|---|---|
+| NumPy | Current 2.5 release states Python 3.12–3.14 support; modified BSD license | Core numeric candidate for a later approved calculation capability. |
+| pandas | Current 3.1 documentation gives NumPy 2.0.2+ and python-dateutil 2.9.0+ as required dependencies; upstream publishes its own platform/version support policy | Add only if structured time-series ingestion/alignment is selected; define timezone, missing-data, and precision semantics outside implicit dataframe behavior. |
+| SciPy | Current 1.17 release supports Python 3.11–3.14 and NumPy >=1.26.4; modified BSD | Do not include in the minimal environment until a selected method uses it. If selected with NumPy 2.x, resolve the complete constraints together. |
+| pvlib | Current repository metadata declares Python >=3.11, NumPy >=1.23.2, pandas >=1.5, SciPy >=1.9.2, plus pytz, requests, h5py, tzdata; BSD-3-Clause | Keep as a focused PV method candidate for M2/M3. Its larger mandatory dependency set makes it inappropriate for a generic M0 base environment; assess required features and all transitive/platform artifacts first. |
+| Pydantic / Pint | Shape/schema validation and unit-aware quantity candidates, respectively; neither establishes physical truth | Defer both until boundary-contract and unit prototypes establish need. A standard-library dataclass plus explicit validation is the lower-dependency alternative; canonical unit identifiers and checked conversions are the alternative to a runtime unit library. |
+
+Compatibility claims above are upstream declarations or documentation; no dependency resolution, package import, platform build, or cross-version test was executed. Prefer a small base dependency group and explicit optional groups for domain-specific capabilities. Do not install the full DI-002 ecosystem.
+
+#### Dependency management, testing, and quality tools
+
+| Concern | Preferred proposal | Alternative and trade-off |
+|---|---|---|
+| Project metadata, environment, lock | `pyproject.toml` plus `uv` and a committed `uv.lock`; pin/document the `uv` tool version separately. uv documents a cross-platform resolution, exact locked distributions, and `--locked` checks. Its lock format is uv-specific, although export to standardized `pylock.toml` is documented. uv is MIT OR Apache-2.0. | `venv` + pip + pip-tools (BSD-3-Clause) is narrower and uses familiar Python packaging primitives, but project metadata and environment operations are split across tools. Poetry provides integrated metadata/locking, but adds a tool-specific workflow. A requirements file alone is insufficient as the only project metadata and does not by itself specify a reproducible interpreter/platform contract. [uv locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/), [uv project layout](https://docs.astral.sh/uv/concepts/projects/layout/), [pip-tools](https://github.com/jazzband/pip-tools). |
+| Tests | pytest (MIT) for examples, unit/integration tests; add Hypothesis (MPL-2.0) for invariant/property tests once deterministic calculation contracts exist. | `unittest` ships with Python and minimizes dependencies, but property-based generation and test reporting require more custom work. Never treat coverage as correctness. [pytest license](https://github.com/pytest-dev/pytest/blob/main/LICENSE), [Hypothesis license](https://github.com/HypothesisWorks/hypothesis/blob/master/LICENSE.txt). |
+| Lint/format | Ruff (MIT) as a single fast lint/format tool after version and policy review. | Separate Flake8 plus Black is established but overlaps tool responsibilities and increases configuration/update burden. [Ruff repository](https://github.com/astral-sh/ruff). |
+| Static typing | Choose one of mypy (MIT) or Pyright (MIT) after evaluating contributor/editor workflow; begin at public module boundaries. | Running both by default duplicates findings and configuration. Runtime validation is still required for user/file/model inputs. [mypy license](https://github.com/python/mypy/blob/master/LICENSE), [Pyright license](https://github.com/microsoft/pyright/blob/main/LICENSE). |
+| Security/license review | Before the first package selection, define a local lockfile audit and notice/SBOM review; consider pip-audit (Apache-2.0) for known Python advisories. Pin and review any CI actions by immutable SHA only after CI authorization. | No scanner catches all malicious packages, license obligations, or unknown vulnerabilities; manual transitive review and update ownership remain necessary. [pip-audit](https://github.com/pypa/pip-audit). |
+
+This is a proposed minimal quality baseline, not authorization to install: pytest, Ruff, one type checker, and optionally Hypothesis and pip-audit. A sensible first runtime calculation group would begin with NumPy only if needed; pandas and pvlib should be added when the approved data/model workflow requires them. SciPy should remain optional. Record exact versions, license files, source index, artifact hashes, and platform support during dependency approval.
+
+#### Reproducibility and local execution controls
+
+- Declare the supported Python range and an exact development interpreter in project metadata/configuration; do not confuse a developer's installed patch version with supported range.
+- Commit the selected lockfile and fail CI on lock drift (`uv lock --check` or equivalent). Regenerate only through reviewed dependency changes; do not manually edit generated locks.
+- Record operating system, architecture, Python version, package lock digest, calculation-method/version, input dataset revision, timezone/database assumptions, and deterministic settings with each engineering result.
+- Test the claimed OS/Python matrix. Prefer published wheels for routine developer installs; source builds of compiled numeric packages add compiler/BLAS variability and maintenance burden.
+- Keep environments isolated and project-local; do not mutate system Python. Do not allow package installation or lock resolution to execute during normal application operations.
+- For offline reproducibility, document cache/artifact acquisition and verify hashes. A lockfile supports repeatable resolution but cannot guarantee package availability, bitwise-identical floating-point outputs across hardware/BLAS, or scientific validity.
+- Establish scheduled dependency updates, vulnerability triage, license review, and a named maintainer before release; preserve historical lockfiles/metadata for result replay.
+
+#### M0 decision status
+
+| Decision | Recommendation | Approval/status |
+|---|---|---|
+| Supported Python versions | `>=3.12,<3.15`, test 3.12–3.14 | Founder decision pending. |
+| Dependency manager and lock | uv project workflow + committed `uv.lock`; compare again if portability/tool governance requirements change | Founder decision pending; no sync/install performed. |
+| Minimal test/quality tools | pytest + Ruff + one type checker; add Hypothesis for scientific invariants; pip-audit/license notice review before releases | Proposed; packages not installed. |
+| Initial scientific dependencies | Requirement-driven; NumPy candidate first, pandas/pvlib only for approved PV workflow, SciPy only when needed | No package set approved. |
+| Build backend and runtime architecture | Defer until package/application boundary and distribution mode are scoped | Unresolved; not a blocker for documentary M0 closure, but blocks a reproducible code environment and implementation readiness. |
 
 ## 4. Application and AI orchestration
 

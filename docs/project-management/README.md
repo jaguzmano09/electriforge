@@ -25,6 +25,7 @@ Git history records when these documents change. The GitHub Project is a possibl
 
 - Use a small deliverable-oriented WBS and rolling-wave planning. M0 is decomposed to work-package level; M1–M7 remain outcome-level until authorized and sufficiently understood.
 - Use `Backlog`, `Ready`, `In Progress`, `In Review`, `Blocked`, `Accepted`, and `Deferred` for work packages. `Accepted` requires recorded evidence and founder/authorized reviewer acceptance where specified.
+- Report four separate states: (1) work state, (2) documentary completion (`Draft`, `Documented`, `Document checked`), (3) technical evidence level (`Not run`, `Documentary evidence`, `Local static check`, `Executed test`, `Independent review`), and (4) founder decision (`Not requested`, `Pending`, `Accepted`, `Rejected`). List unresolved decisions separately from blockers. Do not convert a passed link/format check into software or engineering verification, or a favorable review disposition into formal milestone acceptance.
 - Record estimated, actual and remaining effort separately. Unknown means `TBD`, not zero. No schedule dates are set without founder capacity and dependency estimates.
 - A founder decision or a scope change is recorded in the decision/change register before it changes the baseline.
 - Risk severity is based on consequence and likelihood, with safety, privacy, security, licensing, authorization, and budget failures treated as acceptance blockers regardless of aggregate score.

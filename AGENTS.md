@@ -33,7 +33,7 @@ Implementation decisions:
 - DI-011: Apache-2.0 source license, private-by-default data, telemetry off, progressive legal readiness.
 - DI-012: Milestone-based supervised delivery; M0 authorized, M1–M7 require later authorization.
 
-DI-001 approves Python-first language direction, DI-004 the zero-spend constraint, DI-005 SQLite/local artifact direction, and DI-006 a local browser workspace direction; they do not approve specific versions, packages, providers, models, frontend frameworks, schema, infrastructure, or expenditure. DI-002 is a candidate ecosystem, not blanket dependency authorization. The PV system boundary, numerical tolerances, and concrete implementation plan remain subject to review. Distinguish approved decisions from proposals and unresolved choices. Preserve historical decisions and explain supersession rather than silently deleting them.
+DI-001 approves Python as the primary implementation language and Python-first development. The supported Python version range, package set and versions, dependency manager and lock format, build backend, frameworks, and runtime details remain subject to technical selection and founder review. DI-004 approves the zero-spend constraint; DI-005 approves SQLite and local artifact storage as the initial persistence direction; DI-006 approves a local browser workspace direction. These decisions do not approve specific providers, models, schemas, infrastructure, or expenditure. DI-002 is a candidate ecosystem, not blanket dependency authorization. The PV system boundary, numerical tolerances, and concrete implementation plan remain subject to review. Distinguish approved decisions from proposals and unresolved choices. Preserve historical decisions and explain supersession rather than silently deleting them.
 
 ## Required reading order
 1. `README.md`, `CONTRIBUTING.md`, `LICENSE`, and `docs/MASTER_DOCUMENT.md`.
@@ -54,6 +54,9 @@ DI-001 approves Python-first language direction, DI-004 the zero-spend constrain
 ## M0 authorization boundary
 M0 permits local project-management and design documentation, non-executing development configuration, technology research, and safe checks using already available tools. Keep work packages and acceptance evidence in `docs/project-management/`. Do not implement M1 workspace behavior or later milestone functionality. Do not install dependencies or skills, run third-party integrations, activate AI providers, create/modify remote GitHub resources, commit, or push without separate explicit authorization. A permission to execute M0 does not authorize spending or a later milestone.
 
+## Documentation and Git history
+For every authorized repository change, update the relevant documentation and record the change in `docs/project-management/CHANGE_REGISTER.md` before creating its commit. Review the documentation and change record alongside the implementation/configuration diff. Write every commit message in English. Push only after separate explicit authorization; a commit authorization does not imply push authorization. If commit or push is not authorized, leave the changes uncommitted/unpushed and report that restriction clearly.
+
 ## Non-negotiable safeguards
 - Never fabricate measurements, standards, citations, limits, calculations, validation evidence, or completed tests.
 - Never place secrets in source code, prompts, logs, or committed files.
@@ -69,4 +72,4 @@ M0 permits local project-management and design documentation, non-executing deve
 Approved decisions and explicit safety/privacy constraints take precedence over proposals. If approved requirements conflict, stop only the affected work and seek clarification. Preserve traceability: requirement -> decision/design -> change -> test -> evidence. Never describe unexecuted checks as completed.
 
 ## Code and architecture policy
-The initial architecture is an evolutionary modular monolith with hexagonal boundaries. No specific language, framework, AI provider, database, or hosting platform is approved. Do not introduce services, distributed orchestration, dynamic plugin systems, or separate agent processes without demonstrated need and founder approval. Conceptual capabilities are responsibilities, not mandatory deployable services.
+The initial architecture is an evolutionary modular monolith with hexagonal boundaries. Python-first is approved under DI-001; the supported Python range, exact packages, dependency manager, frameworks, and runtime details are not yet approved. SQLite/local artifacts are the approved initial persistence direction under DI-005, with schema and implementation details open. No specific AI provider or hosting platform is approved. Do not introduce services, distributed orchestration, dynamic plugin systems, or separate agent processes without demonstrated need and founder approval. Conceptual capabilities are responsibilities, not mandatory deployable services.
