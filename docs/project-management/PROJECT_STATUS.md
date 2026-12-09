@@ -8,7 +8,7 @@
 **Published M0 baseline:** `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c` (`docs: establish M0 project management baseline`), committed 2026-12-08 19:08:54 -05:00.
 
 **Repository state at founder-review start (2026-12-08):** local `main` and `origin/main` both resolve to `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c`; read-only `git ls-remote origin refs/heads/main` returned the same remote SHA; worktree clean before that review's edits.
-**M0 technical closure session baseline (2026-12-08):** local `main` and `origin/main` were independently verified at `508ab3e448d6975db7588082f9cc00a3c3834c1d`; the working tree was clean. The live remote still matches this SHA at this session's final review.
+**M0 technical closure session baseline (2026-12-08):** local `main` and `origin/main` were independently verified at `508ab3e448d6975db7588082f9cc00a3c3834c1d`; the working tree was clean. The M0 technical foundation was subsequently committed as `e72de9ed812cd766b0f0e5589f71b829fd20ba15` and pushed to `origin/main`. The published remote ref was verified at that commit after push.
 **Authority:** founder authorized M0 only. M1–M7 are not authorized.
 
 ## Executive status
@@ -78,4 +78,5 @@ DT-001–DT-010 and DI-001–DI-012 are incorporated into the decision register.
 - A Python-based Markdown pass checked all 31 Markdown files: relative internal links resolved and fenced code blocks were paired. `git diff --check` passed. Git emitted only LF-to-CRLF normalization warnings for tracked files.
 - Only Windows x64 CPython 3.14.3 was executed. Python 3.12/3.13 and other OS/architecture combinations remain unverified. No scientific package, Hypothesis, skill, model, provider, proprietary tool, or M1 functionality was installed, activated or implemented.
 - Monetary expenditure: USD 0. No external AI or paid service was used; the advisory check sent public package metadata to its service and no private project data.
+- Commit `e72de9ed812cd766b0f0e5589f71b829fd20ba15` (`Build reproducible M0 Python foundation`) was created in English and pushed to `origin/main`; local `main`, `origin/main`, and live remote ref matched after publication. The project documentation and change register were updated before that commit.
 - M0 acceptance remains Pending; M1–M7 remain unauthorized. The technical verification evidence does not constitute founder milestone acceptance.

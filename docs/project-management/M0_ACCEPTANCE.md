@@ -10,6 +10,8 @@
 
 The earlier M0 documentation session began from `fadfb98413208544250947101001f358d8cbfdfc`. The first published M0 baseline was `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c`. The founder correction session began from `3f9b8ae`; the current technical closure session began from clean local and remote `main` at `508ab3e448d6975db7588082f9cc00a3c3834c1d`. These are distinct historical states, not interchangeable baselines.
 
+The technical foundation was published as commit `e72de9ed812cd766b0f0e5589f71b829fd20ba15` (`Build reproducible M0 Python foundation`) on `main`; local tracking and live remote refs were verified after push. This publication does not constitute M0 acceptance.
+
 | Criterion | Documentary completion | Technical evidence verified | Founder decision | Remaining blocker or limitation |
 |---|---|---|---|---|
 | DT-001–DT-010 and DI-001–DI-012 | Consolidated in `../DECISIONS.md`; authority is retained by founder | Decision references and scope checked | Technical baseline approved; milestone acceptance pending | No M1–M7 authorization |
