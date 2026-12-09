@@ -7,12 +7,13 @@
 
 **Published M0 baseline:** `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c` (`docs: establish M0 project management baseline`), committed 2026-12-08 19:08:54 -05:00.
 
-**Repository state at founder-review start (2026-12-08):** local `main` and `origin/main` both resolve to `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c`; read-only `git ls-remote origin refs/heads/main` returned the same remote SHA; worktree clean before this review's edits.
+**Repository state at founder-review start (2026-12-08):** local `main` and `origin/main` both resolve to `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c`; read-only `git ls-remote origin refs/heads/main` returned the same remote SHA; worktree clean before that review's edits.
+**M0 technical closure session baseline (2026-12-08):** local `main` and `origin/main` were independently verified at `508ab3e448d6975db7588082f9cc00a3c3834c1d`; the working tree was clean. The live remote still matches this SHA at this session's final review.
 **Authority:** founder authorized M0 only. M1–M7 are not authorized.
 
 ## Executive status
 
-DT-001–DT-010 and DI-001–DI-012 are incorporated into the decision register. Project-management records and non-executing repository configuration are documented. The founder's review disposition is favorable with corrections required; M0 remains In Review and has not been accepted. This review adds a documentary Python technology-readiness proposal and clarifies evidence/acceptance states. Candidate lists remain neither installed software nor final package selections. Current local inventory: Python 3.14.3 and `uv 0.13.7`; Python 3.11 and 3.9 interpreters are also discoverable. `pytest`, Ruff, mypy, Pyright, markdownlint, and pandoc were not found in PATH. No package or skill has been installed.
+DT-001–DT-010 and DI-001–DI-012 are incorporated into the decision register. The founder approved M0 technical closure, including reviewed free local development dependencies; M1–M7 remain unauthorized. The M0-only foundation now uses Python 3.14.3, uv 0.13.7, a locked virtual project and development-only pytest, Ruff and mypy dependencies. Exact installed versions and verification evidence are in `M0_ACCEPTANCE.md`. This does not establish support on Python 3.12/3.13 or other operating systems.
 
 ## Work package status
 
@@ -20,11 +21,11 @@ DT-001–DT-010 and DI-001–DI-012 are incorporated into the decision register.
 |---|---|---|---|---|---|
 | M0.1 Project Management Foundation | In Review | Records present; evidence dimensions refined | Internal links/format checks passed | Pending M0 acceptance | Founder effort/capacity and dates remain TBD. |
 | M0.2 Documentation and Decision Consolidation | In Review | Review corrections documented and recorded in CR-002 | Link, formatting, and cross-document checks passed | Pending M0 acceptance | None blocking the authorized documentation corrections. |
-| M0.3 Technical Research and Technology Selection | In Review | Focused Python readiness assessment documented | Documentary source review only; no resolver/runtime matrix | Version range, uv, toolchain, package set pending | Compatibility execution/installations require separate authorization. |
-| M0.4 Development Infrastructure | In Review | `.editorconfig`, `.gitignore`, prior tool inventory | No packages installed; configuration is non-executing | Future environment choices pending | Lockfile/manifest deferred until baseline selection and install authorization. |
+| M0.3 Technical Research and Technology Selection | In Review | M0 toolchain selection and package rationale documented | Lock resolved; exact direct/transitive metadata and advisory audit reviewed | Approved baseline implemented locally; founder acceptance pending | Python 3.12/3.13 and other OS runtime matrix unverified; package provenance not fully attested. |
+| M0.4 Development Infrastructure | In Review | Project-local `.venv`, `pyproject.toml`, `.python-version`, `uv.lock`, minimal `src` package and smoke test | Locked reinstall, test, Ruff check/format, mypy and lock check passed on Windows x64 CPython 3.14.3 | Technical closure evidence ready for founder review | Clean-directory reconstruction and non-3.14 matrix remain unverified; no future-milestone functionality. |
 | M0.5 Skills and Tool Governance | In Review | Adoption gates documented | No skills installed/executed; full manifest audit incomplete | Any specific skill adoption pending | Installation remains unauthorized. |
 | M0.6 Security and Quality Foundation | In Review | Plans and controls documented | No runtime controls/security tests implemented | Future capability/security gates pending | These are not runtime security guarantees. |
-| M0.7 Milestone Verification and Acceptance | In Review | Evidence record updated for founder review | Documentation and Git checks passed; no engineering runtime verification | Founder acceptance pending; not granted | Acceptance cannot be completed by this agent. |
+| M0.7 Milestone Verification and Acceptance | In Review | Acceptance record updated with actual local evidence and limitations | Documentation, package smoke/quality checks and dependency audit passed within stated scope | Founder acceptance pending; not granted | M0 acceptance decision reserved to founder; remaining compatibility and provenance limitations recorded. |
 
 ## Established in repository; awaiting M0 acceptance
 
@@ -37,37 +38,44 @@ DT-001–DT-010 and DI-001–DI-012 are incorporated into the decision register.
 
 - Initial authorized monetary budget: USD 0.
 - Recorded monetary expenditure to date: USD 0.
-- This session used local repository operations, local tool inspection, and public web research; no paid API, subscription, deployment or infrastructure was activated.
+- This session used local repository operations and public package metadata/advisory services. No paid API, subscription, deployment or infrastructure was activated; monetary expenditure remains USD 0.
 - Founder capacity, person-hours, hardware/RAM/GPU availability, and target dates: unknown / TBD.
 - No estimates of project completion or milestone dates are claimed.
 
 ## Risks and blockers
 
 - No M1 implementation authorization.
-- Exact Python/package versions and UI framework need M0 selection/review; installing candidate dependencies needs explicit approval.
+- Exact locked M0 tool versions are selected and installed locally; Python 3.12/3.13 runtime compatibility and Windows/Linux/macOS coverage remain unverified.
+- Package hashes provide artifact integrity checks, but full publisher provenance attestation was not established; `uv audit` is experimental and its clean result is limited to known advisories/statuses at audit time.
 - Model/provider, remote data policy, hardware targets, PV method/boundary, tolerance and reference data permissions remain open.
 - External source pages often expose mutable branch tips; pin exact revisions before adoption.
 
 ## Next authorized actions
 
-1. Founder reviews the corrected M0 evidence and records explicit M0 acceptance or additional findings.
-2. Founder decides whether to approve the proposed Python range (`>=3.12,<3.15`), uv lock workflow, minimal quality tools, and a narrow initial scientific package set; compatibility execution and installations remain gated.
-3. Resolve remaining M0 open decisions and ensure M0 evidence is complete; do not start M1 without separate explicit authorization.
+1. Founder reviews the M0 acceptance evidence and records explicit M0 acceptance or additional findings.
+2. Resolve remaining M0 closure blockers, if any, without claiming untested Python versions as supported.
+3. Do not start M1 without separate explicit authorization.
 
-## Founder review correction session
+## Founder review correction session — historical record
 
 - Founder disposition: favorable with corrections required; M0 not accepted; M1 remains unauthorized.
 - Local and remote repository state was independently checked before edits and matched at `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c`; worktree was clean.
 - Scope: status chronology, Python-first authority wording, Python readiness evidence, evidence-state distinctions, M0 acceptance blockers, and the pre-commit documentation/change-register rule (CR-002).
 - Documentation edits were verified with the checks listed below. These checks are not engineering software verification or founder acceptance.
 
-## Session verification and boundaries
+## Founder review correction session — historical record
 
-- Read-only Git verification before edits: local `HEAD` and `origin/main` were `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c`; `git ls-remote origin refs/heads/main` returned the same SHA; worktree was clean.
-- `git diff --check`: passed after removing trailing whitespace introduced in edited Markdown; Git reports only line-ending normalization warnings.
-- Relative internal Markdown-link check across repository Markdown files: passed.
-- Markdown structural check for fenced-block pairing and table row widths in edited documents: passed.
-- Cross-document checks confirmed Python-first is described as approved, concrete Python/tool choices remain proposals, M0 is not accepted, and M1 remains unauthorized.
-- Current local inventory: Python 3.14.3 and uv 0.13.7; pytest, Ruff, mypy, Pyright, markdownlint, and pandoc were not found in PATH. Python 3.11 and 3.9 interpreters are discoverable.
-- Application tests and package compatibility resolution were not run; no application code exists. No dependency or skill installation, provider activation, external integration, remote GitHub mutation, commit, or push occurred.
-- Worktree at report time contains local M0 documentation edits only; these edits are uncommitted and unpushed, as required by the review instructions.
+- This preceding session started at `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c`, before the later published baseline `508ab3e448d6975db7588082f9cc00a3c3834c1d`.
+- Its scope and evidence are historical; the M0 technical closure evidence below supersedes its statements about no package installation and no runtime smoke test.
+
+## M0 technical closure session verification
+
+- Before changes, local `HEAD`, `origin/main`, and live `git ls-remote origin refs/heads/main` were all `508ab3e448d6975db7588082f9cc00a3c3834c1d`; worktree was clean.
+- `uv 0.13.7`, local CPython 3.14.3, `.venv`, and 13 development packages were used. No global Python was changed.
+- `uv lock --check` passed; `uv sync --locked --reinstall` removed and reinstalled the pinned package set. This used the local cache and did not recreate a new empty environment directory.
+- `.venv` Python 3.14.3: pytest 9.2.0, 1 passed; Ruff 0.17.6 check passed; Ruff format check passed (5 files); mypy 2.4.1 passed (5 source files).
+- `uv audit --locked` reported no known vulnerabilities/adverse statuses across 13 packages at the time of checking. It is experimental and is not a complete security assessment. CycloneDX export omitted license fields; it is not treated as license evidence.
+- A Python-based Markdown pass checked all 31 Markdown files: relative internal links resolved and fenced code blocks were paired. `git diff --check` passed. Git emitted only LF-to-CRLF normalization warnings for tracked files.
+- Only Windows x64 CPython 3.14.3 was executed. Python 3.12/3.13 and other OS/architecture combinations remain unverified. No scientific package, Hypothesis, skill, model, provider, proprietary tool, or M1 functionality was installed, activated or implemented.
+- Monetary expenditure: USD 0. No external AI or paid service was used; the advisory check sent public package metadata to its service and no private project data.
+- M0 acceptance remains Pending; M1–M7 remain unauthorized. The technical verification evidence does not constitute founder milestone acceptance.

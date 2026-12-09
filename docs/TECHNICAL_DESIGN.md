@@ -106,11 +106,11 @@ One primary language reduces packaging, skill, testing, and contribution costs. 
 
 ### M0 focused Python technology-readiness assessment
 
-**Status:** evidence-based proposal for founder review; no package installation, environment synchronization, compatibility test, or runtime benchmark was performed. Python-first is approved (DI-001); the supported-version range and tool choices below are recommendations, not approved implementation decisions.
+**Status:** This section records the M0 technical baseline approved by the founder on 2026-12-08 and the local M0 verification. It does not approve future runtime/scientific dependencies or establish product readiness. Python-first is approved by DI-001; the M0 target range and tool configuration below are implemented for the foundation, with support limited to verified evidence recorded in `project-management/M0_ACCEPTANCE.md`.
 
 #### Supported Python range
 
-**Preferred baseline to approve:** declare `requires-python = ">=3.12,<3.15"`; run the test matrix on Python 3.12, 3.13, and 3.14. Do not claim support for Python 3.15 until the selected scientific stack publishes compatible releases and ElectriForge verifies it. As of this review date, Python 3.12 remains in security-fix support through October 2028; 3.13 through October 2029; and 3.14 through October 2030. Current NumPy 2.5 supports 3.12–3.14, while SciPy 1.17 documents Python 3.11–3.14. The current pvlib metadata declares Python `>=3.11` and minimum NumPy/pandas/SciPy versions; this is metadata compatibility, not a tested ElectriForge combination. These overlapping support declarations make 3.12–3.14 a reasonable initial intersection, subject to a full resolver and platform matrix before adoption. [Python version lifecycle](https://devguide.python.org/versions/), [NumPy 2.5 release notes](https://numpy.org/doc/stable/release/2.5.0-notes.html), [SciPy 1.17 release notes](https://docs.scipy.org/doc/scipy/release/1.17.0-notes.html), [pvlib project metadata](https://github.com/pvlib/pvlib-python/blob/main/pyproject.toml).
+The approved M0 project declaration is `requires-python = ">=3.12,<3.15"`, with Python 3.14.3 as the preferred local interpreter candidate. Do not claim runtime support for Python 3.12/3.13 or other platforms until tested. Do not claim Python 3.15 support until the selected scientific stack publishes compatible releases and ElectriForge verifies it. As of the research date, Python 3.12 remains in security-fix support through October 2028; 3.13 through October 2029; and 3.14 through October 2030. Current NumPy 2.5 supports 3.12–3.14, while SciPy 1.17 documents Python 3.11–3.14. Current pvlib metadata declares Python `>=3.11` and minimum NumPy/pandas/SciPy versions; this is upstream metadata compatibility, not tested ElectriForge compatibility. [Python version lifecycle](https://devguide.python.org/versions/), [NumPy 2.5 release notes](https://numpy.org/doc/stable/release/2.5.0-notes.html), [SciPy 1.17 release notes](https://docs.scipy.org/doc/scipy/release/1.17.0-notes.html), [pvlib project metadata](https://github.com/pvlib/pvlib-python/blob/main/pyproject.toml).
 
 Alternative A, `>=3.12,<3.15`, prioritizes a current and supportable scientific runtime, with three interpreter versions to verify. Alternative B, `>=3.13,<3.15`, reduces the compatibility matrix and avoids supporting the oldest candidate, but shortens the user compatibility range and leaves out Python 3.12 environments. Supporting `<3.16` now would be premature because the present scientific stack evidence does not establish 3.15 compatibility. In all cases, support also depends on OS/architecture wheels, selected transitive dependencies, and CI coverage; declaring a range alone does not prove it.
 
@@ -124,7 +124,7 @@ Alternative A, `>=3.12,<3.15`, prioritizes a current and supportable scientific 
 | pvlib | Current repository metadata declares Python >=3.11, NumPy >=1.23.2, pandas >=1.5, SciPy >=1.9.2, plus pytz, requests, h5py, tzdata; BSD-3-Clause | Keep as a focused PV method candidate for M2/M3. Its larger mandatory dependency set makes it inappropriate for a generic M0 base environment; assess required features and all transitive/platform artifacts first. |
 | Pydantic / Pint | Shape/schema validation and unit-aware quantity candidates, respectively; neither establishes physical truth | Defer both until boundary-contract and unit prototypes establish need. A standard-library dataclass plus explicit validation is the lower-dependency alternative; canonical unit identifiers and checked conversions are the alternative to a runtime unit library. |
 
-Compatibility claims above are upstream declarations or documentation; no dependency resolution, package import, platform build, or cross-version test was executed. Prefer a small base dependency group and explicit optional groups for domain-specific capabilities. Do not install the full DI-002 ecosystem.
+Compatibility claims for scientific candidates above are upstream declarations or documentation; they are not installed or validated in ElectriForge. The M0 development tool lock was resolved, installed and tested on Windows x64 CPython 3.14.3 only. Prefer a small base dependency group and explicit optional groups for domain-specific capabilities. Do not install the full DI-002 ecosystem.
 
 #### Dependency management, testing, and quality tools
 
@@ -136,7 +136,7 @@ Compatibility claims above are upstream declarations or documentation; no depend
 | Static typing | Choose one of mypy (MIT) or Pyright (MIT) after evaluating contributor/editor workflow; begin at public module boundaries. | Running both by default duplicates findings and configuration. Runtime validation is still required for user/file/model inputs. [mypy license](https://github.com/python/mypy/blob/master/LICENSE), [Pyright license](https://github.com/microsoft/pyright/blob/main/LICENSE). |
 | Security/license review | Before the first package selection, define a local lockfile audit and notice/SBOM review; consider pip-audit (Apache-2.0) for known Python advisories. Pin and review any CI actions by immutable SHA only after CI authorization. | No scanner catches all malicious packages, license obligations, or unknown vulnerabilities; manual transitive review and update ownership remain necessary. [pip-audit](https://github.com/pypa/pip-audit). |
 
-This is a proposed minimal quality baseline, not authorization to install: pytest, Ruff, one type checker, and optionally Hypothesis and pip-audit. A sensible first runtime calculation group would begin with NumPy only if needed; pandas and pvlib should be added when the approved data/model workflow requires them. SciPy should remain optional. Record exact versions, license files, source index, artifact hashes, and platform support during dependency approval.
+The M0 development baseline uses pytest, Ruff, mypy and uv. Exact direct constraints and resolved transitives are recorded in `pyproject.toml`, `uv.lock` and `project-management/M0_ACCEPTANCE.md`. Hypothesis, scientific runtime packages and separate audit/SBOM packages remain deferred. A later first runtime calculation group may begin with NumPy if required; pandas and pvlib should be added only when an approved workflow needs them. SciPy should remain optional. Reassess exact versions, licenses, artifact provenance, hashes and platform support before later dependency changes.
 
 #### Reproducibility and local execution controls
 
@@ -152,11 +152,11 @@ This is a proposed minimal quality baseline, not authorization to install: pytes
 
 | Decision | Recommendation | Approval/status |
 |---|---|---|
-| Supported Python versions | `>=3.12,<3.15`, test 3.12–3.14 | Founder decision pending. |
-| Dependency manager and lock | uv project workflow + committed `uv.lock`; compare again if portability/tool governance requirements change | Founder decision pending; no sync/install performed. |
-| Minimal test/quality tools | pytest + Ruff + one type checker; add Hypothesis for scientific invariants; pip-audit/license notice review before releases | Proposed; packages not installed. |
+| Supported Python versions | Declare `>=3.12,<3.15`; preferred local interpreter 3.14.3 | Founder-approved M0 target. Executed only on Windows x64 CPython 3.14.3; full range not runtime-verified. |
+| Dependency manager and lock | uv project workflow, `pyproject.toml`, committed `uv.lock` | Founder-approved baseline; uv 0.13.7 used, locked reinstall and lock check passed. |
+| Minimal test/quality tools | pytest, Ruff, mypy; introduce Hypothesis with justified scientific properties | Installed and passed M0 checks; Hypothesis deferred. |
 | Initial scientific dependencies | Requirement-driven; NumPy candidate first, pandas/pvlib only for approved PV workflow, SciPy only when needed | No package set approved. |
-| Build backend and runtime architecture | Defer until package/application boundary and distribution mode are scoped | Unresolved; not a blocker for documentary M0 closure, but blocks a reproducible code environment and implementation readiness. |
+| Build backend and runtime architecture | M0 virtual project uses `package = false`; no build backend | M0 does not build/distribute a package. Reassess when a concrete application/distribution use case is authorized. |
 
 ## 4. Application and AI orchestration
 
@@ -347,3 +347,37 @@ DT-001–DT-010 and DI-001–DI-012 in `DECISIONS.md`; M0 only is currently auth
 - Original document license, brand clearance, contribution/legal governance, and professional liability posture remain open.
 - CI quotas, free tiers and commercial terms can change; verify when a decision is made.
 - Architecture documentation cannot establish security controls; implementation and independent security testing are required before protected features are enabled.
+
+## 15. M0 technical closure selection
+
+**Authority:** Founder-approved M0 Technical Closure Authorization dated 2026-12-08. This section defines only the M0 local development foundation; it does not approve M1 functionality or scientific runtime dependencies.
+
+### Selected M0 toolchain
+
+| Component | M0 selection | Reason and boundary |
+|---|---|---|
+| Interpreter target | `>=3.12,<3.15`; prefer installed CPython 3.14.3 locally; declare `.python-version` as `3.14.3` | Target range is approved, not a support claim. This host has 3.14.3; 3.12/3.13 execution remains unverified. Do not alter system-wide interpreters. |
+| Project and lock | `pyproject.toml`, uv 0.13.7 already available, committed `uv.lock` | Approved tools; universal resolution, locked artifacts and local environment. The uv lock format is tool-specific; exact uv tool version should be documented for reconstruction. |
+| Package build/install behavior | uv virtual project (`[tool.uv] package = false`) for M0 | The source namespaces are imported by pytest from `src`; no build backend is needed for an internal smoke test. This avoids an untracked isolated build dependency and packaging work before distribution is a requirement. Select a backend when packaging/release becomes an authorized objective. [uv virtual project setting](https://docs.astral.sh/uv/reference/settings/#package). |
+| Tests | pytest `>=9.2,<10` | MIT, mature Python test runner; current upstream package metadata declares Python >=3.10 and Windows/POSIX classifiers. [pytest metadata](https://github.com/pytest-dev/pytest/blob/main/pyproject.toml). |
+| Formatting and linting | Ruff `>=0.17,<0.18` | MIT; one maintained tool handles both tasks and supports `pyproject.toml`; avoids separate Black/isort/Flake8 stack. [Ruff repository](https://github.com/astral-sh/ruff). |
+| Static type checking | mypy `>=2.4,<3` | MIT; upstream metadata declares Python >=3.10, with classifiers through 3.15. Chosen over Pyright to avoid a Node runtime in the minimal local toolchain. Static typing does not validate runtime inputs or engineering correctness. [mypy metadata](https://github.com/python/mypy/blob/master/pyproject.toml). |
+| Property-based tests | Defer Hypothesis | No scientific behavior or nontrivial domain invariant exists in the M0 package skeleton. Add when a later authorized deterministic computation provides meaningful properties to test. |
+| Scientific runtime dependencies | None for M0 | NumPy, pandas, SciPy, SymPy, Pint, Pydantic, pvlib and other DI-002 candidates remain deferred until a concrete authorized capability requires them. |
+
+Ranges in `pyproject.toml` express acceptable update windows; `uv.lock` pins exact versions and artifact hashes. Before environment sync, inspect the generated lock for Python markers, package source, licenses, hashes, transitive packages and compatibility. Updating within a range still requires reviewing lock changes. No dependency is an engineering validation authority.
+
+### M0 package boundary
+
+Use a `src/electriforge` source tree with small `domain`, `application`, and `adapters` namespaces, each limited to boundary documentation and initialization. Configure uv as a virtual project (`package = false`) and pytest's `pythonpath` to load the source tree. No build backend or package distribution is established in M0. No database, provider, UI, engineering calculation, PV model, tool integration, project persistence or orchestration behavior is part of this package skeleton. A single smoke test verifies source importability and namespace presence; it does not claim that the complete hexagonal architecture has been implemented.
+
+### Security, licensing and reproducibility gates
+
+- uv, pytest, Ruff, mypy and setuptools are reviewed under their upstream project licensing declarations; the exact resolved artifacts and any bundled/transitive notices must be checked from lock and distribution metadata before sync. Known vulnerability checks and SBOM output are evidence aids, not a complete supply-chain guarantee.
+- Use uv's `audit-command` only if exposed by the installed uv version; it is documented as preview and requires network access to vulnerability data. This sends public package coordinates, not ElectriForge project content. `uv export --format cyclonedx1.5` is an optional local SBOM output; do not commit generated reports unless explicitly requested.
+- Keep `.venv`, caches, audit output, credentials and local artifacts out of Git. Installation and tests operate only in the repository's project-local environment. Do not permit normal application workflows to install or update packages.
+- No external AI, private data transfer, paid service, or remote infrastructure is involved in this M0 setup.
+
+### Compatibility evidence boundaries
+
+`uv lock --check` and universal resolution establish that metadata constraints resolve for the declared Python range; only actual `uv sync --locked` and test/type/lint runs on an interpreter establish execution evidence for that interpreter and current host platform. This host's verified Python 3.14.3 run cannot establish 3.12/3.13 runtime support, Linux/macOS compatibility, other architectures, scientific-package compatibility, or scientific validity.

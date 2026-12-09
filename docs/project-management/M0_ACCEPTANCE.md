@@ -1,37 +1,82 @@
 # M0 — Technical Foundation Acceptance Record
 
-**Authorization:** M0 authorized by founder, 2026-12-08.
+**Founder authorization:** Technical baseline and M0 completion authorized, 2026-12-08.
 **Acceptance authority:** Founder.
-**Founder review disposition:** Favorable with corrections required.
 **Current work state:** In Review; M0 is not accepted.
-**M1 status:** Not authorized.
+**M1–M7:** Not authorized.
+**Authorized monetary budget:** USD 0; actual recorded spend USD 0.
 
-## Evidence and disposition
+## Baseline and evidence
 
-| Criterion | Documentary completion | Technical evidence verified | Founder decision | Remaining blocker or unresolved item |
+The earlier M0 documentation session began from `fadfb98413208544250947101001f358d8cbfdfc`. The first published M0 baseline was `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c`. The founder correction session began from `3f9b8ae`; the current technical closure session began from clean local and remote `main` at `508ab3e448d6975db7588082f9cc00a3c3834c1d`. These are distinct historical states, not interchangeable baselines.
+
+| Criterion | Documentary completion | Technical evidence verified | Founder decision | Remaining blocker or limitation |
 |---|---|---|---|---|
-| DT-001–DT-010 and DI-001–DI-012 consolidated | Documented in `../DECISIONS.md` and linked design records | Documentation presence reviewed; no implementation verification applies | Pending formal M0 acceptance | None for recording; founder review remains. |
-| Historical and published Git baselines distinguished | Status record identifies `fadfb98` as prior session start and `3f9b8ae` as published M0 baseline | Pre-edit local HEAD, tracking branch, clean worktree, and live `origin/main` ref independently checked; all resolved to `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c` | Pending formal M0 acceptance | Subsequent uncommitted review edits are not yet committed or pushed; no such action is authorized in this review. |
-| Python-first authority stated consistently | `AGENTS.md` and technical design identify Python-first as approved, while version/tool choices remain open | Targeted cross-document search passed; no contradictory blanket statement remains in the reviewed baseline | Pending formal M0 acceptance | None identified in the reviewed baseline. |
-| Python technology readiness assessed | Proposed Python 3.12–3.14 range, compatibility notes, alternatives, dependency locking, test/quality, licensing/security, and reproducibility documented | Primary-source documentation reviewed; no dependency resolver, installation, interpreter matrix, or runtime tests performed | Supported range, uv and test tool choices pending | Full package/platform matrix and explicit package-install authorization required before runtime verification. |
-| Charter, scope, WBS, schedule and status reporting | Records present; WBS/status dimensions refined | Internal reference/format checks pending final run | Pending formal M0 acceptance | Effort, dates and founder capacity remain TBD. |
-| Risk, issue, change, quality, budget and traceability records | Records present | Documentary review only | Pending formal M0 acceptance | Owners/reviews remain TBD where noted. |
-| Local development foundation within M0 scope | `.editorconfig`, `.gitignore`, prior local tool inventory documented | Config reviewed as non-executing; current tool inventory check pending | Exact Python/tool environment choices pending | No manifest/lockfile prepared; installs remain separately unauthorized. |
-| Security and quality foundations | Plans documented in `QUALITY_AND_RESOURCE_PLAN.md`, `../SECURITY.md`, and `../VALIDATION.md` | No runtime security control or security test claimed | Future control design/acceptance pending | Documented plans do not yet protect an executing application. |
-| Skills and tool governance | Review/adoption gates documented | No skill installed or executed; full manifest audit remains incomplete | Any adoption pending separate authorization | This is not a blocker to documentary M0 closure if the incomplete audit remains explicit. |
-| Monetary expenditure remains USD 0 | Budget/resource record documents cap and session ledger | No paid service, subscription, deployment, or infrastructure activated in this work | USD 0 cap remains approved | None identified. |
-| M1 scope and acceptance proposal exists | Roadmap/WBS contain proposed boundaries | No M1 behavior implemented or verified | M1 authorization pending and separate | M1 must remain unauthorized until explicit approval. |
+| DT-001–DT-010 and DI-001–DI-012 | Consolidated in `../DECISIONS.md`; authority is retained by founder | Decision references and scope checked | Technical baseline approved; milestone acceptance pending | No M1–M7 authorization |
+| M0 authorization and change control | Authorization recorded in `CHANGE_REGISTER.md` as CR-003 before environment setup | Approval scope reviewed against actual changes | M0 only approved | No agent frameworks, product features, services, or proprietary software included |
+| Python/toolchain selection | Python `>=3.12,<3.15`; `.python-version` prefers 3.14.3; uv, pytest, Ruff, mypy selected | Universal lock resolution succeeded for declared Python range | Baseline direction approved; M0 founder acceptance pending | Lock resolution is not runtime support evidence for each interpreter/platform |
+| Dependency set and exact versions | `pyproject.toml` describes direct development dependencies; `uv.lock` pins complete graph and artifact hashes | 13 development packages installed from lock; no ElectriForge runtime dependencies | Package set is M0-only | Exact licenses reviewed from project and PyPI metadata; publisher provenance is not fully attested |
+| Reproducible local environment | Project-local `.venv`, `uv.lock`, `.python-version`, documented setup commands | `uv sync --locked --reinstall` removed/reinstalled all locked packages; `uv lock --check` passed | Pending milestone acceptance | Directory was not deleted and recreated; reinstall used local cache. A pristine-path reconstruction was not demonstrated |
+| Minimal package boundary | `src/electriforge` namespaces for domain, application and adapters; no future product logic | Smoke test imported package and namespaces, 1 passed | Pending milestone acceptance | Package is a scaffold only; no persistence, AI, PV computation, UI, or tool integration |
+| Test and quality checks | pytest, Ruff format/lint, mypy configured | All commands passed on Windows x64 CPython 3.14.3: pytest 1 passed; Ruff lint passed; Ruff format check passed (5 files); mypy passed (5 source files) | Pending milestone acceptance | No application behavior exists to validate beyond import smoke test |
+| Python compatibility | Target range and matrix limitations documented in quality plan | Successfully installed and ran only CPython 3.14.3 on Windows x64; universal dependency resolution covers declared range | Pending milestone acceptance | Python 3.12, 3.13 and other OS/architectures untested |
+| Vulnerability and license review | Direct/transitive package review and security limitations documented | `uv audit --locked` reported no known vulnerabilities/adverse project statuses for 13 packages at audit time | Evidence available for review | Audit command is experimental and network-backed; clean result is not a security guarantee. CycloneDX export omitted license fields and is not used as license evidence |
+| Documentation and project controls | WBS, schedule, traceability, risk/issues, budget, quality, change and status records updated | Repository links/format checks and `git diff --check` final checks recorded below | Pending milestone acceptance | Human effort/capacity and dates remain TBD |
+| Monetary budget | USD 0 cap documented | No paid service or infrastructure activated; no monetary expenditure | USD 0 remains approved | Local compute, electricity and maintenance still have non-monetary costs |
+| Skills and external frameworks | Adoption review gates documented | No skills, AI framework, model, provider, proprietary tool or third-party installation script installed or executed | No adoption approved | Full skill manifest audit remains incomplete; not required for this foundation |
+| M1 proposal | M1 boundaries and dependencies recorded in roadmap/WBS | No M1 behavior implemented or tested | Separate authorization pending | M1 remains prohibited until explicit founder approval |
 
-## Verification level
+## Exact dependency inventory
 
-The evidence in this record is primarily documentary and repository-state verification. It does not establish software behavior, scientific accuracy, security effectiveness, regulatory compliance, or engineering validation. No application code exists in this M0 scope; no application tests were run. The Python compatibility assessment is based on current upstream documentation and package metadata, not an installed/resolved combination.
+`pyproject.toml` declares three direct development dependencies. All remaining packages below are transitives in the locked graph. All are development-only; the ElectriForge package has no runtime dependency.
+
+| Package | Version | Role | License metadata reviewed |
+|---|---:|---|---|
+| mypy | 2.4.1 | Static type checker | MIT |
+| pytest | 9.2.0 | Test runner | MIT |
+| Ruff | 0.17.6 | Linter and formatter | MIT |
+| ast-serialize | 0.13.1 | mypy transitive | MIT |
+| colorama | 0.4.6 | pytest transitive | BSD license classifier |
+| iniconfig | 2.3.1 | pytest transitive | MIT |
+| librt | 0.17.0 | mypy transitive | MIT |
+| mypy-extensions | 1.2.0 | mypy transitive | MIT |
+| packaging | 26.4 | pytest transitive | Apache-2.0 OR BSD-2-Clause |
+| pathspec | 1.1.1 | mypy transitive | MPL-2.0 |
+| pluggy | 1.7.0 | pytest transitive | MIT |
+| Pygments | 2.21.0 | pytest transitive | BSD-2-Clause |
+| typing-extensions | 4.16.0 | mypy transitive | PSF-2.0 |
+
+License information was assessed from upstream project metadata and PyPI metadata, not from a license-identified SBOM. Recheck applicable notices before redistribution or product packaging. `uv.lock` contains hashes for resolved distributions; this provides integrity checking but does not establish every publisher's provenance.
+
+## Commands and results
+
+Executed from the repository root on Windows x64 with CPython 3.14.3 and uv 0.13.7:
+
+| Command / check | Result |
+|---|---|
+| `uv lock --python <explicit CPython 3.14.3 path>` | Passed; universal resolution of 14 total projects/packages |
+| `uv sync --locked` | Passed; installed 13 packages into project-local `.venv` |
+| `uv sync --locked --reinstall` | Passed; uninstalled/reinstalled the exact locked 13 packages |
+| `uv lock --check --python <explicit CPython 3.14.3 path>` | Passed; lock consistent, 14 resolved entries |
+| `python -m pytest` using `.venv` interpreter | Passed; 1 test passed on Windows, CPython 3.14.3, pytest 9.2.0 |
+| `ruff check src tests` | Passed; all checks passed |
+| `ruff format --check src tests` | Passed; 5 files already formatted |
+| `mypy src tests` | Passed; no issues in 5 source files |
+| `uv audit --locked --python-version 3.14 --python-platform x86_64-pc-windows-msvc` | Passed; no known vulnerabilities or adverse project statuses found across 13 packages at audit time |
+| `git diff --check` and repository Markdown internal-link/structure checks | Passed; final result recorded in project status |
+
+uv emitted a cross-filesystem cache warning and fell back from hardlinks to copying package files; installation succeeded. uv's Python discovery initially encountered an invalid `C:\Windows\System32\python.exe` PATH entry; explicit interpreter selection and a project-venv-first PATH resolved the command execution. No global Python installation was modified. The forced reinstall reused uv's local cache; it was not a fresh empty-directory recreation.
+
+## Scope exclusions and deferred work
+
+NumPy, SciPy, pandas, SymPy, Pint, Pydantic, pvlib, Hypothesis and other scientific/runtime packages are deferred because M0 contains no scientific engine or domain behavior. Hypothesis is better introduced with scientific properties/invariants under M2/M3. No build backend was added: `uv` manages this virtual project with `package = false`, and the package is not built or distributed in M0. This avoids a build dependency for an unused capability.
+
+No runtime security controls, scientific accuracy, regulatory compliance, professional engineering validation, or production readiness are established by these checks. No API/service was activated and no private engineering data was transferred.
 
 ## Founder acceptance decision
 
-**Decision:** Pending. No founder acceptance is recorded by this document. The favorable-with-corrections disposition is a review outcome, not milestone acceptance. Record an explicit founder decision here after the corrections and evidence are reviewed.
+**M0 acceptance:** `Pending` — this agent does not accept the milestone on the founder's behalf.
+**Founder/date:** `TBD`.
+**M1 authorization:** `Not granted`; requires separate explicit approval.
 
-**M0 acceptance:** `Pending`
-**Founder/date:** `TBD`
-**Evidence or conditions:** `TBD`
-
-M1 requires separate explicit authorization even if M0 is subsequently accepted.
+The evidence supports a recommendation for founder review. Remaining limitations include the untested Python 3.12/3.13 and non-Windows matrix, non-pristine environment reconstruction, partial publisher-provenance assurance, incomplete external skill manifest review, and founder acceptance itself.
