@@ -12,6 +12,59 @@ The earlier M0 documentation session began from `fadfb98413208544250947101001f35
 
 The technical foundation was published as commit `e72de9ed812cd766b0f0e5589f71b829fd20ba15` (`Build reproducible M0 Python foundation`) on `main`; local tracking and live remote refs were verified after push. This publication does not constitute M0 acceptance.
 
+The cross-platform verification baseline for this session is commit `94560ba31ef6a2e1500d85a08f0db1206b235b6e`. At verification time, local `main`, `origin/main`, and live `refs/heads/main` all matched this commit. The remote base did not change from the Linux evidence commit supplied by the founder, so Linux was not rerun.
+
+## Clean-copy platform verification
+
+| Operating system | Architecture | Python | uv | Commit | Result and evidence quality |
+|---|---|---|---|---|---|
+| Windows 10 (version 10.0.19045-SP0) | AMD64 / x86_64; uv target `x86_64-pc-windows-msvc` | CPython 3.14.3 | 0.13.7 (`316c827e0`, Windows x86_64) | `94560ba31ef6a2e1500d85a08f0db1206b235b6e` | Fresh clone and separate empty uv cache. `uv sync --locked`, `uv lock --check`, pytest, Ruff lint, mypy, and `git diff --check` passed. `ruff format --check src tests` **failed**: system Git has `core.autocrlf=true`, checkout files were `i/lf w/crlf`, and Ruff reported all five Python files would be reformatted. Working tree remained clean. |
+| Linux (founder-reported) | x86_64; distribution not provided | CPython 3.12.16 | 0.13.13; build details not provided | `94560ba31ef6a2e1500d85a08f0db1206b235b6e` | Founder reports that a clean installation passed. This evidence was not independently executed in this session; the exact distribution, clean-copy/cache procedure, quality-command results, and outputs were not supplied. Do not infer that the full command matrix passed. |
+| macOS | Not available | Not run | Not run | Target: `94560ba31ef6a2e1500d85a08f0db1206b235b6e` | Pending: no macOS host or remote macOS execution environment was available. No compatibility claim is made. |
+
+### Windows commands and results
+
+The checkout was created at a new temporary path using `git clone --no-checkout`, then `git checkout --detach 94560ba31ef6a2e1500d85a08f0db1206b235b6e`. A separate, initially empty `UV_CACHE_DIR` was created for the test. No prior `.venv` or uv cache was used; `uv sync --locked` downloaded and installed the 13 locked development packages into a new project `.venv`. No project files were changed.
+
+| Command | Result |
+|---|---|
+| `uv sync --locked --python <CPython 3.14.3 path>` | Passed; created `.venv`, downloaded and installed all 13 locked packages |
+| `uv lock --check --python <CPython 3.14.3 path>` | Passed; 14 total lock entries resolved |
+| `\.venv\Scripts\python.exe -m pytest` | Passed; 1 test passed, pytest 9.2.0 |
+| `\.venv\Scripts\ruff.exe check src tests` | Passed |
+| `\.venv\Scripts\ruff.exe format --check src tests` | **Failed**; five files reported as needing formatting after Git's CRLF checkout conversion |
+| `\.venv\Scripts\mypy.exe src tests` | Passed; no issues in 5 source files |
+| `git diff --check` | Passed; clean checkout |
+
+Git reported `core.autocrlf=true` from `C:/Program Files/Git/etc/gitconfig`; `git ls-files --eol` showed index LF and working-tree CRLF for Python files, with no `.gitattributes` override. This is a reproducibility issue for the requested exact Ruff command on this Windows Git configuration. No line-ending setting or repository file was changed during this verification-only authorization.
+
+### Reproduction procedure for macOS
+
+Run on the target Mac using a fresh path and fresh uv cache. Record the macOS version, `uname -m`, the exact CPython version selected within `>=3.12,<3.15`, `uv --version`, and the resulting commit before evaluating output. Ensure both paths do not already exist.
+
+```sh
+git clone --no-checkout https://github.com/jaguzmano09/electriforge.git /tmp/electriforge-m0-macos-94560ba
+git -C /tmp/electriforge-m0-macos-94560ba checkout --detach 94560ba31ef6a2e1500d85a08f0db1206b235b6e
+export UV_CACHE_DIR=/tmp/electriforge-uv-cache-macos-94560ba
+mkdir "$UV_CACHE_DIR"
+cd /tmp/electriforge-m0-macos-94560ba
+export PYTHON=python3.14 # Choose another available python3.12, python3.13, or python3.14 if needed.
+"$PYTHON" --version
+uname -m
+uv --version
+uv sync --locked --python "$PYTHON"
+uv lock --check --python "$PYTHON"
+.venv/bin/python -m pytest
+.venv/bin/ruff check src tests
+.venv/bin/ruff format --check src tests
+.venv/bin/mypy src tests
+git diff --check
+git rev-parse HEAD
+git status --short
+```
+
+Select a CPython release within `>=3.12,<3.15`; report its exact patch version. If Python or uv is absent, do not install globally as part of this evidence procedure; report the platform as blocked or use an explicitly authorized isolated interpreter/tool installation. Test each Mac architecture separately; results on Apple Silicon do not establish Intel macOS compatibility, or vice versa.
+
 | Criterion | Documentary completion | Technical evidence verified | Founder decision | Remaining blocker or limitation |
 |---|---|---|---|---|
 | DT-001–DT-010 and DI-001–DI-012 | Consolidated in `../DECISIONS.md`; authority is retained by founder | Decision references and scope checked | Technical baseline approved; milestone acceptance pending | No M1–M7 authorization |
@@ -20,8 +73,8 @@ The technical foundation was published as commit `e72de9ed812cd766b0f0e5589f71b8
 | Dependency set and exact versions | `pyproject.toml` describes direct development dependencies; `uv.lock` pins complete graph and artifact hashes | 13 development packages installed from lock; no ElectriForge runtime dependencies | Package set is M0-only | Exact licenses reviewed from project and PyPI metadata; publisher provenance is not fully attested |
 | Reproducible local environment | Project-local `.venv`, `uv.lock`, `.python-version`, documented setup commands | `uv sync --locked --reinstall` removed/reinstalled all locked packages; `uv lock --check` passed | Pending milestone acceptance | Directory was not deleted and recreated; reinstall used local cache. A pristine-path reconstruction was not demonstrated |
 | Minimal package boundary | `src/electriforge` namespaces for domain, application and adapters; no future product logic | Smoke test imported package and namespaces, 1 passed | Pending milestone acceptance | Package is a scaffold only; no persistence, AI, PV computation, UI, or tool integration |
-| Test and quality checks | pytest, Ruff format/lint, mypy configured | All commands passed on Windows x64 CPython 3.14.3: pytest 1 passed; Ruff lint passed; Ruff format check passed (5 files); mypy passed (5 source files) | Pending milestone acceptance | No application behavior exists to validate beyond import smoke test |
-| Python compatibility | Target range and matrix limitations documented in quality plan | Successfully installed and ran only CPython 3.14.3 on Windows x64; universal dependency resolution covers declared range | Pending milestone acceptance | Python 3.12, 3.13 and other OS/architectures untested |
+| Test and quality checks | pytest, Ruff format/lint, mypy configured | Initial local checkout checks passed on Windows x64 CPython 3.14.3. In the new clean Windows clone, pytest, Ruff lint, mypy, and diff check passed, but Ruff format check failed after Git converted LF files to CRLF | Pending milestone acceptance | Resolve cross-platform line-ending behavior; no application behavior exists beyond import smoke test |
+| Python compatibility | Target range and matrix limitations documented in quality plan | Clean Windows environment installed and ran on CPython 3.14.3. Founder reports Linux x86_64 clean installation on CPython 3.12.16; independently unverified | Pending milestone acceptance | macOS untested; Linux quality command details not supplied; do not generalize beyond tested/reported combinations |
 | Vulnerability and license review | Direct/transitive package review and security limitations documented | `uv audit --locked` reported no known vulnerabilities/adverse project statuses for 13 packages at audit time | Evidence available for review | Audit command is experimental and network-backed; clean result is not a security guarantee. CycloneDX export omitted license fields and is not used as license evidence |
 | Documentation and project controls | WBS, schedule, traceability, risk/issues, budget, quality, change and status records updated | Repository links/format checks and `git diff --check` final checks recorded below | Pending milestone acceptance | Human effort/capacity and dates remain TBD |
 | Monetary budget | USD 0 cap documented | No paid service or infrastructure activated; no monetary expenditure | USD 0 remains approved | Local compute, electricity and maintenance still have non-monetary costs |
@@ -52,7 +105,7 @@ License information was assessed from upstream project metadata and PyPI metadat
 
 ## Commands and results
 
-Executed from the repository root on Windows x64 with CPython 3.14.3 and uv 0.13.7:
+Historical initial M0 setup in the original Windows checkout, using CPython 3.14.3 and uv 0.13.7 (not the fresh-copy matrix below):
 
 | Command / check | Result |
 |---|---|
@@ -81,4 +134,4 @@ No runtime security controls, scientific accuracy, regulatory compliance, profes
 **Founder/date:** `TBD`.
 **M1 authorization:** `Not granted`; requires separate explicit approval.
 
-The evidence supports a recommendation for founder review. Remaining limitations include the untested Python 3.12/3.13 and non-Windows matrix, non-pristine environment reconstruction, partial publisher-provenance assurance, incomplete external skill manifest review, and founder acceptance itself.
+The evidence supports founder review, not acceptance. Remaining limitations include the reproducible Windows Ruff format failure under CRLF checkout, macOS not tested, Linux evidence not independently verified and lacking full command details, untested Python versions/architectures beyond those reported, partial publisher-provenance assurance, incomplete external skill manifest review, and founder acceptance itself.
