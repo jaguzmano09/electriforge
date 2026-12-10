@@ -7,7 +7,8 @@
 **Historical baseline for the original M0 documentation session:** `fadfb98413208544250947101001f358d8cbfdfc` (`docs: consolidate technical design baseline`), recorded as clean and aligned at that session's start. This is not the subsequently published M0 baseline.
 
 **Published M0 baseline:** `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c` (`docs: establish M0 project management baseline`), committed 2026-12-08 19:08:54 -05:00.
-**Current verification baseline:** `94560ba31ef6a2e1500d85a08f0db1206b235b6e`; local and live `origin/main` were verified equal before the 2026-12-10 platform checks.
+**Cross-platform verification baseline:** `94560ba31ef6a2e1500d85a08f0db1206b235b6e`; local and live `origin/main` matched before the prior platform checks.
+**Current M0 correction session:** started from clean local and remote `main` at `e710f4599b085fa59c3cd727ca4bee74b345f63a`; line-ending correction commit under verification: `0cc8079a4aa2a89f24903ff9faa015c1dbbef962`.
 
 **Repository state at founder-review start (2026-12-08):** local `main` and `origin/main` both resolve to `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c`; read-only `git ls-remote origin refs/heads/main` returned the same remote SHA; worktree clean before that review's edits.
 **M0 technical closure session baseline (2026-12-08):** local `main` and `origin/main` were independently verified at `508ab3e448d6975db7588082f9cc00a3c3834c1d`; the working tree was clean. The M0 technical foundation was subsequently committed as `e72de9ed812cd766b0f0e5589f71b829fd20ba15` and pushed to `origin/main`. The published remote ref was verified at that commit after push.
@@ -15,7 +16,7 @@
 
 ## Executive status
 
-DT-001–DT-010 and DI-001–DI-012 are incorporated into the decision register. The M0-only foundation uses Python 3.14.3, uv 0.13.7, a locked virtual project and development-only pytest, Ruff and mypy dependencies. A fresh Windows copy verified lock installation and most quality checks, but Ruff format check failed under the machine's `core.autocrlf=true` checkout behavior. Linux clean-install evidence is founder-reported for the same commit; macOS remains untested. M0 is not accepted; M1–M7 remain unauthorized.
+DT-001–DT-010 and DI-001–DI-012 are incorporated into the decision register. The M0-only foundation uses Python 3.14.3, uv 0.13.7, a locked virtual project and development-only pytest, Ruff and mypy dependencies. The scoped `.gitattributes` rule was verified in a fresh Windows clone with `core.autocrlf=true`: all requested checks passed and Python files remained LF. Linux installation evidence is founder-reported only at the original SHA; no corrected-SHA Linux host or Mac was available. M0 is not accepted; M1–M7 remain unauthorized.
 
 ## Work package status
 
@@ -24,7 +25,7 @@ DT-001–DT-010 and DI-001–DI-012 are incorporated into the decision register.
 | M0.1 Project Management Foundation | In Review | Records present; evidence dimensions refined | Internal links/format checks passed | Pending M0 acceptance | Founder effort/capacity and dates remain TBD. |
 | M0.2 Documentation and Decision Consolidation | In Review | Review corrections documented and recorded in CR-002 | Link, formatting, and cross-document checks passed | Pending M0 acceptance | None blocking the authorized documentation corrections. |
 | M0.3 Technical Research and Technology Selection | In Review | M0 toolchain selection and package rationale documented | Lock resolved; exact direct/transitive metadata and advisory audit reviewed | Approved baseline implemented locally; founder acceptance pending | Python 3.12/3.13 and other OS runtime matrix unverified; package provenance not fully attested. |
-| M0.4 Development Infrastructure | In Review | Project-local environment configuration and minimal package documented | Windows fresh-copy lock, pytest, Ruff lint, mypy, diff checks pass; Ruff format fails under CRLF checkout; Linux installation is founder-reported; macOS pending | Technical evidence incomplete; founder acceptance pending | Resolve/document Windows line-ending behavior and obtain macOS evidence; no M1 functionality. |
+| M0.4 Development Infrastructure | In Review | LF rule added for Python files; platform evidence recorded | Corrected SHA Windows fresh-copy: sync, lock, pytest, Ruff lint/format, mypy and diff passed; EOL index/worktree both LF. Linux original-SHA installation founder-reported; corrected-SHA Linux and macOS pending | Technical evidence incomplete; founder acceptance pending | Obtain macOS and corrected-SHA Linux evidence when hosts are available; no M1 functionality. |
 | M0.5 Skills and Tool Governance | In Review | Adoption gates documented | No skills installed/executed; full manifest audit incomplete | Any specific skill adoption pending | Installation remains unauthorized. |
 | M0.6 Security and Quality Foundation | In Review | Plans and controls documented | No runtime controls/security tests implemented | Future capability/security gates pending | These are not runtime security guarantees. |
 | M0.7 Milestone Verification and Acceptance | In Review | Acceptance record updated with actual local evidence and limitations | Documentation, package smoke/quality checks and dependency audit passed within stated scope | Founder acceptance pending; not granted | M0 acceptance decision reserved to founder; remaining compatibility and provenance limitations recorded. |
@@ -48,7 +49,7 @@ DT-001–DT-010 and DI-001–DI-012 are incorporated into the decision register.
 
 - No M1 implementation authorization.
 - Current coverage: Windows x86_64 CPython 3.14.3 independently tested with one Ruff format failure; Linux x86_64 CPython 3.12.16 clean installation is founder-reported but not independently run; macOS is unavailable and pending. Python 3.12/3.13 runtime coverage outside the reported Linux version is not established.
-- Git's system-level `core.autocrlf=true` converts tracked LF Python files to CRLF in a fresh Windows clone; the requested Ruff format check then fails on all five Python files. A repository line-ending policy or documented contributor configuration needs review; no fix was made under verification-only authorization.
+- The original SHA reproduced Ruff's CRLF failure under Git `core.autocrlf=true`. The scoped `.gitattributes` rule fixed it in a fresh Windows clone on `0cc8079a4aa2a89f24903ff9faa015c1dbbef962`; do not change global Git settings. macOS and corrected-SHA Linux checks remain open.
 - Package hashes provide artifact integrity checks, but full publisher provenance attestation was not established; `uv audit` is experimental and its clean result is limited to known advisories/statuses at audit time.
 - Model/provider, remote data policy, hardware targets, PV method/boundary, tolerance and reference data permissions remain open.
 - External source pages often expose mutable branch tips; pin exact revisions before adoption.
@@ -87,10 +88,11 @@ DT-001–DT-010 and DI-001–DI-012 are incorporated into the decision register.
 ## M0 cross-platform verification session — 2026-12-10
 
 - Before testing, local `main`, `origin/main`, and live remote `main` matched at `94560ba31ef6a2e1500d85a08f0db1206b235b6e`; the original worktree was clean.
-- Windows verification used a new clone checked out detached at that SHA and a separately created empty `UV_CACHE_DIR`; no prior `.venv` or uv cache was reused. Host: Windows 10 version 10.0.19045-SP0, AMD64; CPython 3.14.3; uv 0.13.7 (`316c827e0`).
-- Windows `uv sync --locked` and `uv lock --check` passed. pytest passed (1 test), `ruff check` passed, mypy passed (5 source files), and `git diff --check` passed. `ruff format --check src tests` failed because global Git `core.autocrlf=true` checked out five Python files as CRLF; `git ls-files --eol` confirmed index LF / working-tree CRLF. The clean checkout was not modified.
-- Linux x86_64 clean installation at the same SHA with CPython 3.12.16 and uv 0.13.13 is founder-provided evidence. The OS distribution, architecture detail beyond x86_64, command outputs and whether all requested quality commands were run were not independently verified.
-- macOS could not be accessed. Reproduction steps are documented in `M0_ACCEPTANCE.md`; no macOS claim is made.
+- Windows verification at original SHA `94560ba` reproduced the Ruff format failure under `core.autocrlf=true`; full original results remain above in `M0_ACCEPTANCE.md`.
+- The correction session started from `e710f4599b085fa59c3cd727ca4bee74b345f63a`. Commit `0cc8079a4aa2a89f24903ff9faa015c1dbbef962` adds only `.gitattributes` (`*.py text eol=lf`) plus its pre-change register entry. Windows host: Windows 10 version 10.0.19045-SP0, AMD64, CPython 3.14.3, uv 0.13.7 (`316c827e0`). A fresh detached clone used a new empty uv cache and local `core.autocrlf=true`; `git ls-files --eol` showed `i/lf w/lf attr/text eol=lf` for all five Python files.
+- On corrected SHA, `uv sync --locked`, `uv lock --check`, pytest (1 passed), Ruff lint, Ruff format (5 files formatted), mypy (5 source files), and `git diff --check` all passed on Windows.
+- Linux x86_64 clean installation at original SHA `94560ba` with CPython 3.12.16 and uv 0.13.13 remains founder-provided evidence. No Linux environment was available to repeat at the corrected SHA; the only WSL distribution listed was the Docker Desktop utility distribution, which was not started. The OS distribution and full test command outputs remain unverified.
+- macOS could not be accessed. Corrected-SHA reproduction steps are documented in `M0_ACCEPTANCE.md`; no macOS claim is made.
 - After documentation updates, `git diff --check` passed and the Markdown validation script checked all 31 repository Markdown files for relative internal links, table-width consistency, and paired fenced blocks; all passed.
-- Main was unchanged from the reported Linux evidence commit, so no Linux rerun was performed. No source/configuration fixes, dependency installs in the primary worktree, service/CI activation, or M1 implementation occurred. This documentation-only verification report is being committed and pushed under the founder's subsequent standing instruction. Monetary expenditure remains USD 0.
+- No dependencies were installed in the primary worktree; fresh test clone and uv cache were disposable verification environment data under temporary paths. No service/CI was activated and no M1 implementation occurred. Monetary expenditure remains USD 0.
 - M0 acceptance remains Pending. The Windows formatter failure and unavailable macOS evidence are open M0 verification issues; founder review and any remediation authorization remain outstanding.

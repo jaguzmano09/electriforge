@@ -14,6 +14,8 @@ The technical foundation was published as commit `e72de9ed812cd766b0f0e5589f71b8
 
 The cross-platform verification baseline for this session is commit `94560ba31ef6a2e1500d85a08f0db1206b235b6e`. At verification time, local `main`, `origin/main`, and live `refs/heads/main` all matched this commit. The remote base did not change from the Linux evidence commit supplied by the founder, so Linux was not rerun.
 
+For the correction session, the local starting `main` and live remote both matched `e710f4599b085fa59c3cd727ca4bee74b345f63a`. The narrowly scoped `.gitattributes` fix was committed locally as `0cc8079a4aa2a89f24903ff9faa015c1dbbef962` (`Enforce LF for Python files`) before testing that exact revision. This verification copy was cloned with `--no-local` from the local repository because the correction commit had not yet been published at test time. The base `.python-version`, `pyproject.toml`, and `uv.lock` were not changed.
+
 ## Clean-copy platform verification
 
 | Operating system | Architecture | Python | uv | Commit | Result and evidence quality |
@@ -21,6 +23,14 @@ The cross-platform verification baseline for this session is commit `94560ba31ef
 | Windows 10 (version 10.0.19045-SP0) | AMD64 / x86_64; uv target `x86_64-pc-windows-msvc` | CPython 3.14.3 | 0.13.7 (`316c827e0`, Windows x86_64) | `94560ba31ef6a2e1500d85a08f0db1206b235b6e` | Fresh clone and separate empty uv cache. `uv sync --locked`, `uv lock --check`, pytest, Ruff lint, mypy, and `git diff --check` passed. `ruff format --check src tests` **failed**: system Git has `core.autocrlf=true`, checkout files were `i/lf w/crlf`, and Ruff reported all five Python files would be reformatted. Working tree remained clean. |
 | Linux (founder-reported) | x86_64; distribution not provided | CPython 3.12.16 | 0.13.13; build details not provided | `94560ba31ef6a2e1500d85a08f0db1206b235b6e` | Founder reports that a clean installation passed. This evidence was not independently executed in this session; the exact distribution, clean-copy/cache procedure, quality-command results, and outputs were not supplied. Do not infer that the full command matrix passed. |
 | macOS | Not available | Not run | Not run | Target: `94560ba31ef6a2e1500d85a08f0db1206b235b6e` | Pending: no macOS host or remote macOS execution environment was available. No compatibility claim is made. |
+
+### Corrected revision matrix (`0cc8079a4aa2a89f24903ff9faa015c1dbbef962`)
+
+| Operating system | Architecture | Python | uv | Result |
+|---|---|---|---|---|
+| Windows 10 (version 10.0.19045-SP0) | AMD64 / x86_64 | CPython 3.14.3 | 0.13.7 (`316c827e0`, Windows x86_64) | Clean detached clone, `core.autocrlf=true`, and a new uv cache. All requested commands passed. `git ls-files --eol '*.py'` showed `i/lf w/lf attr/text eol=lf` for all five Python files. |
+| Linux | x86_64 | — | — | Not available in this execution environment; only the WSL `docker-desktop` utility distribution was listed, and no Linux test host was started. The founder-reported Linux installation remains tied to original SHA `94560ba31ef6a2e1500d85a08f0db1206b235b6e`; corrected SHA testing is pending. |
+| macOS | — | — | — | No authorized Mac host or remote Mac executor available. Corrected SHA testing is pending. |
 
 ### Windows commands and results
 
@@ -38,20 +48,39 @@ The checkout was created at a new temporary path using `git clone --no-checkout`
 
 Git reported `core.autocrlf=true` from `C:/Program Files/Git/etc/gitconfig`; `git ls-files --eol` showed index LF and working-tree CRLF for Python files, with no `.gitattributes` override. This is a reproducibility issue for the requested exact Ruff command on this Windows Git configuration. No line-ending setting or repository file was changed during this verification-only authorization.
 
+### Corrected Windows commands and results
+
+This clean clone used `git clone --no-local --no-checkout` from the local repository, checked out detached at the corrected SHA, and set `core.autocrlf=true` only in the clone's local Git config. It used a new, initially empty `UV_CACHE_DIR`; no prior `.venv` or uv cache was reused. Host metadata: `Windows-10-10.0.19045-SP0`, AMD64, CPython 3.14.3, uv 0.13.7 (`316c827e0`); Git 2.47.0.windows.2.
+
+| Command / check | Result |
+|---|---|
+| `uv sync --locked --python <CPython 3.14.3 path>` | Passed; created `.venv`, downloaded and installed 13 locked development packages |
+| `uv lock --check --python <CPython 3.14.3 path>` | Passed; 14 lock entries resolved |
+| `\.venv\Scripts\python.exe -m pytest` | Passed; 1 test passed with pytest 9.2.0 |
+| `\.venv\Scripts\ruff.exe check src tests` | Passed |
+| `\.venv\Scripts\ruff.exe format --check src tests` | Passed; 5 files already formatted |
+| `\.venv\Scripts\mypy.exe src tests` | Passed; no issues in 5 source files |
+| `git diff --check` | Passed; clean test copy |
+| `git ls-files --eol '*.py'` | Passed; all five Python files show index LF and working-tree LF with `attr/text eol=lf` |
+
+The original clone at SHA `94560ba...` remains evidence of the CRLF/Ruff failure under the same Git setting. The corrected clone confirms the scoped attribute rule fixes that Windows case without modifying global Git configuration or dependencies.
+
 ### Reproduction procedure for macOS
 
 Run on the target Mac using a fresh path and fresh uv cache. Record the macOS version, `uname -m`, the exact CPython version selected within `>=3.12,<3.15`, `uv --version`, and the resulting commit before evaluating output. Ensure both paths do not already exist.
 
 ```sh
-git clone --no-checkout https://github.com/jaguzmano09/electriforge.git /tmp/electriforge-m0-macos-94560ba
-git -C /tmp/electriforge-m0-macos-94560ba checkout --detach 94560ba31ef6a2e1500d85a08f0db1206b235b6e
-export UV_CACHE_DIR=/tmp/electriforge-uv-cache-macos-94560ba
+git clone --no-checkout https://github.com/jaguzmano09/electriforge.git /tmp/electriforge-m0-macos-0cc8079
+git -C /tmp/electriforge-m0-macos-0cc8079 checkout --detach 0cc8079a4aa2a89f24903ff9faa015c1dbbef962
+git -C /tmp/electriforge-m0-macos-0cc8079 config core.autocrlf true
+export UV_CACHE_DIR=/tmp/electriforge-uv-cache-macos-0cc8079
 mkdir "$UV_CACHE_DIR"
-cd /tmp/electriforge-m0-macos-94560ba
+cd /tmp/electriforge-m0-macos-0cc8079
 export PYTHON=python3.14 # Choose another available python3.12, python3.13, or python3.14 if needed.
 "$PYTHON" --version
 uname -m
 uv --version
+git ls-files --eol '*.py'
 uv sync --locked --python "$PYTHON"
 uv lock --check --python "$PYTHON"
 .venv/bin/python -m pytest
@@ -134,4 +163,4 @@ No runtime security controls, scientific accuracy, regulatory compliance, profes
 **Founder/date:** `TBD`.
 **M1 authorization:** `Not granted`; requires separate explicit approval.
 
-The evidence supports founder review, not acceptance. Remaining limitations include the reproducible Windows Ruff format failure under CRLF checkout, macOS not tested, Linux evidence not independently verified and lacking full command details, untested Python versions/architectures beyond those reported, partial publisher-provenance assurance, incomplete external skill manifest review, and founder acceptance itself.
+The evidence supports founder review, not acceptance. The tested Windows CRLF issue is fixed and verified on the corrected SHA. Remaining limitations include macOS not tested, corrected-SHA Linux testing unavailable here, original Linux evidence not independently verified and lacking full command details, untested Python versions/architectures beyond those reported, partial publisher-provenance assurance, incomplete external skill manifest review, and founder acceptance itself.
