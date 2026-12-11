@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="{{ url_for('index') }}">Proyectos</a><span aria-hidden="true">/</span><span>{{ project.title }}</span></nav>
+<div class="page-heading detail-heading"><div><p class="eyebrow">PROYECTO · REVISIÓN {{ project.revision }}</p><h1>{{ project.title }}</h1><p class="lede">Un espacio de trabajo para organizar información y decisiones pendientes.</p></div><a class="button secondary" href="{{ url_for('index') }}">← Todos los proyectos</a></div>
+<div class="project-layout">
+  <div class="main-column">
+    <section class="panel" aria-labelledby="definition-heading"><div class="panel-heading"><div><p class="eyebrow">DEFINICIÓN DEL PROYECTO</p><h2 id="definition-heading">Propósito y límites</h2></div></div>
+      <form action="{{ url_for('update_project', project_id=project.id) }}" method="post" class="form-stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="title">Nombre del proyecto</label><input id="title" name="title" required maxlength="180" value="{{ project.title }}">
+        <label for="objective">Objetivo</label><textarea id="objective" name="objective" rows="3">{{ project.objective }}</textarea>
+        <label for="scope">Alcance</label><textarea id="scope" name="scope" rows="3">{{ project.scope }}</textarea>
+        <label for="exclusions">Exclusiones</label><textarea id="exclusions" name="exclusions" rows="2">{{ project.exclusions }}</textarea>
+        <button class="button secondary" type="submit">Guardar definición</button>
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="activities-heading"><div class="panel-heading"><div><p class="eyebrow">GESTIÓN DEL PROYECTO</p><h2 id="activities-heading">Plan de actividades</h2></div><span class="count-pill">{{ activities|length }}</span></div>
+      {% if activities %}<ol class="activity-list">{% for activity in activities %}<li><span class="activity-number">{{ "%02d"|format(loop.index) }}</span><div><strong>{{ activity.title }}</strong>{% if activity.details %}<p>{{ activity.details }}</p>{% endif %}</div><span class="activity-state">Por iniciar</span></li>{% endfor %}</ol>{% else %}<p class="muted">Aún no hay actividades. Agrega los primeros pasos del proyecto.</p>{% endif %}
+      <form action="{{ url_for('add_activity', project_id=project.id) }}" method="post" class="inline-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><div class="field-grow"><label for="activity-title">Nueva actividad</label><input id="activity-title" name="title" required maxlength="200" placeholder="Ej. Reunir datos disponibles"></div><div class="field-grow"><label for="activity-details">Detalle (opcional)</label><input id="activity-details" name="details" maxlength="1000" placeholder="Nota breve o resultado esperado"></div><button class="button secondary" type="submit">Añadir</button></form>
+    </section>
+    <section class="panel" aria-labelledby="inputs-heading"><div class="panel-heading"><div><p class="eyebrow">INFORMACIÓN DE ENTRADA</p><h2 id="inputs-heading">Datos y supuestos</h2></div><span class="count-pill">{{ inputs|length }}</span></div>
+      {% if inputs %}<div class="table-wrap"><table><thead><tr><th scope="col">Dato</th><th scope="col">Valor</th><th scope="col">Unidad</th><th scope="col">Estado</th><th scope="col">Fuente</th></tr></thead><tbody>{% for item in inputs %}<tr><th scope="row">{{ item.name }}</th><td>{% if item.value is not none %}{{ item.value }}{% else %}<span class="muted">Sin valor</span>{% endif %}</td><td>{{ item.unit or "—" }}</td><td><span class="state-chip {{ item.state }}">{{ {"confirmed":"Confirmado","assumed":"Supuesto","pending":"Pendiente"}[item.state] }}</span></td><td>{{ item.source }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted">Los datos confirmados, supuestos y pendientes quedan diferenciados.</p>{% endif %}
+      <form action="{{ url_for('add_input', project_id=project.id) }}" method="post" class="input-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><div class="form-grid"><div><label for="input-name">Nombre del dato</label><input id="input-name" name="name" required maxlength="180" placeholder="Ej. Longitud de borde"></div><div><label for="input-value">Valor <span class="hint">vacío si está pendiente</span></label><input id="input-value" name="value" maxlength="300" placeholder="Sin valor todavía"></div><div><label for="input-unit">Unidad</label><input id="input-unit" name="unit" maxlength="60" placeholder="m, kWh, etc."></div><div><label for="input-state">Estado</label><select id="input-state" name="state" required><option value="confirmed">Confirmado</option><option value="assumed">Supuesto</option><option value="pending">Pendiente</option></select></div><div class="span-all"><label for="input-source">Fuente o motivo</label><input id="input-source" name="source" required maxlength="500" placeholder="Documento, persona, supuesto o pendiente de consulta"></div></div><button class="button primary" type="submit">Guardar dato</button></form>
+    </section>
+  </div>
+  <aside class="side-column">
+    <section class="panel assistant-card" aria-labelledby="assistant-heading"><p class="eyebrow">ASISTENCIA OPCIONAL</p><h2 id="assistant-heading">Asistente apagado</h2><p>El espacio funciona sin IA. No hay un modelo local aprobado y evaluado para este entorno; tampoco se envían datos a proveedores externos.</p><span class="disabled-label"><span class="status-dot"></span> No disponible en esta versión</span></section>
+    <section class="panel" aria-labelledby="files-heading"><div class="panel-heading"><div><p class="eyebrow">ARCHIVOS DEL PROYECTO</p><h2 id="files-heading">Adjuntos</h2></div><span class="count-pill">{{ attachments|length }}</span></div>
+      {% if attachments %}<ul class="file-list">{% for item in attachments %}<li><span class="file-icon" aria-hidden="true">▤</span><div class="file-info"><a href="{{ url_for('download_attachment', project_id=project.id, attachment_id=item.id) }}">{{ item.filename }}</a><small>{{ (item.size / 1024)|round(1) }} KB · guardado localmente</small></div></li>{% endfor %}</ul>{% else %}<p class="muted">Adjunta planos, fichas o archivos de datos. El contenido se conserva sin interpretarlo.</p>{% endif %}
+      <form action="{{ url_for('add_attachment', project_id=project.id) }}" method="post" enctype="multipart/form-data" class="upload-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label for="file">Seleccionar archivo <span class="hint">máx. 10 MiB</span></label><input id="file" name="file" type="file" required><button class="button secondary" type="submit">Adjuntar archivo</button></form>
+    </section>
+    <section class="privacy-card"><span aria-hidden="true">◈</span><div><strong>Privado por defecto</strong><p>Este proyecto y sus archivos permanecen en este equipo.</p></div></section>
+  </aside>
+</div>
+{% endblock %}

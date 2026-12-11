@@ -17,6 +17,17 @@ Python, SQLite/local artifact storage, and a local browser workspace are approve
 
 Photovoltaics is the first specialization, not the final boundary. Future specializations may include power systems, substations, protection, installations, grounding, storage, power quality, electrical machines, controls, and energy markets. ElectriForge is intended to remain an engineering ecosystem rather than only a chatbot, calculator set, LLM wrapper, PV simulator, or static knowledge base.
 
+## Run the local M1 workspace
+
+On the verified Windows x64 environment, install the locked project environment and start the loopback-only workspace:
+
+```powershell
+uv sync --locked
+uv run electriforge
+```
+
+Open `http://127.0.0.1:5000` in a browser. Project data and attachments stay in the local user directory at `~/.electriforge` by default; set `ELECTRIFORGE_DATA_DIR` before startup to choose a different local storage directory. The server is a development prototype, not suitable for network exposure or production deployment. The optional assistant is disabled. M1 has not been verified on Linux or macOS and has not been accepted by the founder; see the [M1 evidence record](docs/project-management/M1_ACCEPTANCE.md).
+
 
 ## Start here
 

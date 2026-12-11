@@ -65,3 +65,13 @@ Use local assets only, clear focus states, labels, concise form errors, and no e
 ## Milestone boundary
 
 Included: project intake and organization, local persistence, attachments, and AI-off usability. Excluded: calculations, sizing, PV simulation, standards/compliance, external integrations, model/provider activation, CI, multi-user service, M2+, and M1 acceptance decision. The founder decides M1 acceptance after reviewing evidence.
+
+## Implemented M1 slice
+
+- `electriforge.domain.workspace` defines project-neutral project, activity, and structured-input contracts. Pending inputs must remain empty; confirmed and assumed inputs require a value.
+- `electriforge.adapters.sqlite_workspace` owns the SQLite schema, foreign-key relationships, project-specific attachment directories, generated opaque storage names, and SHA-256 metadata.
+- `electriforge.web` provides the local Flask presentation/application entry points, CSRF-protected forms, project-scoped record retrieval, bounded uploads, safe attachment downloads, host validation, and security headers. Its `main` entry point binds to `127.0.0.1` with debug and reloader disabled.
+- `electriforge.application.assistant` defines a replaceable assistant port and a fail-closed disabled implementation. No assistant route or provider is active.
+- Local templates and CSS provide the Spanish-language browser workflow. Runtime data defaults to `~/.electriforge`; `ELECTRIFORGE_DATA_DIR` can select another local directory.
+
+This source code is a bounded single-user local prototype. SQL queries for page workflows currently remain in the Flask application module; a fuller repository/use-case separation may be warranted as M1 evolves, but is not required to validate this initial local flow. This implementation does not provide authentication between users of one machine, encryption at rest, malware scanning, backups, deletion UI, or production deployment.

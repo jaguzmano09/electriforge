@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Proyectos{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">ESPACIO DE TRABAJO LOCAL</p><h1>Proyectos de ingeniería</h1><p class="lede">Organiza objetivos, información y próximos pasos en un espacio privado.</p></div>
+</div>
+<div class="workspace-grid">
+  <section class="panel project-list" aria-labelledby="projects-heading">
+    <div class="panel-heading"><div><p class="eyebrow">TU ESPACIO</p><h2 id="projects-heading">Proyectos guardados</h2></div><span class="count-pill">{{ projects|length }}</span></div>
+    {% if projects %}<ul class="project-cards">{% for project in projects %}<li><a class="project-card" href="{{ url_for('project_detail', project_id=project.id) }}"><span class="card-icon" aria-hidden="true">↗</span><span><strong>{{ project.title }}</strong><small>{{ project.objective or "Objetivo por definir" }}</small></span><span class="arrow" aria-hidden="true">→</span></a></li>{% endfor %}</ul>{% else %}<div class="empty-state"><span class="empty-icon" aria-hidden="true">⌂</span><h3>Tu primer proyecto empieza aquí</h3><p>Crea un espacio para ordenar el objetivo, el alcance y la información disponible.</p></div>{% endif %}
+  </section>
+  <section class="panel form-panel" aria-labelledby="new-project-heading">
+    <div class="panel-heading"><div><p class="eyebrow">NUEVO ESPACIO</p><h2 id="new-project-heading">Crear proyecto</h2></div><span class="step-mark">01</span></div>
+    <form action="{{ url_for('create_project') }}" method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="title">Nombre del proyecto <span class="required">*</span></label><input id="title" name="title" required maxlength="180" placeholder="Ej. Cubierta de taller piloto">
+      <label for="objective">Objetivo</label><textarea id="objective" name="objective" rows="3" placeholder="¿Qué quieres comprender, diseñar o resolver?"></textarea>
+      <label for="scope">Alcance inicial</label><textarea id="scope" name="scope" rows="3" placeholder="¿Qué aspectos se van a explorar?"></textarea>
+      <label for="exclusions">Exclusiones conocidas</label><textarea id="exclusions" name="exclusions" rows="2" placeholder="¿Qué queda fuera por ahora?"></textarea>
+      <button class="button primary" type="submit">Crear espacio <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="privacy-note"><span aria-hidden="true">◈</span> Los proyectos se guardan localmente y no se envían a servicios externos.</p>
+  </section>
+</div>
+{% endblock %}

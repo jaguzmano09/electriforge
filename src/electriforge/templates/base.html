@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{% block title %}ElectriForge{% endblock %} · Open Engineering Intelligence</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='workspace.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="ElectriForge, inicio">
+      <span class="brand-mark" aria-hidden="true">EF</span>
+      <span><strong>ElectriForge</strong><small>Open Engineering Intelligence</small></span>
+    </a>
+    <div class="assistant-status"><span class="status-dot"></span> Asistente <strong>apagado</strong></div>
+  </header>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<section class="notices" aria-live="polite">{% for category, message in messages %}<p class="notice {{ category }}">{{ message }}</p>{% endfor %}</section>{% endif %}
+  {% endwith %}
+  <main id="main" class="page-shell">{% block content %}{% endblock %}</main>
+  <footer><span>Built on knowledge. Forged through discovery.</span><span>Local workspace · Tus datos permanecen en este equipo</span></footer>
+</body>
+</html>
