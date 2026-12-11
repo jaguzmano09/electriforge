@@ -1,0 +1,10 @@
+SYNTHETIC M1 TEST DATA — NOT AN ENGINEERING DOCUMENT
+
+Scenario: fictional workshop with a multi-slope roof.
+Confirmed sample measure: roof edge A is 8.4 m.
+Source: fabricated survey note S-01, created only for interface verification.
+Assumed restriction: keep a 0.8 m clear access strip; scenario assumption only.
+Pending input: annual electricity demand; no value has been supplied.
+
+All names, values, and statements above are synthetic. They must not be used for
+engineering calculations or treated as validated project information.

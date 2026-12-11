@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .pytest-tmp/
+.m1-browser-project-url
 .mypy_cache/
 .pyright/
 .ruff_cache/
