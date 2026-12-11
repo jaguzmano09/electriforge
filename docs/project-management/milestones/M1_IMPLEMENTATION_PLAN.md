@@ -24,12 +24,16 @@
 
 - **Web:** Flask with server-rendered templates. It fits a small local workflow and avoids a separate frontend runtime. Its built-in server is development-only; M1 is a local prototype, not a production deployment. Binding is explicitly loopback and debug is off.
 - **Persistence:** Python standard-library `sqlite3` and filesystem storage; no external database service.
-- **Packaging:** existing uv/pyproject/locked environment with a conventional `src` package; Hatchling remains the build backend if a runnable package entry point is needed.
-- **Browser verification:** Playwright Python is a candidate for deterministic browser coverage, subject to Windows host/browser compatibility. Prefer an already installed browser; do not download browser binaries unless required and separately reviewed.
+- **Packaging:** uv-managed project with a `src` package, Hatchling editable build, and a locked build helper. Build isolation is disabled only for the ElectriForge project package so the pinned backend in the default dev environment can build the editable entry point.
+- **Browser verification:** Playwright Python is used only for development-time browser acceptance with the already installed Microsoft Edge. No browser binaries are downloaded. Playwright's current system requirements list Windows 11+; the actual automation was executed successfully on the Windows 10 host recorded in `M1_ACCEPTANCE.md`, but this does not extend Playwright's vendor support statement.
 - **Rejected for M1:** a JavaScript SPA/API split and Django are unnecessary for this bounded local form workflow; `http.server` would leave routing, form security, templating and request handling to custom code.
 - **Assistant:** define a narrow replaceable interface and an explicit disabled implementation. The absence of an approved local model, runtime, hardware envelope, model license review, and task evaluation rubric means no inference is activated in this USD 0 scope.
 
-Candidate tools require exact version, license, maintenance, security and compatibility review before being added to the lock. The current selection and official references will be recorded with the dependency change entry before that implementation commit.
+## Locked dependency and license review
+
+`pyproject.toml` and `uv.lock` pin a 27-package resolution for the declared Python range. Direct application runtime dependency: Flask 3.1.3 (BSD-3-Clause). Browser test dependency: Playwright 1.66.0 (Apache-2.0), with Greenlet 3.5.6 (MIT AND PSF-2.0). Locked build tools: Hatchling 1.33.0 (MIT) and Editables 0.6.0 (MIT). Flask runtime transitives are Blinker 1.9.0 (MIT), Click 8.5.1 (BSD-3-Clause), ItsDangerous 2.2.0 (BSD), Jinja2 3.1.6 (BSD), MarkupSafe 3.0.4 (BSD-3-Clause), and Werkzeug 3.1.9 (BSD-3-Clause). Build transitives include Packaging 26.4 (Apache-2.0 OR BSD-2-Clause), Pathspec 1.1.1 (MPL-2.0), Pluggy 1.7.0 (MIT), Tomlkit 0.15.3 (MIT), and Trove Classifiers 2026.9.21.13 (Apache-2.0). The packages resolve for the project's declared Python `>=3.12,<3.15` range; this M1 execution evidence is specifically CPython 3.14.3 on Windows x64. No package is Windows-only at runtime. Playwright is development-only.
+
+Official sources: [Flask package metadata](https://pypi.org/project/Flask/), [Playwright package metadata](https://pypi.org/project/playwright/), [Playwright system requirements](https://playwright.dev/python/docs/intro#system-requirements), [Hatchling package metadata](https://pypi.org/project/hatchling/), [Editables package metadata](https://pypi.org/project/editables/0.6/), and [uv build isolation configuration](https://docs.astral.sh/uv/concepts/projects/config/#disabling-build-isolation). Flask's built-in server is development-only; this M1 application is a local prototype, not a production deployment.
 
 ## Interface direction
 

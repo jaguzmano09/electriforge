@@ -6,18 +6,30 @@ readme = "README.md"
 requires-python = ">=3.12,<3.15"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-dependencies = []
+dependencies = [
+    "flask==3.1.3",
+]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+electriforge = "electriforge.web:main"
 
 [dependency-groups]
 dev = [
+    "editables==0.6.0",
+    "hatchling==1.33.0",
     "mypy>=2.4,<3",
+    "playwright==1.66.0",
     "pytest>=9.2,<10",
     "ruff>=0.17,<0.18",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = ["--strict-config", "--strict-markers", "-ra"]
+addopts = ["--strict-config", "--strict-markers", "--basetemp=.pytest-tmp", "-ra"]
 pythonpath = ["src"]
 
 [tool.ruff]
@@ -39,5 +51,6 @@ python_version = "3.12"
 strict = true
 
 [tool.uv]
-package = false
+package = true
+no-build-isolation-package = ["electriforge"]
 python-downloads = "manual"
