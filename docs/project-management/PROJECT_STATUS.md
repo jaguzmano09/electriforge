@@ -2,8 +2,9 @@
 
 **Reporting date:** 2026-12-10
 
-**Current milestone:** M0 — Technical Foundation  
-**Overall status:** In Review; not accepted.  
+**Current milestone:** M1 — Intelligent Project Workspace
+**Overall status:** Implementation and Windows verification in review; founder-authorized with USD 0. M1 acceptance is pending.
+**Last verified application commit:** `d85fdcab1683c3055275cf8b24436a5acbdde2ac` (`feat(workspace): add private local project workspace`). The current review package adds automated tests and evidence documentation afterward.
 **Historical baseline for the original M0 documentation session:** `fadfb98413208544250947101001f358d8cbfdfc` (`docs: consolidate technical design baseline`), recorded as clean and aligned at that session's start. This is not the subsequently published M0 baseline.
 
 **Published M0 baseline:** `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c` (`docs: establish M0 project management baseline`), committed 2026-12-08 19:08:54 -05:00.
@@ -12,43 +13,54 @@
 
 **Repository state at founder-review start (2026-12-08):** local `main` and `origin/main` both resolve to `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c`; read-only `git ls-remote origin refs/heads/main` returned the same remote SHA; worktree clean before that review's edits.
 **M0 technical closure session baseline (2026-12-08):** local `main` and `origin/main` were independently verified at `508ab3e448d6975db7588082f9cc00a3c3834c1d`; the working tree was clean. The M0 technical foundation was subsequently committed as `e72de9ed812cd766b0f0e5589f71b829fd20ba15` and pushed to `origin/main`. The published remote ref was verified at that commit after push.
-**Authority:** founder authorized M0 technical verification only in the 2026-12-10 continuation. M0 remains unaccepted; M1–M7 are not authorized.
+**Authority:** M0 was accepted by the founder on 2026-12-10 using the Windows and Linux evidence summarized in `M0_ACCEPTANCE.md`; macOS was deferred. The founder separately authorized bounded M1 on Windows with USD 0. M2–M7 remain unauthorized.
 
 ## Executive status
 
-DT-001–DT-010 and DI-001–DI-012 are incorporated into the decision register. The M0-only foundation uses Python 3.14.3, uv 0.13.7, a locked virtual project and development-only pytest, Ruff and mypy dependencies. The scoped `.gitattributes` rule was verified in a fresh Windows clone with `core.autocrlf=true`: all requested checks passed and Python files remained LF. Linux installation evidence is founder-reported only at the original SHA; no corrected-SHA Linux host or Mac was available. M0 is not accepted; M1–M7 remain unauthorized.
+M0 is accepted on the evidence at `0cc8079a4aa2a89f24903ff9faa015c1dbbef962`: Windows x64 CPython 3.14.3 / uv 0.13.7 verification was recorded in the published follow-up `666c5eda3ec6e7aa95fdbee3f53f5e7d4947092c`; Linux x86-64 CPython 3.12.16 / uv 0.13.13 checks are founder-supplied, not Codex-run. macOS remains deferred. This does not establish the full Python matrix, app security, engineering validity or production readiness. M1 implementation and the defined Windows workflow are implemented and technically checked; founder acceptance remains pending. No M2+ implementation is authorized.
 
 ## Work package status
 
 | Package | Work state | Documentary completion | Technical verification | Founder decision | Unresolved / blocked work |
 |---|---|---|---|---|---|
-| M0.1 Project Management Foundation | In Review | Records present; evidence dimensions refined | Internal links/format checks passed | Pending M0 acceptance | Founder effort/capacity and dates remain TBD. |
-| M0.2 Documentation and Decision Consolidation | In Review | Review corrections documented and recorded in CR-002 | Link, formatting, and cross-document checks passed | Pending M0 acceptance | None blocking the authorized documentation corrections. |
-| M0.3 Technical Research and Technology Selection | In Review | M0 toolchain selection and package rationale documented | Lock resolved; exact direct/transitive metadata and advisory audit reviewed | Approved baseline implemented locally; founder acceptance pending | Python 3.12/3.13 and other OS runtime matrix unverified; package provenance not fully attested. |
-| M0.4 Development Infrastructure | In Review | LF rule added for Python files; platform evidence recorded | Corrected SHA Windows fresh-copy: sync, lock, pytest, Ruff lint/format, mypy and diff passed; EOL index/worktree both LF. Linux original-SHA installation founder-reported; corrected-SHA Linux and macOS pending | Technical evidence incomplete; founder acceptance pending | Obtain macOS and corrected-SHA Linux evidence when hosts are available; no M1 functionality. |
-| M0.5 Skills and Tool Governance | In Review | Adoption gates documented | No skills installed/executed; full manifest audit incomplete | Any specific skill adoption pending | Installation remains unauthorized. |
-| M0.6 Security and Quality Foundation | In Review | Plans and controls documented | No runtime controls/security tests implemented | Future capability/security gates pending | These are not runtime security guarantees. |
-| M0.7 Milestone Verification and Acceptance | In Review | Acceptance record updated with actual local evidence and limitations | Documentation, package smoke/quality checks and dependency audit passed within stated scope | Founder acceptance pending; not granted | M0 acceptance decision reserved to founder; remaining compatibility and provenance limitations recorded. |
+| M0.1 Project Management Foundation | Accepted | Records present; evidence dimensions refined | Internal links/format checks passed | M0 accepted 2026-12-10 | Founder effort/capacity and dates remain TBD. |
+| M0.2 Documentation and Decision Consolidation | Accepted | Review corrections documented and recorded in CR-002 | Link, formatting, and cross-document checks passed | M0 accepted 2026-12-10 | No blocker to M0 acceptance identified by founder. |
+| M0.3 Technical Research and Technology Selection | Accepted | M0 toolchain selection and package rationale documented | Windows and founder-supplied Linux checks; exact platform limits in acceptance record | M0 accepted 2026-12-10 | Full Python/platform matrix and publisher provenance not established. |
+| M0.4 Development Infrastructure | Accepted | LF rule and evidence recorded | Windows corrected-SHA clean-copy checks passed; Linux checks founder-supplied on same SHA; macOS deferred | M0 accepted 2026-12-10 | No broader platform claim. |
+| M0.5 Skills and Tool Governance | Deferred | Adoption gates documented | No external skills installed; full manifest audit incomplete | Deferred by scope | Skill installation remains separately gated. |
+| M0.6 Security and Quality Foundation | Accepted | Plans and controls documented | M0 package verification only; no application security tests | M0 accepted 2026-12-10 | Runtime security is not established by M0. |
+| M0.7 Milestone Verification and Acceptance | Accepted | Founder acceptance recorded with attribution and scope limits | Windows checks recorded; Linux evidence supplied by founder; macOS deferred | Accepted 2026-12-10 | No claim beyond the M0 technical foundation. |
+| M1.1–M1.4 Workspace implementation | In Review | Scope, implementation boundaries and evidence draft recorded | 5 pytest tests; Ruff lint/format; mypy; lock check; Edge create/restart/download/isolation and 390px responsive checks passed on Windows x64 CPython 3.14.3 | M1 acceptance pending | Windows x64 only; assistant disabled; no M2+ behavior; dependency advisory scan not repeated for M1 lock. |
+| M1.5 Integrated browser acceptance | In Review | Synthetic scenario and commands recorded in `M1_ACCEPTANCE.md` | Real Edge flow passed across server stop/restart; two-project isolation, blank pending value and exact attachment bytes verified | M1 acceptance pending | No Linux/macOS M1 evidence; no application security, accessibility-conformance, engineering-validity or production claim. |
 
-## Established in repository; awaiting M0 acceptance
+## M0 accepted; M1 implementation in review
 
 - DT-001–DT-010 and DI-001–DI-012 recorded in `docs/DECISIONS.md`.
 - Technical architecture, security, validation, photovoltaic scope, and REF-PV-001 boundaries documented.
-- M0 charter, scope, WBS, dependency schedule, risk/issues, traceability, change, quality/resource/budget and lesson records are documented; founder acceptance is still pending.
+- M0 charter, scope, WBS, dependency schedule, risk/issues, traceability, change, quality/resource/budget and lesson records are documented; founder accepted M0 on 2026-12-10.
 - Documentation being present, technical verification of software behavior, and the founder's acceptance decision are separate states. The M0 baseline was published at `3f9b8ae`; `fadfb98` records the earlier work session's starting point only.
+
+## M1 implementation and verification session
+
+- Local `main` and `origin/main` started at `3b3cff8996be7ba0d6c65291289e0492e60e1035`; live `origin/main` matched before work. The dependency selection was published as `eb9120e4d6d7d39b9bae4e50d4f255b5b37a3a22` (`chore(deps): lock M1 web and browser test packages`), application code at `d85fdcab1683c3055275cf8b24436a5acbdde2ac` (`feat(workspace): add private local project workspace`), and tests/synthetic fixture at `7268b566b5de2968ca34869bdbbbe2a2774d5166` (`test(workspace): cover persistence and upload boundaries`). Each commit has a specific preceding change-register entry.
+- Windows x64 host: Windows 10 build 19045, CPython 3.14.3, uv 0.13.7, Microsoft Edge 158.0.4370.61. The committed app bound to `127.0.0.1:5000`, with debug and reloader off.
+- `uv lock --check` passed; pytest passed 5 tests; Ruff lint and format checks passed; mypy passed 12 source files. A targeted upload test also passed after correcting its test-client file object to `BytesIO`.
+- The real Edge scenario created synthetic project `Taller Horizonte — cubierta piloto`, with objective, scope, exclusions, activity, 8.4 m confirmed sample measure, 0.8 m assumed restriction, blank pending annual demand, and synthetic text attachment. After stopping and restarting the server against the same data directory, the browser recovered all records and downloaded byte-identical fixture content. A second project had no first-project records; the 390 px page had no horizontal overflow; the assistant remained visibly off.
+- Synthetic browser database, attachment directory and coordination URL were removed after verification. No real project data was used or transferred. USD 0 spent; no provider, CI, deployment or external integration activated.
+- M1 is not accepted. Linux/macOS M1 execution, M1 dependency advisory scanning, formal accessibility conformance, application security audit, and all M2+ behavior remain unverified or out of scope. Founder review is the next gate.
 
 ## Resource, time and budget
 
 - Initial authorized monetary budget: USD 0.
 - Recorded monetary expenditure to date: USD 0.
-- This session used local repository operations and public package metadata/advisory services. No paid API, subscription, deployment or infrastructure was activated; monetary expenditure remains USD 0.
+- This M1 session used reviewed PyPI packages, local Windows storage, and an installed local Microsoft Edge browser. No paid API, subscription, deployment or infrastructure was activated; monetary expenditure remains USD 0. No project data was transferred externally.
 - Founder capacity, person-hours, hardware/RAM/GPU availability, and target dates: unknown / TBD.
 - No estimates of project completion or milestone dates are claimed.
 
 ## Risks and blockers
 
-- No M1 implementation authorization.
-- Current coverage: Windows x86_64 CPython 3.14.3 independently tested with one Ruff format failure; Linux x86_64 CPython 3.12.16 clean installation is founder-reported but not independently run; macOS is unavailable and pending. Python 3.12/3.13 runtime coverage outside the reported Linux version is not established.
+- M1 implementation is authorized only for the bounded Windows-local scope; M1 acceptance remains pending.
+- M0 platform evidence remains limited to Windows x64 CPython 3.14.3 and founder-supplied Linux x86-64 CPython 3.12.16; macOS is deferred. M1 has only been tested on Windows x64 CPython 3.14.3; Linux/macOS M1 execution is unverified.
 - The original SHA reproduced Ruff's CRLF failure under Git `core.autocrlf=true`. The scoped `.gitattributes` rule fixed it in a fresh Windows clone on `0cc8079a4aa2a89f24903ff9faa015c1dbbef962`; do not change global Git settings. macOS and corrected-SHA Linux checks remain open.
 - Package hashes provide artifact integrity checks, but full publisher provenance attestation was not established; `uv audit` is experimental and its clean result is limited to known advisories/statuses at audit time.
 - Model/provider, remote data policy, hardware targets, PV method/boundary, tolerance and reference data permissions remain open.
@@ -56,9 +68,9 @@ DT-001–DT-010 and DI-001–DI-012 are incorporated into the decision register.
 
 ## Next authorized actions
 
-1. Founder reviews the M0 acceptance evidence and records explicit M0 acceptance or additional findings.
-2. Resolve remaining M0 closure blockers, if any, without claiming untested Python versions as supported.
-3. Do not start M1 without separate explicit authorization.
+1. Review the M1 implementation, checks, privacy boundary and acceptance evidence.
+2. Commit and push the specific test/evidence review package under the standing instruction.
+3. Present M1 evidence for founder acceptance. Do not begin M2.
 
 ## Initial M0 documentation review — historical record
 

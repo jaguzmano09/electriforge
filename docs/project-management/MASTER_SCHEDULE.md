@@ -28,10 +28,14 @@ flowchart LR
 
 R2 is research and benchmark preparation only; it does not authorize scientific engine implementation before M2. M3 depends on M1 and M2. M5 requires M1–M4 capabilities or explicit approved scope adjustment. Each gate is independent and requires recorded founder authorization; the diagram does not grant it.
 
+## Current execution state
+
+The M0 acceptance and M1 authorization gate was completed by founder decision on 2026-12-10. M1 is in review after a Windows x64 implementation and browser restart/isolation checks. No calendar forecast or effort estimate is available; M2–M7 remain unauthorized and are not active schedule work.
+
 ## Planning and forecasting rules
 
 - Track `planned effort`, `actual effort`, `remaining effort`, `planned dates`, `actual dates`, and `forecast dates` separately for each active package.
 - Use `TBD` until estimates are based on package scope and available capacity. Do not publish target dates now.
 - The critical path is logically M0 acceptance → M1 workspace → M2 scientific core plus independent references → M3 PV agent → M4 required adapter only if in M5 scope → M5 acceptance review. Reassess when scopes are approved.
-- Parallel work is allowed only where it does not depend on an unauthorized milestone and does not create product functionality. At present, M1–M7 work is not authorized.
+- Parallel work is allowed only where it does not depend on an unauthorized milestone and does not create product functionality. M1 is currently authorized within the Windows-local scope; M2–M7 remain unauthorized.
 - A milestone is complete only after deliverable evidence and the designated founder acceptance gate, not by elapsed calendar time.

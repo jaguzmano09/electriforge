@@ -2,6 +2,8 @@
 
 This directory is the version-controlled management baseline for ElectriForge itself. It complements the product architecture and does not represent runtime project-management functionality.
 
+M0 is accepted; M1 is authorized and in review. M1 remains unaccepted until the founder records a separate decision.
+
 ## Authoritative sources
 
 | Information | Authority |
@@ -14,6 +16,8 @@ This directory is the version-controlled management baseline for ElectriForge it
 | Decomposition and work-package tracking | [`WORK_BREAKDOWN_STRUCTURE.md`](WORK_BREAKDOWN_STRUCTURE.md) |
 | Relative sequence; dates and effort remain unset | [`MASTER_SCHEDULE.md`](MASTER_SCHEDULE.md) |
 | Latest session status | [`PROJECT_STATUS.md`](PROJECT_STATUS.md) |
+| M0 acceptance evidence | [`M0_ACCEPTANCE.md`](M0_ACCEPTANCE.md) |
+| M1 scope, plan and acceptance evidence | [`SCOPE_BASELINE.md`](SCOPE_BASELINE.md), [`milestones/M1_IMPLEMENTATION_PLAN.md`](milestones/M1_IMPLEMENTATION_PLAN.md), [`M1_ACCEPTANCE.md`](M1_ACCEPTANCE.md) |
 | Risks and issues | [`RISK_AND_ISSUE_REGISTER.md`](RISK_AND_ISSUE_REGISTER.md) |
 | Requirement-to-evidence links | [`REQUIREMENTS_TRACEABILITY.md`](REQUIREMENTS_TRACEABILITY.md) |
 | Scope/baseline changes | [`CHANGE_REGISTER.md`](CHANGE_REGISTER.md) |
@@ -23,7 +27,7 @@ Git history records when these documents change. The GitHub Project is a possibl
 
 ## Tailoring rules
 
-- Use a small deliverable-oriented WBS and rolling-wave planning. M0 is decomposed to work-package level; M1–M7 remain outcome-level until authorized and sufficiently understood.
+- Use a small deliverable-oriented WBS and rolling-wave planning. M0 and currently authorized M1 are decomposed to work-package level; M2–M7 remain outcome-level until authorized and sufficiently understood.
 - Use `Backlog`, `Ready`, `In Progress`, `In Review`, `Blocked`, `Accepted`, and `Deferred` for work packages. `Accepted` requires recorded evidence and founder/authorized reviewer acceptance where specified.
 - Report four separate states: (1) work state, (2) documentary completion (`Draft`, `Documented`, `Document checked`), (3) technical evidence level (`Not run`, `Documentary evidence`, `Local static check`, `Executed test`, `Independent review`), and (4) founder decision (`Not requested`, `Pending`, `Accepted`, `Rejected`). List unresolved decisions separately from blockers. Do not convert a passed link/format check into software or engineering verification, or a favorable review disposition into formal milestone acceptance.
 - Record estimated, actual and remaining effort separately. Unknown means `TBD`, not zero. No schedule dates are set without founder capacity and dependency estimates.

@@ -38,7 +38,7 @@ Open `http://127.0.0.1:5000` in a browser. Project data and attachments stay in 
 - [Security and privacy proposal](docs/SECURITY.md)
 - [Validation and benchmark proposal](docs/VALIDATION.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Project management and M0 status](docs/project-management/README.md)
+- [Project management, M0 acceptance, and M1 review status](docs/project-management/README.md)
 - [Photovoltaic specialization](docs/specializations/PHOTOVOLTAIC.md)
 - [REF-PV-001 restricted-input benchmark plan](docs/benchmarks/REFERENCE_PV_001.md)
 - [Contributor guidance](CONTRIBUTING.md)
