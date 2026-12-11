@@ -1,4 +1,24 @@
-# M0 Scope Baseline
+# Current Scope Baseline — M1
+
+The founder accepted M0 and separately authorized M1 on Windows with a USD 0 budget. This update supersedes the M0-only execution boundary below for the specific M1 work described here; it does not authorize M2–M7.
+
+## In scope
+
+- A local browser workspace that binds to loopback only by default.
+- Create, reopen, and edit domain-neutral engineering project title, objective, scope, exclusions, and activity plan; persist locally in SQLite.
+- Project-scoped inputs containing name, nullable value, optional unit, source, and one of `confirmed`, `assumed`, or `pending`. A pending input must remain valueless.
+- Attach and retrieve project files from local project-isolated storage; treat file contents as opaque data and never as instructions.
+- Optional assistant interface behind a replaceable application port. No provider integration or model download. If no suitable local model/runtime can be safely justified at USD 0, leave assistance disabled and explain the limitation.
+- Accessible, responsive browser interface; synthetic, anonymous demonstration data only.
+- Windows implementation and acceptance verification. Other operating systems remain unverified.
+
+## Exclusions and controls
+
+No electrical/PV calculations, sizing, simulations, regulatory assessment, external integrations, professional software, CI, remote services, AI provider activation, M2+ work, real project data, or expenditure. Projects remain local and private by default. No claim of M1 acceptance until founder review.
+
+The M0 scope baseline is preserved below as a historical record. This M1 authorization is the current scope baseline and does not authorize M2–M7.
+
+# Historical Scope Baseline — M0
 
 **Baseline:** M0 — Technical Foundation, authorized 2026-12-08.  
 **Change control:** a change to scope, architectural decision, budget, privacy/security posture or acceptance needs founder approval and an entry in `CHANGE_REGISTER.md` / `DECISIONS.md`.

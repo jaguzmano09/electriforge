@@ -3,8 +3,8 @@
 **Project owner/sponsor:** Javier Guzmán (founder)  
 **Project manager:** Founder retains accountability; day-to-day role assignment is not delegated by this charter. Codex is a technical development collaborator, not an engineering signatory or project sponsor.  
 **Baseline date:** 2026-12-08  
-**Current stage:** M0 — Technical Foundation  
-**Status:** M0 authorized; M1–M7 not authorized.  
+**Current stage:** M1 — Intelligent Project Workspace
+**Status:** M0 accepted 2026-12-10; M1 authorized on Windows and in progress; M2–M7 not authorized.
 **Initial authorized monetary budget:** USD 0.
 
 ## Purpose
@@ -17,7 +17,7 @@ Develop an open-source, project-centered engineering intelligence ecosystem. It 
 2. Establish lightweight but traceable project management for ElectriForge development.
 3. Propose an implementation roadmap, work breakdown, risks, requirements traceability, quality controls and M1 acceptance scope.
 4. Prepare a reproducible project-local Python development environment, reviewed free tools, a minimal package skeleton and technical verification in M0.
-5. Preserve a USD 0 expenditure ceiling and prevent unapproved M1 implementation.
+5. Preserve a USD 0 expenditure ceiling and prevent implementation beyond the specifically authorized M1 scope.
 
 ## Success measures for M0
 

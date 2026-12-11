@@ -2,11 +2,11 @@
 
 **Founder authorization:** Technical baseline and M0 completion authorized, 2026-12-08.
 **Acceptance authority:** Founder.
-**Current work state:** In Review; M0 is not accepted.
-**M1–M7:** Not authorized.
+**Current work state:** Accepted by founder on 2026-12-10 (see acceptance evidence below).
+**Current authorization:** M1 is separately authorized on Windows; M2–M7 are not authorized.
 **Authorized monetary budget:** USD 0; actual recorded spend USD 0.
 
-## Baseline and evidence
+## Historical baseline and evidence
 
 The earlier M0 documentation session began from `fadfb98413208544250947101001f358d8cbfdfc`. The first published M0 baseline was `3f9b8ae14a44aad5c6fe61d5f359e40e8530a85c`. The founder correction session began from `3f9b8ae`; the current technical closure session began from clean local and remote `main` at `508ab3e448d6975db7588082f9cc00a3c3834c1d`. These are distinct historical states, not interchangeable baselines.
 
@@ -96,7 +96,7 @@ Select a CPython release within `>=3.12,<3.15`; report its exact patch version. 
 
 | Criterion | Documentary completion | Technical evidence verified | Founder decision | Remaining blocker or limitation |
 |---|---|---|---|---|
-| DT-001–DT-010 and DI-001–DI-012 | Consolidated in `../DECISIONS.md`; authority is retained by founder | Decision references and scope checked | Technical baseline approved; milestone acceptance pending | No M1–M7 authorization |
+| DT-001–DT-010 and DI-001–DI-012 | Consolidated in `../DECISIONS.md`; authority is retained by founder | Decision references and scope checked | Technical baseline approved; milestone acceptance pending at that historical report point | No later-milestone authorization at that historical report point |
 | M0 authorization and change control | Authorization recorded in `CHANGE_REGISTER.md` as CR-003 before environment setup | Approval scope reviewed against actual changes | M0 only approved | No agent frameworks, product features, services, or proprietary software included |
 | Python/toolchain selection | Python `>=3.12,<3.15`; `.python-version` prefers 3.14.3; uv, pytest, Ruff, mypy selected | Universal lock resolution succeeded for declared Python range | Baseline direction approved; M0 founder acceptance pending | Lock resolution is not runtime support evidence for each interpreter/platform |
 | Dependency set and exact versions | `pyproject.toml` describes direct development dependencies; `uv.lock` pins complete graph and artifact hashes | 13 development packages installed from lock; no ElectriForge runtime dependencies | Package set is M0-only | Exact licenses reviewed from project and PyPI metadata; publisher provenance is not fully attested |
@@ -157,10 +157,26 @@ NumPy, SciPy, pandas, SymPy, Pint, Pydantic, pvlib, Hypothesis and other scienti
 
 No runtime security controls, scientific accuracy, regulatory compliance, professional engineering validation, or production readiness are established by these checks. No API/service was activated and no private engineering data was transferred.
 
-## Founder acceptance decision
+## Historical pre-acceptance report state
 
-**M0 acceptance:** `Pending` — this agent does not accept the milestone on the founder's behalf.
-**Founder/date:** `TBD`.
-**M1 authorization:** `Not granted`; requires separate explicit approval.
+The following statement reflected the earlier report and was superseded by the founder's recorded acceptance on 2026-12-10 below. It is preserved to keep the original evidence chronology.
 
-The evidence supports founder review, not acceptance. The tested Windows CRLF issue is fixed and verified on the corrected SHA. Remaining limitations include macOS not tested, corrected-SHA Linux testing unavailable here, original Linux evidence not independently verified and lacking full command details, untested Python versions/architectures beyond those reported, partial publisher-provenance assurance, incomplete external skill manifest review, and founder acceptance itself.
+**M0 acceptance at that report point:** `Pending`.
+**Founder/date at that report point:** `TBD`.
+**M1 authorization at that report point:** `Not granted`.
+
+This report snapshot predates final M0 acceptance. Its historical evidence and limitations remain, while the founder's later decision and exact acceptance scope are recorded below.
+
+# Founder acceptance — 2026-12-10
+
+**Disposition:** Accepted as the M0 technical foundation. This records the founder's milestone decision; it does not claim broader product, engineering, regulatory, security, or production readiness.
+
+| Platform evidence | Attribution | Revision | Environment | Result |
+|---|---|---|---|---|
+| Windows x64 | Independently recorded in the repository | `0cc8079a4aa2a89f24903ff9faa015c1dbbef962`; report subsequently published at `666c5eda3ec6e7aa95fdbee3f53f5e7d4947092c` | Windows 10 x64, CPython 3.14.3, uv 0.13.7 | Clean install and requested lock, test, Ruff, mypy and diff checks passed after Python LF enforcement. |
+| Linux x86-64 | Founder-supplied evidence; not executed by Codex | `0cc8079a4aa2a89f24903ff9faa015c1dbbef962` | CPython 3.12.16, uv 0.13.13; fresh clone and uv cache | `uv sync --locked`, `uv lock --check`, pytest (1 test), Ruff lint/format, mypy and `git diff --check` passed. |
+| macOS | Deferred by founder | Not tested | No authorized macOS host used | No compatibility claim. |
+
+**Scope of acceptance:** M0 is accepted as the technical foundation based on the cited evidence. This does not establish the full `>=3.12,<3.15` Python matrix, application security, scientific or regulatory validity, or production readiness. USD 0 spent. M1 authorization is a separate founder decision and is recorded in CR-006; M1 remains subject to its own acceptance.
+
+**Historical evidence:** Earlier M0 session reports in this file are preserved as historical snapshots. This acceptance supersedes their then-current “pending/not accepted” status; it does not rewrite who performed or supplied each platform check.

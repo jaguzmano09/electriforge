@@ -1,6 +1,6 @@
 # Decision Register
 
-This register distinguishes founder-approved decisions from historical decisions, proposals, and unresolved questions. DT-001–DT-010 and DI-001–DI-012 were explicitly approved by the founder on 2026-12-08. The implementation decisions authorize M0 only; M1–M7 remain unauthorized. An approved direction does not automatically approve a specific package, version, model, service, implementation detail, or spend.
+This register distinguishes founder-approved decisions from historical decisions, proposals, and unresolved questions. DT-001–DT-010 and DI-001–DI-012 were explicitly approved by the founder on 2026-12-08. M0 was accepted on 2026-12-10. M1 was separately authorized on Windows with USD 0 on 2026-12-10; M2–M7 remain unauthorized. An approved direction does not automatically approve an unreviewed package, version, model, service, implementation detail, or spend.
 
 ## Approved technical decisions
 
@@ -32,7 +32,7 @@ This register distinguishes founder-approved decisions from historical decisions
 | DI-009 | Approved | Risk-based supervised autonomy with L1 authorized low-risk autonomous, L2 supervised reversible, L3 explicit approval for critical operations, L4 prohibited in initial phase. | Model cannot grant permissions. Approval binds action, parameters, scope and project revision. Prefer reversible changes. Concrete operation mapping needs threat-model design. |
 | DI-010 | Approved | Codex is principal development collaborator; use incremental requirements, tests, scientific/security validation, reproducible environments, documentation, dependency governance and improvement. | Codex development skills are separate from ElectriForge engineering skills. Tool/skill installation still requires separate permission. |
 | DI-011 | Approved | Apache-2.0 source licensing; private-by-default project data, telemetry off by default, authorized collective learning, respect third-party rights, progressive Colombia-first legal readiness. | Original documentation license remains open; no legal compliance/certification claim without qualified evaluation. |
-| DI-012 | Approved | Use incremental functional milestones and supervised acceptance; ElectriForge development itself is managed as an engineering project. | M0 is authorized. M1–M7 require subsequent founder authorization. |
+| DI-012 | Approved | Use incremental functional milestones and supervised acceptance; ElectriForge development itself is managed as an engineering project. | M0 was accepted 2026-12-10; M1 was subsequently authorized for Windows-only implementation with USD 0; M2–M7 require later authorization. |
 
 ## Historical conceptual decisions
 
@@ -75,7 +75,7 @@ Python, SQLite/local artifacts and a local browser workspace have approved direc
 
 ## Authorization state
 
-M0 is authorized as of 2026-12-08. M1 through M7 are not authorized. Installing dependencies or skills, using AI providers/services, remote GitHub operations, committing/pushing, expenditure, and implementation of later milestones need separate explicit authorization as specified in `AGENTS.md` and `docs/project-management/`.
+M0 was accepted on 2026-12-10 based on the Windows and founder-supplied Linux evidence in `docs/project-management/M0_ACCEPTANCE.md`; macOS was deferred. M1 was separately authorized on 2026-12-10 for the bounded Windows-local workspace in `docs/project-management/SCOPE_BASELINE.md`. M2–M7 remain unauthorized. No AI provider/service activation, paid expenditure, deployment, CI, or remote project-management resources are authorized. The founder's standing instruction authorizes reviewed commits and pushes; it does not expand implementation scope.
 
 ## Open decisions and investigations
 

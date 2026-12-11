@@ -1,7 +1,7 @@
 # ElectriForge — Master Conceptual and Technical Design
 
 **Version:** 1.3 — conceptual foundation and proposed technical design.
-**Status:** DT-001–DT-010 and DI-001–DI-012 approved on 2026-12-08; M0 authorized, M1–M7 not authorized. No implemented product, executed benchmark, regulatory assessment, or professional validation is claimed.
+**Status:** DT-001–DT-010 and DI-001–DI-012 approved on 2026-12-08; M0 accepted 2026-12-10; bounded M1 workspace implementation authorized on Windows and in progress; M2–M7 not authorized. No scientific benchmark, regulatory assessment, or professional engineering validation is claimed.
 
 ## 1. Identity and purpose
 
@@ -17,7 +17,7 @@ The motivating PV experience informs the problem space, but private project mate
 
 ## 3. Approved technical design baseline
 
-The founder-approved baseline includes DT-001–DT-010 and DI-001–DI-012 in the [decision register](DECISIONS.md). Implementation directions now include Python-first development, selected scientific ecosystem, application-controlled AI, USD 0 initial budget, SQLite/local artifacts, a local browser workspace, project management, integrated PV assessment and professional tool evolution, B1–B7 benchmarking, L1–L4 authorization, Codex-assisted quality workflows, Apache-2.0 code licensing/privacy, and milestone-based delivery. M0 is authorized; M1–M7 require later approval.
+The founder-approved baseline includes DT-001–DT-010 and DI-001–DI-012 in the [decision register](DECISIONS.md). M0 was accepted based on Windows and founder-supplied Linux evidence, with macOS deferred. M1 is separately authorized for the bounded private Windows-local workspace documented in the [implementation plan](project-management/milestones/M1_IMPLEMENTATION_PLAN.md); M2–M7 require later approval.
 
 The decisions establish directions, not exact package versions, frontend framework, model/provider, database schema, host, professional application, numerical tolerance or final PV scope. The zero-dollar cap is binding; no paid service is allowed. Earlier conceptual decisions remain in history and yield to the approved technical and implementation baseline where applicable.
 
@@ -59,4 +59,4 @@ Apache License 2.0 applies to original software. It does not grant redistributio
 
 ## 10. Project management and implementation boundary
 
-The project is in M0. The [roadmap](ROADMAP.md) and [project-management records](project-management/README.md) define scope, WBS, dependency-based sequencing, risks, requirements traceability and session status. M0 documentation and non-executing local configuration are authorized; M1 workspace and all later functionality are not. No dates or effort estimates are invented while founder availability is unknown. The [technical design evaluation](TECHNICAL_DESIGN.md) compares candidates; selected packages, provider, hardware, detailed PV boundary and thresholds remain open. No spend is authorized. Documentation or M0 preparation does not authorize M1.
+The project is in M1. The [roadmap](ROADMAP.md) and [project-management records](project-management/README.md) define scope, WBS, sequencing, risks, requirements traceability and current status. M1 is limited to local project intake and management, private SQLite/file persistence and the disabled-assistant workflow. No dates or effort estimates are invented while founder availability is unknown. M2+ functionality remains unauthorized, and no external service, provider, CI, or spending is authorized.
