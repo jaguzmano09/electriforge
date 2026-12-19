@@ -30,3 +30,14 @@ Quantitative timings and footprint are comparative observations, not invented un
 Tauri documents Rust, Microsoft C++ Build Tools and WebView2 as Windows development prerequisites: <https://v2.tauri.app/start/prerequisites/>. Electron documents a development npm package and an associated binary download: <https://www.electronjs.org/docs/latest/tutorial/installation/>. Electron recommends context isolation and renderer sandboxing: <https://www.electronjs.org/docs/latest/tutorial/security/>. These are documented capabilities, not independently tested integrations or security guarantees.
 
 No new framework, Rust/Cargo, C++ toolchain, packaging tool or Electron binary has been installed for this protocol. Exact versions, dependency/license and vulnerability review, hashes, expected disk and system impacts remain required before authorized installation. Microsoft C++ Build Tools may modify the system; a portable/pre-existing alternative must be verified rather than assumed. The local M1-R1 regression was executed using existing locked tools: `uv run --locked pytest` (5 passed), `uv run --locked ruff check src tests`, `uv run --locked ruff format --check src tests` (12 files), `uv run --locked mypy` (12 files) and `uv lock --check` all passed on this Windows host. No desktop prototype has been built or measured yet.
+
+## Synthetic fixture preparation
+
+The shared standard-library generator creates a new directory only; the parent directory must already exist. It creates `sample.txt` with 8,192 deterministic bytes and 100 numbered files, and prints a JSON summary including the sample SHA-256. It refuses to reuse an existing target. Use two new paths under a designated disposable parent:
+
+```powershell
+uv run --locked python experiments/desktop/shared/prepare_fixture.py path/to/new-tauri-fixture
+uv run --locked python experiments/desktop/shared/prepare_fixture.py path/to/new-electron-fixture
+```
+
+`uv run --locked pytest` passed six tests after adding a test that creates both fixtures, compares their manifest and sample, confirms the file count and size, and checks that a second creation cannot overwrite the first. `uv run --locked ruff check src tests experiments`, `uv run --locked ruff format --check src tests experiments`, `uv run --locked mypy src tests experiments` and `uv lock --check` passed (14 Python files). No framework prototype, Python worker, packaging or resource measurement is implied by this fixture.
