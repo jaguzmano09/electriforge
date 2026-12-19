@@ -1,5 +1,7 @@
 # Technical Architecture Proposal
 
+> **Current architectural authority:** [EF-AB-002 master desktop baseline](architecture/DESKTOP_BASELINE.md), approved conceptually 2026-12-19. The original component proposal below is retained where compatible. Desktop presentation, native filesystem-first project workspace, asynchronous transport-independent boundary, early reviewed AI, open extensions and modular distribution supersede historical browser-first targets. Tauri/Electron selection is pending experiment. Existing implementation remains M1-R1; no new runtime capability is implied.
+
 **Status:** proposed technical design under the approved DT-001–DT-010 baseline. No stack or implementation is approved. This document refines conceptual responsibilities; it does not authorize application code.
 
 ## Design constraints

@@ -1,5 +1,7 @@
 # Project Management Records
 
+> **Current management baseline EF-AB-002:** [Integrated formulation and viability](PROJECT_FORMULATION.md) establishes the Marco Lógico, EAP, MML and management rubrics; [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) provides eight packages and staged execution. M0 remains accepted; historical Windows M1-R1 technically checked, acceptance pending; M1-R2 begins under controlled founder direction, later milestones gated. PP-006–015 details remain pending, to refine during work. Historical text below is preserved and superseded where it describes M1-R1 as active.
+
 This directory is the version-controlled management baseline for ElectriForge itself. It complements the product architecture and does not represent runtime project-management functionality.
 
 M0 is accepted; M1 is authorized and in review. M1 remains unaccepted until the founder records a separate decision.

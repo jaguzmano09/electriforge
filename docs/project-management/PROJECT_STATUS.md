@@ -1,5 +1,11 @@
 # Project Status Report
 
+## Current report — 2026-12-19
+
+**Active direction:** M1-R2 Intelligent Desktop Workspace, EF-AB-002. **Work state:** M1-R2.1 realignment In Review; M1-R2.2 Ready after documentary review. **Founder direction:** transition from planning to implementation, no rebuild. **Base:** `55ec2d1494155306f1e9b8b7b4ead0fc8517f735` verified through repository connector. **Documentary work:** decision consolidation, reconciliation, formulation/viability, scope, requirements, architecture, WBS/gates, agent guidance. **Document checks:** 22 DT/DI + 43 later distinct numbered decisions; EAP 57 draft activities, MML 47 candidate indicators, M1-R2 58 draft package slots. These counts do not establish verbatim reconstruction of the original worksheets. **Technical verification:** historical M1-R1 Windows evidence retained, no new product runtime tests or desktop/provider experiments run by this document change. **Spend:** no new paid resources; authorized extra cash USD 0. **Founder acceptance:** M0 accepted; M1-R1 acceptance pending; EF-AB-002 conceptual approval only; M1-R2 acceptance not requested. **Remaining:** review documentary realignment, execute equivalent Tauri/Electron experiments, freeze framework choice, implement R2 incrementally. Actual/remaining effort, weekly capacity, calendar forecast and PP-006 details TBD; later milestones gated.
+
+The previous status report follows as historical evidence, not the active scope.
+
 **Reporting date:** 2026-12-10
 
 **Current milestone:** M1 — Intelligent Project Workspace

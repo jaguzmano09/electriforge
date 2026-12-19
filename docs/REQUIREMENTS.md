@@ -1,5 +1,22 @@
 # Preliminary Requirements and Traceability
 
+> **Active baseline EF-AB-002:** The legacy requirements below remain stable unless superseded explicitly. The M1-FR/M1-NFR browser checks refer to historical M1-R1, not M1-R2 acceptance. Additional desktop-first requirements below are implementation translations of approved direction, with measurable thresholds to freeze before experiments. No new capability is implemented by this specification.
+
+| Requirement | Intent / prerequisite | Decision | Exit evidence |
+|---|---|---|---|
+| R2-FR-01 | Desktop workbench; portable application boundary independent of shell | AD-001, AD-002, AD-004 | Equivalent Tauri/Electron experiments; founder choice; local shell restart/workflow |
+| R2-FR-02 | Create/open user-selected project root; manage local files/metadata with provenance and safe recovery | AD-003, DT-005, DI-005 | Native folder workflow, integrity/restart, non-destructive migration and restore |
+| R2-FR-03 | Typed asynchronous requests, events, progress, cancellation, error and version handling | AD-004, CA-005 | Contract and process failure/restart/cancel tests |
+| R2-FR-04 | Optional reviewed AI provider behind application policy; working AI-off path | AD-005, DT-007, DI-004 | Intake rubric, structured proposal/effect denial, disabled-mode and consent tests |
+| R2-FR-05 | Project-isolated private memory with provenance and user-controlled lifecycle | AD-005, CA-006 | Cross-project, retention/export/delete, untrusted context tests |
+| R2-FR-06 | Basic project management: scope, requirements, activity plan, decisions, risks, evidence and review | ML-008, PP-001–005, DI-005 | End-to-end versioned plan, approval and evidence tracking |
+| R2-NFR-01 | Deny unauthorized files, process, network, secret access and stale/forged approvals | AD-008, CA-008 | Threat-driven adversarial tests; hard-gate failure blocks |
+| R2-NFR-02 | Modular experimental packaging with reproducible install/offline startup/uninstall/recovery | AD-009 | Installer/resource/accessibility/license and recovery evidence |
+| R2-NFR-03 | Extension/professional tool/agent contracts independent of scientific and authorization core | AD-006, AD-007, CA-007 | Contract review and mock tests; real tools only at authorized milestones |
+| R2-PM-01 | Agent/human-readable decisions, traceability, project formulation, capacity, budget and acceptance records | CA-009, ML-009, VI-008, PP-001–005 | Document/ID links and evidence, unknowns explicit; no invented thresholds |
+
+Existing PM-01–PM-07 continue to govern development; progressively refine transversal project-management controls through PP-006–015 as execution evidence becomes available.
+
 These are proposed product requirements under approved DT-001–DT-010 and DI-001–DI-012. They are not implemented capabilities. Priority **M** denotes needed for the first coherent demonstration; **E** denotes later evolution. Exact criteria and tolerances remain subject to pre-evaluation approval. M0 management requirements follow the product requirements.
 
 | ID | Priority | Requirement | Decision trace | Proposed acceptance evidence |

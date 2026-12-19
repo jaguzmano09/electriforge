@@ -1,5 +1,7 @@
 # Technical Design Evaluation and Decision Proposal
 
+> **EF-AB-002 update:** The earlier 2026-12-08 technology investigation remains historical. Desktop-first replaces the local-browser target. The [desktop architecture](architecture/DESKTOP_BASELINE.md) specifies equivalent Tauri/Electron evaluation, filesystem-first workspace, transport-independent asynchronous contracts and controlled AI/provider integration. Neither framework, model, new package nor external tool is preselected. Reuse the locked Python foundation and M1-R1 prototype; execute the [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
+
 **Research date:** 2026-12-08. **Status:** recommendations for founder review, not approved technology decisions. Local repository and project were documentation-only at the time of audit. Research below is documentary; no candidate software, dependency, model, integration or benchmark was installed or executed. The founder-provided GitHub URL could not be independently opened through the web viewer due to access restrictions; local checkout at the supplied workspace path was reviewed instead.
 
 ## 1. Recommendation summary

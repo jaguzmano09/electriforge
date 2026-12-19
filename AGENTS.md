@@ -1,61 +1,34 @@
 # Instructions for Codex and Other Development Agents
 
-## Status and authority
-The founder accepted M0 on 2026-12-10 based on Windows evidence at `0cc8079a4aa2a89f24903ff9faa015c1dbbef962` and founder-supplied Linux evidence at the same SHA. macOS verification is deferred. The founder separately authorized M1 on Windows on 2026-12-10 with USD 0. M1 scope is limited to the first private, local-browser project workspace described in `docs/project-management/SCOPE_BASELINE.md` and `docs/project-management/milestones/M1_IMPLEMENTATION_PLAN.md`. M1 does not authorize M2–M7, external AI/services, professional software, external integrations, CI, deployment, or spending. M1 acceptance remains reserved to the founder. The founder's standing instruction authorizes commits and pushes for reviewed changes; record each change in `docs/project-management/CHANGE_REGISTER.md` before committing.
+## Current authority — EF-AB-002
 
-**Repository language:** all repository-facing documents, source code, identifiers, comments, issues, pull requests, tests, and commit messages must be in English. Conversation with the founder may be in Spanish. End-user language support is a separate product requirement.
+The founder accepted M0 on 2026-12-10 and separately authorized bounded Windows-local M1-R1. The published evidence at `55ec2d1494155306f1e9b8b7b4ead0fc8517f735` documents Windows technical checks; M1-R1 founder acceptance remains pending. On 2026-12-19 the founder approved architectural baseline EF-AB-002 and directed controlled implementation rather than further conceptual analysis. The 65 numbered decisions are in [docs/DECISIONS.md](docs/DECISIONS.md). Preserve historical records and existing source; no restart from scratch. M1-R2 is the active implementation direction; M2–M7 remain gated. The existing browser app and its disabled assistant are historical evidence, not the desktop target.
 
-## Approved technical baseline
-The founder approved DT-001 through DT-010 and DI-001 through DI-012 on 2026-12-08. The authoritative descriptions and traceability are in `docs/DECISIONS.md`:
+**Repository language:** all repository-facing documents, source code, identifiers, comments, issues, pull requests, tests, and commit messages must be in English. Conversation with the founder may be in Spanish. UI localization is separate.
 
-- DT-001: Local-first, web-ready execution.
-- DT-002: Colombia-first, internationally extensible regulatory architecture.
-- DT-003: AI-assisted photovoltaic energy assessment as the first functional demonstration.
-- DT-004: Hybrid, progressive benchmarking.
-- DT-005: Persistent project-centered architecture; conversation is not authoritative state.
-- DT-006: Supervised dependency management and invalidation.
-- DT-007: Hybrid, progressive, provider-independent AI. Logical roles may precede independent agents; do not introduce multi-agent processes or distributed orchestration before evidence of value.
-- DT-008: Selective reuse with an independent engineering core.
-- DT-009: Evolutionary modular monolith using hexagonal architecture.
-- DT-010: Security and privacy by design, defense in depth.
+## Binding design and authorization constraints
 
-Implementation decisions:
-- DI-001: Python-first, multilingual-capable extensibility.
-- DI-002: Broad candidate scientific ecosystem; each dependency remains individually evaluated and approved.
-- DI-003: Application-controlled hybrid AI orchestration.
-- DI-004: Hybrid accessible AI with USD 0 initial monetary budget; no paid services.
-- DI-005: Local-first SQLite and artifact storage direction; engineering project management is a transversal agent capability.
-- DI-006: Modular local browser workspace, responsive and accessible.
-- DI-007: Integrated photovoltaic energy project and progressive professional software integration.
-- DI-008: B1–B7 multidimensional benchmark categories; critical failures block acceptance.
-- DI-009: L1–L4 risk-based execution authorization.
-- DI-010: Codex-led, quality-oriented development; development skills remain distinct from engineering skills.
-- DI-011: Apache-2.0 source license, private-by-default data, telemetry off, progressive legal readiness.
-- DI-012: Milestone-based supervised delivery; M0 authorized, M1–M7 require later authorization.
-
-DI-001 approves Python as the primary implementation language and Python-first development. The supported Python version range, package set and versions, dependency manager and lock format, build backend, frameworks, and runtime details remain subject to technical selection and founder review. DI-004 approves the zero-spend constraint; DI-005 approves SQLite and local artifact storage as the initial persistence direction; DI-006 approves a local browser workspace direction. These decisions do not approve specific providers, models, schemas, infrastructure, or expenditure. DI-002 is a candidate ecosystem, not blanket dependency authorization. The PV system boundary, numerical tolerances, and concrete implementation plan remain subject to review. Distinguish approved decisions from proposals and unresolved choices. Preserve historical decisions and explain supersession rather than silently deleting them.
+- Local-first, desktop-first agentic engineering IDE; Python-first independent deterministic core, modular monolith with hexagonal direction; project folders/files first-class, SQLite structured metadata where justified.
+- Evaluate Tauri and Electron equivalently before framework choice. No unreviewed toolchain, dependency, framework, external agent runtime or model activation. Use synthetic data and same test criteria.
+- Application-controlled asynchronous/versioned communication, policy and typed tool/agent interfaces; AI early after specific viability/privacy/permission review, AI-off and zero-spend pathways. USD 0 additional monetary expenditure; actual human capacity TBD; no automatic paid fallback, external egress or network by implication.
+- Preserve input invariants, data isolation, existing startup and evidence. Extract application/port boundaries incrementally, not via wholesale rewrite.
+- Colombia-first, PV grid-connected without storage as first engineering demonstration after separate scientific milestones; no engineering certification, CAD write or physical equipment control implied.
+- Security/privacy by design; L1–L4 authorization outside AI, private project memory, explicit granular egress, versioned rights and provenance. No secret or private artifact committed.
+- Stable original IDs and milestone gates, evidence-based acceptance and formal change control. Architecture acceptance does not accept software. PP-006–PP-015 details pending; do not fabricate capacity, budget valuations or dates.
+- Development agent skills and runtime engineering skills are distinct; open standards and external tools are candidates subject to specific evaluation, not blanket installation approval.
 
 ## Required reading order
-1. `README.md`, `CONTRIBUTING.md`, `LICENSE`, and `docs/MASTER_DOCUMENT.md`.
-2. `docs/DECISIONS.md` (approved decisions supersede proposals).
-3. `docs/CONSTITUTION.md` and `docs/REQUIREMENTS.md`.
-4. `docs/ARCHITECTURE.md`, `docs/TECHNICAL_DESIGN.md`, `docs/SECURITY.md`, and `docs/VALIDATION.md`.
-5. `docs/ROADMAP.md`, `docs/project-management/README.md`, `docs/GOVERNANCE.md`, `docs/BRAND.md`, and `docs/GLOSSARY.md`.
-6. For photovoltaic work, `docs/specializations/PHOTOVOLTAIC.md` and `docs/benchmarks/REFERENCE_PV_001.md`.
+1. README.md, CONTRIBUTING.md, LICENSE.
+2. docs/DECISIONS.md (EF-AB-002 supersession), docs/MASTER_DOCUMENT.md.
+3. docs/ARCHITECTURE.md, docs/architecture/DESKTOP_BASELINE.md, docs/REQUIREMENTS.md, docs/TECHNICAL_DESIGN.md, docs/SECURITY.md, docs/VALIDATION.md.
+4. docs/ROADMAP.md, docs/project-management/README.md, docs/project-management/PROJECT_FORMULATION.md, docs/project-management/SCOPE_BASELINE.md, docs/project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md, docs/project-management/PROJECT_STATUS.md.
+5. docs/AGENT_GUIDE.md, docs/CONSTITUTION.md, docs/GOVERNANCE.md, docs/BRAND.md, docs/GLOSSARY.md; for PV, docs/specializations/PHOTOVOLTAIC.md and docs/benchmarks/REFERENCE_PV_001.md.
 
-## Future engineering workflow (only after implementation authorization)
-1. Inspect repository state and identify applicable decision IDs, requirement IDs, safety controls, and assumptions.
-2. Present a bounded plan: alternatives, deliverables, dependencies, risks, budget or quota implications, and acceptance criteria.
-3. Escalate changes to project scope, engineering assumptions, security posture, budget, architecture, licensing, privacy, public disclosure, or final design. Do not silently approve proposed decisions.
-4. Implement incrementally with modular contracts, deterministic engineering computation separated from AI reasoning, and risk-appropriate automated tests.
-5. Record provenance, units, algorithm versions, execution environment, independent checks, errors, and evidence. A successful solver run does not establish physical correctness.
-6. Review the diff, update relevant documentation, and report files changed, checks actually executed, unresolved issues, and required human approvals.
+## Current work order
+Complete M1-R2.1 documentary review, then execute equivalent desktop experiments M1-R2.2; freeze criteria before measurement and record founder decision at G1. Continue only within the next applicable scoped package and reviewed gates; do not implement M2+ or prematurely select desktop/provider/tool dependencies. Founder has standing authorization for reviewed commits and pushes. Record each change in docs/project-management/CHANGE_REGISTER.md before creating the commit; report actual verification results and published SHA. Use focused branches and reviewed diffs; no failing/unreviewed/out-of-scope push. No deployment, spending, real project data transfer, professional tool use, or unreviewed external runtime. Founder retains final milestone acceptance and material architecture, safety, privacy, disclosure, license and budget decisions.
 
-## Current authorization boundary
-M0 is accepted and closed. M1 is authorized only for the bounded local Windows workspace. Work packages and acceptance evidence belong in `docs/project-management/`. Do not implement M2+ functionality, install skills or external agent frameworks, run professional software integrations, activate AI providers/services, create or modify remote GitHub project-management resources, deploy, spend money, transfer real project data, or control equipment. Do not claim Linux/macOS M1 support without testing. The founder's standing commit-and-push authorization applies after review and documentation; it does not expand product scope.
-
-## Documentation and Git history
-For every repository change, update the relevant documentation and record the change in `docs/project-management/CHANGE_REGISTER.md` before creating its commit. Review the documentation and change record alongside the implementation/configuration diff. Write every commit message in English. The founder has given standing authorization to commit and push reviewed changes; push the resulting commit after verification, and report the published SHA. Never push unreviewed, failing, or out-of-scope work.
+## Workflow
+Inspect state, cite approved IDs, scope and acceptance criteria; evaluate alternatives and risks; implement smallest useful bounded increment; check actual tests, provenance, units, independent evidence and regression; update status, change record and relevant documentation; report blockers, unknowns, next authorized actions. See docs/AGENT_GUIDE.md.
 
 ## Non-negotiable safeguards
 - Never fabricate measurements, standards, citations, limits, calculations, validation evidence, or completed tests.
@@ -72,4 +45,4 @@ For every repository change, update the relevant documentation and record the ch
 Approved decisions and explicit safety/privacy constraints take precedence over proposals. If approved requirements conflict, stop only the affected work and seek clarification. Preserve traceability: requirement -> decision/design -> change -> test -> evidence. Never describe unexecuted checks as completed.
 
 ## Code and architecture policy
-The initial architecture is an evolutionary modular monolith with hexagonal boundaries. Python-first is approved under DI-001; M0 selected Python `>=3.12,<3.15`, uv, pytest, Ruff and mypy. SQLite/local artifacts are the approved initial persistence direction under DI-005; M1 may implement local schema and adapters within its scope. M1 selects a local server-rendered browser UI and has no AI provider/model integration. No external service is approved. Do not introduce distributed orchestration, dynamic plugin systems, or separate agent processes without demonstrated need and founder approval. Conceptual capabilities are responsibilities, not mandatory deployable services.
+The initial architecture is an evolutionary modular monolith with hexagonal boundaries. Python-first is approved under DI-001; M0 selected Python `>=3.12,<3.15`, uv, pytest, Ruff and mypy. SQLite/local artifacts are the approved initial persistence direction under DI-005; M1 may implement local schema and adapters within its scope. Historical M1-R1 selected a local server-rendered browser UI with no AI provider/model integration. M1-R2 targets a desktop shell, subject to the required equivalent experiment; actual provider or external service activation remains separately controlled. Do not introduce distributed orchestration, dynamic plugin systems, or separate agent processes without demonstrated need and founder approval. Conceptual capabilities are responsibilities, not mandatory deployable services.

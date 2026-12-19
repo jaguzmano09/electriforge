@@ -1,5 +1,7 @@
 # M1 Implementation Plan — Local Project Workspace
 
+> **Historical M1-R1 record (2026-12-10):** Preserve this original implementation plan/evidence; the active target is [M1-R2 Intelligent Desktop Workspace](M1_R2_IMPLEMENTATION_PLAN.md). No retroactive acceptance of M1-R1, no desktop/AI evidence inferred.
+
 **Authorization:** Founder, 2026-12-10. **Target:** Windows local execution only. **Budget:** USD 0. **Status:** Implementation and Windows verification in review; founder acceptance pending.
 
 ## Deliverables

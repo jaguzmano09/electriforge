@@ -1,5 +1,7 @@
 # Master Schedule and Dependency Model
 
+> **Current EF-AB-002 scheduling status:** PP-004 approved dependency-based activities/network and PP-005 resource approach; PP-006 was proposed but not approved, weekly availability unknown. The [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) defines the G0–G7 control chain and preserves the 51 aggregated activity count for detailed reconstruction. No calculated CPM, PERT estimate, calendar forecast or approved timing baseline is claimed. Prior M1 network below is historical; future scientific gates unchanged. Use actual estimates, dependency checks and resource leveling before forecasting.
+
 **Baseline date:** 2026-12-08. **Calendar dates:** not established. **Effort estimates:** not established. Founder capacity, availability and review turnaround are unknown; no dates are inferred from the milestone order.
 
 ## Dependency network
