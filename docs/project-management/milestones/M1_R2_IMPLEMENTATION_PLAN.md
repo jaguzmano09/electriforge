@@ -21,6 +21,8 @@ PP-003 approved eight top-level packages and 58 detailed package slots. The foll
 | M1-R2.7 | Intelligent project management | M1-R2.7.01 Project intake and scope; M1-R2.7.02 Structured requirements and assumptions; M1-R2.7.03 Milestones/WBS/activity plans; M1-R2.7.04 Dependencies and decisions; M1-R2.7.05 Risks/issues and proposed changes; M1-R2.7.06 Evidence/status/reporting; M1-R2.7.07 Integrated user review | User-controlled versioned project-management workflow |
 | M1-R2.8 | Packaging and acceptance | M1-R2.8.01 Dependency and license review; M1-R2.8.02 Package experiment; M1-R2.8.03 Offline install/startup; M1-R2.8.04 Uninstall/rollback and backup; M1-R2.8.05 Accessibility and resource checks; M1-R2.8.06 Full regression and adversarial checks; M1-R2.8.07 Evidence/known limitations; M1-R2.8.08 Founder acceptance gate | Install/restart/offline/rollback and integrated evidence; founder acceptance |
 
+**M1-R2.2 execution:** The common pre-measurement workload, comparison gates, host/tool observations and unresolved installation approvals are recorded in [DESKTOP_EXPERIMENT.md](../DESKTOP_EXPERIMENT.md). No prototype performance result or framework decision is claimed.
+
 ## Dependency and control logic
 
 Preserve PP-004's 51 aggregated activity slots across packages (6, 7, 6, 6, 6, 7, 6, 7) and G0–G7 control events. Detailed network IDs, durations, lag/lead and exact FS/SS/FF/SF links must be reconciled and checked before computing CPM/PERT. This practical coarse network is not the final 51-activity network. FS is default; SS/FF or SF requires explicit rationale and no cycles. Cross-cutting security, docs and regression run from start; do not double-count PM effort.

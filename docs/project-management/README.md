@@ -20,6 +20,7 @@ M0 is accepted; M1 is authorized and in review. M1 remains unaccepted until the 
 | Latest session status | [`PROJECT_STATUS.md`](PROJECT_STATUS.md) |
 | M0 acceptance evidence | [`M0_ACCEPTANCE.md`](M0_ACCEPTANCE.md) |
 | M1 scope, plan and acceptance evidence | [`SCOPE_BASELINE.md`](SCOPE_BASELINE.md), [`milestones/M1_IMPLEMENTATION_PLAN.md`](milestones/M1_IMPLEMENTATION_PLAN.md), [`M1_ACCEPTANCE.md`](M1_ACCEPTANCE.md) |
+| Desktop comparison protocol and host readiness | [`DESKTOP_EXPERIMENT.md`](DESKTOP_EXPERIMENT.md) |
 | Risks and issues | [`RISK_AND_ISSUE_REGISTER.md`](RISK_AND_ISSUE_REGISTER.md) |
 | Requirement-to-evidence links | [`REQUIREMENTS_TRACEABILITY.md`](REQUIREMENTS_TRACEABILITY.md) |
 | Scope/baseline changes | [`CHANGE_REGISTER.md`](CHANGE_REGISTER.md) |
