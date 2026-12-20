@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Desktop request boundary preparation
+
+CR-035 adds a version-1 Python request handler and line-oriented worker for synthetic create/open/save/recover operations. Windows x64 CPython 3.14.3: `uv run --locked pytest` passed 14 tests, including browser regression, two-project isolation and worker error continuation; Ruff, mypy and `git diff --check` passed. The requested Tauri project window and folder picker, caller authorization, controlled worker process and desktop integration have not been implemented or verified. Existing experimental Tauri shell still trusts environment-provided paths and is unsuitable for real data. M1-R2 remains open; USD 0.
+
 ## Interrupted project creation recovery
 
 CR-034 adds explicit recovery when creation reached a complete temporary marker and existing matching database; earlier or ambiguous interruption is refused without deleting files. Windows CPython 3.14.3: 12 pytest tests, Ruff lint and format, mypy and `git diff --check` passed. This is a Python-level synthetic test, not a crash/power-loss durability guarantee or race-safe filesystem boundary. Tauri folder selection, desktop IPC, controlled Python startup and desktop end-to-end verification remain incomplete. No real-data readiness or M1-R2 acceptance is claimed; USD 0.

@@ -2,6 +2,8 @@
 
 The experimental folder adapter provides explicit recovery for a complete temporary marker and matching database. It preserves ambiguous interrupted folders and does not provide race-safe filesystem isolation. Tauri project IPC and controlled Python startup remain to be implemented; use synthetic data only.
 
+The version-1 Python request handler and line-oriented worker are experimental and do not authorize project paths. Do not expose them to untrusted callers until folder authorization, process isolation and controlled startup are implemented. The existing comparison shell is not the requested project desktop interface.
+
 **Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
 
 ## Distinguish agent roles

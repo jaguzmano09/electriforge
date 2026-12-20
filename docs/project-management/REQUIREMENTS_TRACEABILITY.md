@@ -8,6 +8,8 @@ CR-033 introduces an experimental folder persistence adapter and synthetic tests
 
 CR-034 adds explicitly requested recovery for the complete temporary-marker stage; ambiguous earlier interruptions are preserved and refused. Desktop integration, crash durability and race-safe isolation remain unverified.
 
+CR-035 adds versioned Python request handling for the project folder operations. This is preparation only: Tauri UI, controlled process startup, project-folder authorization and end-to-end desktop verification are pending.
+
 > **EF-AB-002 traceability amendment:** Current [65-decision register](../DECISIONS.md), [requirements](../REQUIREMENTS.md), [desktop baseline](../architecture/DESKTOP_BASELINE.md), [project formulation](PROJECT_FORMULATION.md), and [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) take precedence over historical M1-R1 mappings where inconsistent.
 
 | Decision family / requirements | Current work package | Required evidence |
