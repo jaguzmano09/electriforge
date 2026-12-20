@@ -14,6 +14,8 @@ Only window startup and refusal to open without a folder have been observed in t
 
 The worker bridge reads stdout concurrently while waiting, limits request and response sizes, and kills the direct child on timeout. It does not provide process-tree containment or fully handle desktop termination during an active request. The folder-dialog command is asynchronous, but it still calls a separate Windows PowerShell process synchronously within that task. A prior selector probe exposed a ghosted window; the revised build opens, but automated selection has not yet been demonstrated. Do not infer secure isolation from these changes.
 
+The worker request is written on a separate thread, so the 15-second deadline starts without waiting for the input pipe. A direct-child guard attempts termination and reaping when an operation returns early. On Windows, the normal-build native-dialog probe successfully created and reopened a synthetic project containing a 40,000-character objective; this exercises large input and output but does not prove the timeout, failed-write cleanup, descendant termination or forced application-exit behavior. Windows Job Objects and adversarial process-tree tests remain future work.
+
 One selector probe with an overly minimal environment generated an untracked `%SystemDrive%/` directory in the repository. The selector now explicitly inherits `SystemDrive`, `ProgramData`, `TEMP` and `TMP` when present, in addition to `SystemRoot`; the corrective build succeeded but the selector was not retested after this change. The unexpected directory was preserved for inspection. Do not delete unknown files automatically.
 
 ## Synthetic integration and selector limitations

@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Worker input and direct-child cleanup
+
+CR-045 starts the worker input writer separately from the deadline loop and adds a direct-child cleanup guard for early returns. Windows x64 locked normal release build passed; `uv run --locked python desktop/native_picker_probe.py` passed with a 40,000-character synthetic objective as well as the existing native-dialog, two-project restart and write-error checks. Fourteen pytest tests, Ruff, mypy and diff checks passed. Forced timeout, broken pipe, process descendants and abnormal desktop shutdown remain untested; this is not a process isolation guarantee. M1-R2 remains unaccepted; USD 0.
+
 ## Interrupted-creation feedback
 
 CR-044 adds explicit preserve-and-review feedback when project creation encounters an I/O or SQLite failure after marker reservation, and when opening an incomplete creation marker. On Windows x64 CPython 3.14.3, `uv run --locked python desktop/native_picker_probe.py` observed that message for a synthetic temporary-path collision, retained the sentinel and passed two-project normal-close/restart recovery. Fourteen pytest tests, Ruff, mypy and `git diff --check` passed. This does not prove power-loss durability, race safety or full recovery. M1-R2 remains unaccepted; USD 0.

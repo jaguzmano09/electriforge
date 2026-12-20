@@ -89,6 +89,8 @@ def main() -> None:
     failure_folder = base / "write-failure"
     failure_folder.mkdir()
     (failure_folder / ".electriforge-project.json.tmp").mkdir()
+    large_folder = base / "large-response"
+    large_folder.mkdir()
     env = os.environ.copy()
     executable = LOCAL / "tauri-target/release/electriforge-workspace-experiment.exe"
     with sync_playwright() as playwright:
@@ -155,6 +157,19 @@ def main() -> None:
                     if not (failure_folder / ".electriforge-project.json.tmp").is_dir():
                         raise AssertionError("Synthetic sentinel directory changed")
                     print(f"Observed desktop write error: {error}", flush=True)
+                    select_native(page, proc.pid, large_folder)
+                    page.locator("#title").fill("Synthetic large response")
+                    page.locator("#objective").fill("x" * 40000)
+                    page.locator("#create").click()
+                    expect(page.locator("#status")).to_have_text(
+                        "Project create completed.", timeout=20000
+                    )
+                    page.locator("#open").click()
+                    expect(page.locator("#status")).to_have_text(
+                        "Project open completed.", timeout=20000
+                    )
+                    expect(page.locator("#objective")).to_have_value("x" * 40000)
+                    print("Observed 40000-character worker request and response", flush=True)
                 browser.close()
                 handles: list[int] = []
 

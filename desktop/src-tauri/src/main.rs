@@ -1,12 +1,25 @@
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 use tauri::{Manager, State};
 
 #[derive(Default)]
 struct Selected(Mutex<Option<PathBuf>>);
+
+// std::process::Child does not terminate on drop. Keep failed requests from
+// leaving their direct worker running when an early return occurs.
+struct WorkerGuard(Child);
+
+impl Drop for WorkerGuard {
+    fn drop(&mut self) {
+        if matches!(self.0.try_wait(), Ok(None) | Err(_)) {
+            let _ = self.0.kill();
+            let _ = self.0.wait();
+        }
+    }
+}
 
 // Explicitly enabled test builds only; never ship this capability.
 #[cfg(feature = "desktop-test-hooks")]
@@ -53,29 +66,28 @@ async fn project_request(operation: String, project: serde_json::Value, selected
     let python = repo.join(".venv/Scripts/python.exe").canonicalize().map_err(|_| "Project Python environment unavailable")?;
     if !python.is_file() { return Err("Invalid Python executable".into()); }
     let system = std::env::var_os("SystemRoot").ok_or("SystemRoot unavailable")?;
-    let mut child = Command::new(python).arg("-I").arg(worker).current_dir(&repo).env_clear().env("SystemRoot", system)
-        .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().map_err(|e| e.to_string())?;
+    let mut child = WorkerGuard(Command::new(python).arg("-I").arg(worker).current_dir(&repo).env_clear().env("SystemRoot", system)
+        .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().map_err(|e| e.to_string())?);
     let message = serde_json::json!({"version":1,"operation":operation,"folder":folder.to_string_lossy(),"project":project});
-    if message.to_string().len() > 65535 { let _ = child.kill(); let _ = child.wait(); return Err("Project request is too large".into()); }
-    let stdout = child.stdout.take().ok_or("Worker stdout unavailable")?;
+    let message = message.to_string();
+    if message.len() > 65535 { return Err("Project request is too large".into()); }
+    let stdout = child.0.stdout.take().ok_or("Worker stdout unavailable")?;
     let reader = std::thread::spawn(move || {
         let mut output = Vec::new();
         stdout.take(131073).read_to_end(&mut output).map(|_| output)
     });
-    let mut stdin = child.stdin.take().ok_or("Worker stdin unavailable")?;
-    writeln!(stdin, "{message}").map_err(|e| e.to_string())?;
-    drop(stdin);
+    let mut stdin = child.0.stdin.take().ok_or("Worker stdin unavailable")?;
+    let writer = std::thread::spawn(move || writeln!(stdin, "{message}"));
     let deadline = Instant::now() + Duration::from_secs(15);
     loop {
-        if child.try_wait().map_err(|e| e.to_string())?.is_some() { break; }
+        if child.0.try_wait().map_err(|e| e.to_string())?.is_some() { break; }
         if Instant::now() >= deadline {
-            let _ = child.kill();
-            let _ = child.wait();
             return Err("Project worker timed out".into());
         }
         std::thread::sleep(Duration::from_millis(25));
     }
-    let status = child.wait().map_err(|e| e.to_string())?;
+    let status = child.0.wait().map_err(|e| e.to_string())?;
+    writer.join().map_err(|_| "Worker input writer failed")?.map_err(|e| e.to_string())?;
     let output = reader.join().map_err(|_| "Worker output reader failed")?.map_err(|e| e.to_string())?;
     if !status.success() { return Err("Project worker failed".into()); }
     if output.len() > 131072 { return Err("Worker response is too large".into()); }
