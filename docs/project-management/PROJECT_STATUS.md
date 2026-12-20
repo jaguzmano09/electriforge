@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Portable experiment archive inventory
+
+From `main` at `ef29c32f47a05e1d70e5f932f44b4dcbe24d359c`, portable ZIPs were assembled from the existing Electron runtime/prototype and Tauri release executable/worker; both passed archive CRC checks. They exclude Python, launcher and license notices, and Tauri excludes WebView2; no installation, removal or offline execution was tested. See CR-025 and `DESKTOP_EXPERIMENT.md`. M1-R2.2 and founder framework selection remain open; USD 0 additional expenditure.
+
 ## Keyboard and scale probe
 
 From `main` at `f62edde67f899cbb1da3812354d5c07c776df0af`, both experimental shells exposed six buttons in keyboard focus order and activated the sample-read action with Enter. CDP scale 2 was reported as 1 in Electron and 2 in Tauri; the first Tauri close timed out until scale was reset on the second attempt. Actual 200% usability and accessibility conformance remain unverified. See CR-024 and `DESKTOP_EXPERIMENT.md`. Packaging, offline operation, cold start, security and dependency gates remain open; USD 0.

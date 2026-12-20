@@ -140,6 +140,17 @@ On clean `main` at `069ffd2226a140352675485a408046316059b837`, a disposable dire
 
 No OS restart was performed; the cold-start sample count remains zero. Comparable packages, installation/removal, network-disabled workflow, keyboard/zoom checks and other security gates remain untested. No framework decision or milestone acceptance is implied.
 
+## Experimental portable ZIP inventory
+
+From clean `main` at `ef29c32f47a05e1d70e5f932f44b4dcbe24d359c`, `uv run --locked python experiments/desktop/package_portable.py` assembled two synthetic experiment ZIPs from already installed local artifacts and verified ZIP CRCs using `ZipFile.testzip()`. The first attempt failed because a runtime file had a timestamp before the ZIP format's 1980 minimum; the second used `strict_timestamps=False` and a new output directory. No package was installed. Output remains ignored under `.desktop-eval-local/portable-packages-retry`.
+
+| Candidate | ZIP bytes | Sum of uncompressed file bytes | Files | SHA-256 |
+|---|---:|---:|---:|---|
+| Electron 45.8.2 | 162,672,901 | 375,109,775 | 81 | `56e4e6b36ca346b664d805b9021ad8974641fe751326f225a488f68132c2e252` |
+| Tauri 2.13.1 | 2,653,704 | 8,539,286 | 2 | `a21719ed322491baaa53fad8732a2644c0cc755d5a2e916095899e2e1fa9fe73` |
+
+The Electron ZIP contains its runtime, prototype JavaScript and shared files; the Tauri ZIP contains its release executable and Python worker, with UI resources compiled into the executable. Both need a separately installed compatible Python interpreter; Tauri additionally requires WebView2. Neither ZIP includes a launcher, Python, a Windows installer, dependency notices, or installation/removal logic. These are archive inventories, not verified equivalent end-user releases, offline installations, complete license distributions or demonstrated launchable packages. Tauri's shared WebView2 footprint and both external Python footprints are excluded; compressed sizes alone cannot determine the production distribution cost or select a framework.
+
 ## Keyboard probe and attempted scaling
 
 From `main` at `f62edde67f899cbb1da3812354d5c07c776df0af`, `uv run --locked python experiments/desktop/accessibility_probe.py` ran both shells on Windows x64 using fresh synthetic fixtures created with `prepare_fixture.py .desktop-eval-local/accessibility-electron` and the matching `accessibility-tauri` path. On the successful second run, six successive Tab presses reached the same six labeled buttons in each shell, each with computed solid focus outline of 2.66667 CSS pixels. Four Shift+Tab presses and Enter activated the sample-read action; both displayed the expected synthetic text and exited 0. [Raw successful observations](evidence/desktop-keyboard-windows.json) contain viewport metrics. Computed outline is not a human visibility, contrast or screen-reader assessment.
