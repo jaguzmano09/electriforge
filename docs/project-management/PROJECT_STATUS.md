@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Provisional desktop comparison for founder review
+
+From clean `main` at `f91eeef6f78f66cae8393ed6f05645d480a69d0c`, the existing measurements and five MPL-2.0 Cargo graph roles were consolidated in `DESKTOP_EXPERIMENT.md` (CR-029). The provisional recommendation is to investigate Tauri first; G1 hard gates remain incomplete, and no framework has been selected or milestone accepted. Comparable installers, offline, actual 200% usability, broader security, license notices and individual build-script reviews remain open. The first project-folder workflow and later optional supervised AI increment are proposed for founder review. USD 0 additional expenditure.
+
 ## Rust advisory lookup
 
 From clean `main` at `9eb5f5b30190392a941c5b6e52fa22dcd76867c1`, OSV batch queries for the 222 registry package versions in the Windows-filtered Cargo graph returned no vulnerability IDs. See CR-028 and `DESKTOP_EXPERIMENT.md`; this is a point-in-time lookup, not a full dependency or application audit. Individual scripts, notices, maintenance, packaging, offline, cold-start, accessibility and security checks remain open. USD 0 additional expenditure.
