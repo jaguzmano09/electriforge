@@ -27,6 +27,8 @@ This register tracks proposed or approved changes to the ElectriForge project ba
 
 ## Change-control procedure
 
+| CR-020 | 2026-12-20 | Record a current npm advisory check and synthetic worker request probe | Preserve the actual limited results and distinguish them from the remaining desktop comparison gates. | Founder M1-R2.2 continuation | `DESKTOP_EXPERIMENT.md` and `evidence/desktop-worker-probe.json`; no framework selection, new package installation, or monetary expense. |
+
 1. Record origin, affected baseline IDs/files, purpose and alternatives.
 2. Assess scope, architecture, requirements, schedule/effort, cost, security, privacy, licensing, engineering validation and disclosure impacts.
 3. Identify dependencies and acceptance evidence; assess whether founder approval is required.

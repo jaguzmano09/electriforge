@@ -1,5 +1,7 @@
 # M1-R2.2 — Equivalent Desktop Experiment Protocol
 
+> Continuation note: PR #1 was merged as `7f413121ede924947f2773ede56cd74fedbe7221`; the draft-PR status described below is historical. The comparison and G1 framework choice remain open.
+
 **Status:** Protocol established before desktop measurements; neither framework selected. **Authority:** AD-002, AD-004, AD-008, CA-005, VI-001 and M1-R2.2. **Budget:** USD 0 additional cash. **Baseline under review:** `8711d1553b1b22ce0320cd3dc0deef5ce2ee5ec7`. The realignment PR is a draft and G0 founder review remains open.
 
 ## Scope and execution gates
@@ -106,3 +108,11 @@ uv run --locked python experiments/desktop/measure_warm.py
 ```
 
 The default (unset) run tag preserves the original `measure-electron` and `measure-tauri` paths. `EF_MEASURE_CANDIDATES=electron` can be used for a single-candidate retry with a new run tag and fresh fixture. Raw local snapshots include process identifiers and remain ignored; the committed evidence contains aggregated observations only.
+
+## Follow-up dependency and worker probes
+
+From clean `main` at `7f413121ede924947f2773ede56cd74fedbe7221`, `npm audit --prefix .desktop-eval-local --json` returned exit 0 and zero known advisories across the reported 25 npm dependencies. This is a point-in-time registry advisory check, not a complete license, maintenance, Rust crate, binary, or application security assessment.
+
+A direct CPython 3.14.3 worker probe used a newly created synthetic directory under `.desktop-eval-local`, containing an 8,192-character sample and an empty `files` directory. It sent JSON lines to `experiments/desktop/shared/worker.py`: action `../../outside` returned `unknown_action`; a subsequent `list` returned `listed`; a `sample` request containing an extraneous `path: ../../outside` returned the fixed 8,192-character synthetic sample, because that field is ignored. Closing stdin returned process exit 0. This was a worker-only probe; it does not establish filesystem isolation, symlink or junction safety, network restrictions, UI permissions, or process cleanup in either shell. The exact observations are preserved in [the probe evidence](evidence/desktop-worker-probe.json).
+
+Cold-start samples remain zero: repeated OS restarts were not performed. Active workload, comparable packaging and installation/removal, offline workflow, keyboard/zoom accessibility, junction and shell security, and Rust advisory/license/build-script review remain unverified. Existing five idle observations per candidate remain valid within their stated limits. No framework selection or production readiness is implied.

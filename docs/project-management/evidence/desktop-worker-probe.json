@@ -1,0 +1,13 @@
+{
+  "base_commit": "7f413121ede924947f2773ede56cd74fedbe7221",
+  "environment": "Windows x64, CPython 3.14.3, uv 0.13.7",
+  "fixture": "New disposable local directory, 8192 synthetic characters, empty files directory",
+  "command": "uv run --locked python experiments/desktop/shared/worker.py SYNTHETIC_ROOT (JSON lines via stdin)",
+  "observations": [
+    {"request": {"version": 1, "id": "x", "action": "../../outside"}, "status": "error", "error": "unknown_action"},
+    {"request": {"version": 1, "id": "x", "action": "list"}, "status": "listed"},
+    {"request": {"version": 1, "id": "x", "action": "sample", "path": "../../outside"}, "status": "sample", "text_length": 8192}
+  ],
+  "exit_code_after_stdin_closed": 0,
+  "limitations": "Worker-only probe; no junction, symlink, shell permission, network or process isolation verification."
+}

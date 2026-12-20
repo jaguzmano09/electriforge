@@ -1,5 +1,9 @@
 # Project Status Report
 
+## M1-R2.2 continuation
+
+Starting `main` and remote: `7f413121ede924947f2773ede56cd74fedbe7221`, clean. The existing five idle observations per candidate are retained. A current npm advisory query found zero reported advisories for its graph, and a synthetic direct worker request probe rejected an unknown traversal action and continued handling valid requests. See `DESKTOP_EXPERIMENT.md` and CR-020 for limitations. Active workload, cold starts, comparable installation/removal and offline tests, accessibility, shell security, and Rust dependency review remain open. PR #1 was merged; G1 framework selection and M1-R2 acceptance remain pending. Additional expenditure: USD 0.
+
 ## M1-R2 experiment execution — 2026-12-19 with 2026-12-20 update
 
 - The founder authorized reviewed desktop experiment dependencies and the necessary Microsoft C++ compiler. The active branch began this continuation at `2429346df747b9df5aa73685064baec1261aca9d`; no unrelated local changes were present. The existing PR #1 remains open/draft; founder review and framework choice remain distinct gates.
