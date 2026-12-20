@@ -13,8 +13,13 @@ async fn choose_folder(selected: State<'_, Selected>) -> Result<Option<String>, 
     let system = std::env::var_os("SystemRoot").ok_or("SystemRoot unavailable")?;
     let shell = PathBuf::from(&system).join("System32/WindowsPowerShell/v1.0/powershell.exe");
     if !shell.is_file() { return Err("Windows folder selector unavailable".into()); }
-    let result = Command::new(shell).args(["-NoProfile", "-NonInteractive", "-Sta", "-Command", "Add-Type -AssemblyName System.Windows.Forms; $d = New-Object System.Windows.Forms.FolderBrowserDialog; if ($d.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8; [Console]::Write($d.SelectedPath) }"])
-        .env_clear().env("SystemRoot", system).output().map_err(|e| e.to_string())?;
+    let mut command = Command::new(shell);
+    command.args(["-NoProfile", "-NonInteractive", "-Sta", "-Command", "Add-Type -AssemblyName System.Windows.Forms; $d = New-Object System.Windows.Forms.FolderBrowserDialog; if ($d.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8; [Console]::Write($d.SelectedPath) }"])
+        .env_clear().env("SystemRoot", system);
+    for name in ["SystemDrive", "ProgramData", "TEMP", "TMP"] {
+        if let Some(value) = std::env::var_os(name) { command.env(name, value); }
+    }
+    let result = command.output().map_err(|e| e.to_string())?;
     if !result.status.success() { return Err("Folder selector failed".into()); }
     let text = String::from_utf8(result.stdout).map_err(|_| "Invalid folder encoding")?;
     if text.is_empty() {

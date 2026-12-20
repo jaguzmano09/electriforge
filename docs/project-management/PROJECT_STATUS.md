@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Windows selector environment correction
+
+During native selector testing, an unexpected untracked `%SystemDrive%/` directory appeared in the repository. It was preserved, not deleted. CR-038 adds explicit inheritance of Windows system and temporary-directory variables for the selector; the locked Rust release build passed, but the selector has not been retested after that correction. Desktop end-to-end creation/restart, worker isolation and race-safe paths remain unverified. Synthetic data only; USD 0.
+
 ## Desktop worker and selector continuation
 
 CR-037 changes worker stdout handling to avoid waiting on an unread pipe, limits message sizes and makes the selector command asynchronous. Windows x64: locked Rust release build, 14 pytest tests, Ruff, mypy and diff check passed. An earlier native-dialog probe displayed a ghosted desktop window; revised automated folder selection did not establish a selected folder. No desktop create/save/restart acceptance, full process cleanup or race-safe isolation is claimed. Synthetic projects only; USD 0.
