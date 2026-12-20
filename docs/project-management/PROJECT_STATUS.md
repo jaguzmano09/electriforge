@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Founder-guided normal desktop verification — in progress
+
+At clean `main` `56e8871b15c5633b606717a5a1e1ad31805b6aff`, the existing normal Windows Tauri executable was launched and its responsive window observed. Two newly created synthetic folders under ignored `.desktop-eval-local/` were verified empty. This is setup evidence only: native folder selection, project creation, save, normal close, restart and recovery are not yet verified or reported by the founder. The Windows cache directory was inspected by path, timestamps and size and preserved; its contents and current use are uncertain. A safe desktop write-failure procedure remains under investigation. See CR-041; USD 0.
+
 ## Synthetic desktop project integration
 
 From clean `main` at `f39816479db5cea71af99e88b10ca94f31c74538`, a Windows x64 Tauri build with explicit `desktop-test-hooks` passed `uv run --locked python desktop/integration_probe.py`: two synthetic projects, create/save, forced process termination and restart, field recovery, invalid folder, missing project and duplicate project rejection. Native selector opened but its UI Automation descendants were not exposed and two identically named dialogs were observed; real selection and normal user close remain unverified. A normal build without the hook was rebuilt. The previous `%SystemDrive%` tree contained five Windows cache database files; they were preserved because their contents and active use were not established. Python-level simulated write failure remains covered; desktop-level write failure, offline, process cleanup and race-safe paths remain open. See CR-040 and `desktop/README.md`; USD 0.
