@@ -5,6 +5,7 @@ edition = "2021"
 
 [features]
 custom-protocol = ["tauri/custom-protocol"]
+desktop-test-hooks = []
 
 [build-dependencies]
 tauri-build = { version = "=2.8.1", features = [] }

@@ -8,6 +8,16 @@ use tauri::{Manager, State};
 #[derive(Default)]
 struct Selected(Mutex<Option<PathBuf>>);
 
+// Explicitly enabled test builds only; never ship this capability.
+#[cfg(feature = "desktop-test-hooks")]
+#[tauri::command]
+fn test_select_folder(folder: String, selected: State<'_, Selected>) -> Result<(), String> {
+    let path = Path::new(&folder).canonicalize().map_err(|e| e.to_string())?;
+    if !path.is_dir() { return Err("Selected path is not a folder".into()); }
+    *selected.0.lock().map_err(|_| "Selection lock failed")? = Some(path);
+    Ok(())
+}
+
 #[tauri::command]
 async fn choose_folder(selected: State<'_, Selected>) -> Result<Option<String>, String> {
     let system = std::env::var_os("SystemRoot").ok_or("SystemRoot unavailable")?;
@@ -73,7 +83,10 @@ async fn project_request(operation: String, project: serde_json::Value, selected
 }
 
 fn main() {
-    tauri::Builder::default().setup(|app| { app.manage(Selected::default()); Ok(()) })
-        .invoke_handler(tauri::generate_handler![choose_folder, project_request])
-        .run(tauri::generate_context!()).expect("Desktop workspace failed");
+    let builder = tauri::Builder::default().setup(|app| { app.manage(Selected::default()); Ok(()) });
+    #[cfg(feature = "desktop-test-hooks")]
+    let builder = builder.invoke_handler(tauri::generate_handler![choose_folder, project_request, test_select_folder]);
+    #[cfg(not(feature = "desktop-test-hooks"))]
+    let builder = builder.invoke_handler(tauri::generate_handler![choose_folder, project_request]);
+    builder.run(tauri::generate_context!()).expect("Desktop workspace failed");
 }

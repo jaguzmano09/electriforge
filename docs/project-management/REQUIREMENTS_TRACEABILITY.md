@@ -14,6 +14,8 @@ CR-036 adds an experimental Tauri window and selected-folder bridge for DT-005, 
 
 CR-037 bounds worker messages and reads stdout concurrently; the selector command is asynchronous. Full desktop selection, recovery and process/filesystem security evidence remains pending.
 
+CR-040 provides automated Tauri/Python/SQLite integration evidence for two synthetic projects and recovery after forced process restart using an explicitly compiled test-only folder hook. Native selection, graceful close, actual desktop write failures and process/filesystem security remain unverified.
+
 > **EF-AB-002 traceability amendment:** Current [65-decision register](../DECISIONS.md), [requirements](../REQUIREMENTS.md), [desktop baseline](../architecture/DESKTOP_BASELINE.md), [project formulation](PROJECT_FORMULATION.md), and [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) take precedence over historical M1-R1 mappings where inconsistent.
 
 | Decision family / requirements | Current work package | Required evidence |
