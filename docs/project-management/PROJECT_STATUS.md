@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Time-limited desktop readiness review
+
+From clean `main` at `22216a514b20fa77ae0b76723bdf95ad19d73e44`, source inspection identified experimental worker-path environment trust and inherited child environment as unresolved production security concerns. No installer tool was found via the documented PATH search; comparable installers, offline operation, removal and hard security/accessibility gates remain unverified. A narrow build-script keyword scan is not a security audit. See CR-030 and `DESKTOP_EXPERIMENT.md`. Tauri remains a conditional investigation candidate, not a selected framework; founder G1 and milestone acceptance remain open. USD 0.
+
 ## Provisional desktop comparison for founder review
 
 From clean `main` at `f91eeef6f78f66cae8393ed6f05645d480a69d0c`, the existing measurements and five MPL-2.0 Cargo graph roles were consolidated in `DESKTOP_EXPERIMENT.md` (CR-029). The provisional recommendation is to investigate Tauri first; G1 hard gates remain incomplete, and no framework has been selected or milestone accepted. Comparable installers, offline, actual 200% usability, broader security, license notices and individual build-script reviews remain open. The first project-folder workflow and later optional supervised AI increment are proposed for founder review. USD 0 additional expenditure.
