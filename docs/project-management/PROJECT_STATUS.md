@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Windows Rust metadata continuation
+
+From clean `main` at `d609f9f89312641c07890a615d302b00c86339d6`, locked Cargo metadata resolved 223 Windows-filtered nodes, including 33 custom-build targets and five MPL-2.0 declarations. Individual script review, third-party notice assessment and Rust advisory scanning remain pending; see CR-027 and `DESKTOP_EXPERIMENT.md`. Framework selection and acceptance remain open; USD 0.
+
 ## Extracted portable workflow
 
 From `fede84d2d5ecb5de92c419849b68ee0b3ac6cc49`, both previously inventoried ZIPs were extracted into new local experiment directories and completed synthetic list, read, cancel, result and restart workflows with external Python; Tauri additionally used installed WebView2. The first extraction attempt failed due to an unsupported argument; the corrected run passed with exit 0. See CR-026 and `DESKTOP_EXPERIMENT.md`. Network isolation, installation/removal, orphan-process checks, accessibility, security and complete dependency review remain open. USD 0.
