@@ -4,6 +4,8 @@
 
 CR-032 extends the same contract with project open and save; synthetic SQLite tests cover store reopening and project isolation. The native folder workflow, process controls and end-to-end desktop acceptance remain pending. These project records provide a future anchor for Logical Framework, WBS, schedule, budget, risk and reporting records; none is implemented by this change.
 
+CR-033 introduces an experimental folder persistence adapter and synthetic tests for create/reopen/isolation/invalid inputs and a simulated marker write failure. DT-005 and DI-005 remain only partially implemented for desktop until the native UI, recovery and security controls are verified.
+
 > **EF-AB-002 traceability amendment:** Current [65-decision register](../DECISIONS.md), [requirements](../REQUIREMENTS.md), [desktop baseline](../architecture/DESKTOP_BASELINE.md), [project formulation](PROJECT_FORMULATION.md), and [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) take precedence over historical M1-R1 mappings where inconsistent.
 
 | Decision family / requirements | Current work package | Required evidence |

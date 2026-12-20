@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Experimental project-folder adapter
+
+CR-033 adds project creation, reopening and saving through a versioned marker and existing SQLite workspace in an existing absolute folder. Windows x64 CPython 3.14.3: 11 pytest tests, Ruff, mypy and `git diff --check` passed, including browser regression, two synthetic folder projects, invalid paths and simulated marker replacement failure. An interrupted create leaves an incomplete marker and requires recovery; filesystem race protection is not established. The adapter is not connected to Tauri. Native folder selection, controlled worker startup and end-to-end desktop recovery remain incomplete. No real project data, framework acceptance or expenditure.
+
 ## Project service continuation
 
 Project create, open and save operations are available behind the Python application service and SQLite adapter; the existing browser save route uses that service. Windows x64 CPython 3.14.3: nine pytest tests, Ruff, mypy and `git diff --check` passed. Synthetic tests cover reopening a store, isolation across stores, missing projects and failed validation. See CR-032. Tauri folder selection, secure worker launch, actual write-failure handling and desktop restart recovery remain incomplete. M1-R2 remains unaccepted; USD 0.

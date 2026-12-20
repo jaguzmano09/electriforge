@@ -1,0 +1,66 @@
+"""Experimental project-folder use cases; not a filesystem security boundary."""
+
+import json
+import os
+from pathlib import Path
+
+from electriforge.adapters.sqlite_workspace import WorkspaceStore
+from electriforge.application.projects import ProjectService
+from electriforge.domain.workspace import Project
+
+MARKER = ".electriforge-project.json"
+
+
+def _folder(folder: Path) -> Path:
+    if not folder.is_absolute():
+        raise ValueError("Project folder must be an absolute path.")
+    if folder.is_symlink():
+        raise ValueError("Symbolic link project folders are not supported.")
+    resolved = folder.resolve(strict=True)
+    if not resolved.is_dir():
+        raise NotADirectoryError(str(folder))
+    return resolved
+
+
+def create_in_folder(folder: Path, project: Project) -> str:
+    project.validate()
+    root = _folder(folder)
+    marker = root / MARKER
+    if marker.exists() or marker.is_symlink() or (root / "electriforge.sqlite3").exists():
+        raise FileExistsError("This folder already contains project metadata.")
+    # Exclusive creation reserves the folder; an interrupted creation is intentionally visible.
+    with marker.open("x", encoding="utf-8") as stream:
+        stream.write('{"version":1,"state":"creating"}')
+    service = ProjectService(WorkspaceStore(root))
+    project_id = service.create(project)
+    temporary = root / (MARKER + ".tmp")
+    with temporary.open("x", encoding="utf-8") as stream:
+        json.dump({"version": 1, "project_id": project_id}, stream)
+    os.replace(temporary, marker)
+    return project_id
+
+
+def open_in_folder(folder: Path) -> tuple[str, Project]:
+    root = _folder(folder)
+    marker = root / MARKER
+    if marker.is_symlink() or not marker.is_file():
+        raise FileNotFoundError("Project marker is missing or invalid.")
+    document = json.loads(marker.read_text(encoding="utf-8"))
+    if not isinstance(document, dict) or document.get("version") != 1:
+        raise ValueError("Unsupported project marker.")
+    project_id = document.get("project_id")
+    if (
+        not isinstance(project_id, str)
+        or len(project_id) != 32
+        or any(c not in "0123456789abcdef" for c in project_id)
+    ):
+        raise ValueError("Invalid project identity.")
+    database = root / "electriforge.sqlite3"
+    if database.is_symlink() or not database.is_file():
+        raise FileNotFoundError("Project database is missing or invalid.")
+    return project_id, ProjectService(WorkspaceStore(root)).open(project_id)
+
+
+def save_in_folder(folder: Path, project: Project) -> None:
+    project_id, _ = open_in_folder(folder)
+    ProjectService(WorkspaceStore(_folder(folder))).save(project_id, project)
