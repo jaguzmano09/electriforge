@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Worker junction probe
+
+From clean `main` at `069ffd2226a140352675485a408046316059b837`, a synthetic Windows junction from the worker's `files` path to an outside directory was rejected as `invalid_fixture`; the outside sentinel remained unchanged. This does not validate either shell's security boundary. See CR-023 and `DESKTOP_EXPERIMENT.md`. Cold starts, packaging, offline operation, accessibility, broader security and dependency review remain open; USD 0 additional expenditure.
+
 ## Partial Rust dependency inventory
 
 From clean `main` at `9e4e0b647808f9e4f394833242b3b879d86ddbb0`, Cargo offline metadata failed because an archive was not cached. A local manifest inventory covered 222 of 378 lock entries and identified 32 build-script candidates and five MPL-2.0 declarations for later review. See CR-022 and `DESKTOP_EXPERIMENT.md`; no complete license or advisory assessment is claimed. Packaging, cold start, offline operation, accessibility and security checks remain open. USD 0 additional expenditure.
