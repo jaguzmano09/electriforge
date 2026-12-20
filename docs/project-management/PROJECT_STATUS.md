@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Partial Rust dependency inventory
+
+From clean `main` at `9e4e0b647808f9e4f394833242b3b879d86ddbb0`, Cargo offline metadata failed because an archive was not cached. A local manifest inventory covered 222 of 378 lock entries and identified 32 build-script candidates and five MPL-2.0 declarations for later review. See CR-022 and `DESKTOP_EXPERIMENT.md`; no complete license or advisory assessment is claimed. Packaging, cold start, offline operation, accessibility and security checks remain open. USD 0 additional expenditure.
+
 ## Active workload continuation
 
 From clean `main` at `7d877ffe27a151766ab57b220bdaa5ac8cc78bee`, one equivalent synthetic digest per desktop prototype produced four process-tree samples and a successful result. See CR-021 and `DESKTOP_EXPERIMENT.md` for raw aggregate observations and measurement limits. Cold starts, packaging and installation/removal, offline operation, accessibility, security and dependency reviews remain open. Framework selection and M1-R2 acceptance remain with the founder; additional monetary expense USD 0.
