@@ -1,5 +1,7 @@
 # Agent-oriented execution and knowledge guide
 
+The experimental folder adapter provides explicit recovery for a complete temporary marker and matching database. It preserves ambiguous interrupted folders and does not provide race-safe filesystem isolation. Tauri project IPC and controlled Python startup remain to be implemented; use synthetic data only.
+
 **Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
 
 ## Distinguish agent roles

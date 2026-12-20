@@ -5,7 +5,12 @@ from unittest.mock import patch
 
 import pytest
 
-from electriforge.adapters.project_folder import create_in_folder, open_in_folder, save_in_folder
+from electriforge.adapters.project_folder import (
+    create_in_folder,
+    open_in_folder,
+    recover_interrupted_creation,
+    save_in_folder,
+)
 from electriforge.domain.workspace import Project
 
 
@@ -35,3 +40,17 @@ def test_invalid_and_failed_write(tmp_path: Path) -> None:
             create_in_folder(tmp_path, Project("Synthetic", "", "", ""))
     with pytest.raises(ValueError):
         open_in_folder(tmp_path)
+    recovered_id, project = recover_interrupted_creation(tmp_path)
+    assert project.title == "Synthetic"
+    assert open_in_folder(tmp_path)[0] == recovered_id
+
+
+def test_recovery_refuses_early_interruption_and_preserves_data(tmp_path: Path) -> None:
+    marker = tmp_path / ".electriforge-project.json"
+    marker.write_text('{"version":1,"state":"creating"}', encoding="utf-8")
+    sentinel = tmp_path / "existing.txt"
+    sentinel.write_text("preserve", encoding="utf-8")
+    with pytest.raises(FileNotFoundError):
+        recover_interrupted_creation(tmp_path)
+    assert sentinel.read_text(encoding="utf-8") == "preserve"
+    assert marker.exists()

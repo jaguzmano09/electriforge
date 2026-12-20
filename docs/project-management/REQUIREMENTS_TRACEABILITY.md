@@ -6,6 +6,8 @@ CR-032 extends the same contract with project open and save; synthetic SQLite te
 
 CR-033 introduces an experimental folder persistence adapter and synthetic tests for create/reopen/isolation/invalid inputs and a simulated marker write failure. DT-005 and DI-005 remain only partially implemented for desktop until the native UI, recovery and security controls are verified.
 
+CR-034 adds explicitly requested recovery for the complete temporary-marker stage; ambiguous earlier interruptions are preserved and refused. Desktop integration, crash durability and race-safe isolation remain unverified.
+
 > **EF-AB-002 traceability amendment:** Current [65-decision register](../DECISIONS.md), [requirements](../REQUIREMENTS.md), [desktop baseline](../architecture/DESKTOP_BASELINE.md), [project formulation](PROJECT_FORMULATION.md), and [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) take precedence over historical M1-R1 mappings where inconsistent.
 
 | Decision family / requirements | Current work package | Required evidence |

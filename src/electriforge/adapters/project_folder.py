@@ -64,3 +64,33 @@ def open_in_folder(folder: Path) -> tuple[str, Project]:
 def save_in_folder(folder: Path, project: Project) -> None:
     project_id, _ = open_in_folder(folder)
     ProjectService(WorkspaceStore(_folder(folder))).save(project_id, project)
+
+
+def recover_interrupted_creation(folder: Path) -> tuple[str, Project]:
+    """Finalize a fully written pending marker; never delete ambiguous data."""
+    root = _folder(folder)
+    marker = root / MARKER
+    temporary = root / (MARKER + ".tmp")
+    if marker.is_symlink() or temporary.is_symlink():
+        raise ValueError("Linked markers are not supported.")
+    if not marker.is_file() or not temporary.is_file():
+        raise FileNotFoundError("Recovery requires both markers; preserve the folder for review.")
+    if json.loads(marker.read_text(encoding="utf-8")) != {"version": 1, "state": "creating"}:
+        raise ValueError("Project is not in a recoverable creation state.")
+    pending = json.loads(temporary.read_text(encoding="utf-8"))
+    project_id = pending.get("project_id") if isinstance(pending, dict) else None
+    if (
+        not isinstance(pending, dict)
+        or set(pending) != {"version", "project_id"}
+        or pending.get("version") != 1
+        or not isinstance(project_id, str)
+        or len(project_id) != 32
+        or any(c not in "0123456789abcdef" for c in project_id)
+    ):
+        raise ValueError("Pending project marker is invalid.")
+    database = root / "electriforge.sqlite3"
+    if database.is_symlink() or not database.is_file():
+        raise FileNotFoundError("Project database is missing or invalid.")
+    project = ProjectService(WorkspaceStore(root)).open(project_id)
+    os.replace(temporary, marker)
+    return project_id, project

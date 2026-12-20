@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Interrupted project creation recovery
+
+CR-034 adds explicit recovery when creation reached a complete temporary marker and existing matching database; earlier or ambiguous interruption is refused without deleting files. Windows CPython 3.14.3: 12 pytest tests, Ruff lint and format, mypy and `git diff --check` passed. This is a Python-level synthetic test, not a crash/power-loss durability guarantee or race-safe filesystem boundary. Tauri folder selection, desktop IPC, controlled Python startup and desktop end-to-end verification remain incomplete. No real-data readiness or M1-R2 acceptance is claimed; USD 0.
+
 ## Experimental project-folder adapter
 
 CR-033 adds project creation, reopening and saving through a versioned marker and existing SQLite workspace in an existing absolute folder. Windows x64 CPython 3.14.3: 11 pytest tests, Ruff, mypy and `git diff --check` passed, including browser regression, two synthetic folder projects, invalid paths and simulated marker replacement failure. An interrupted create leaves an incomplete marker and requires recovery; filesystem race protection is not established. The adapter is not connected to Tauri. Native folder selection, controlled worker startup and end-to-end desktop recovery remain incomplete. No real project data, framework acceptance or expenditure.
