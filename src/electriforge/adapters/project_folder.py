@@ -2,6 +2,7 @@
 
 import json
 import os
+import sqlite3
 from pathlib import Path
 
 from electriforge.adapters.sqlite_workspace import WorkspaceStore
@@ -9,6 +10,10 @@ from electriforge.application.projects import ProjectService
 from electriforge.domain.workspace import Project
 
 MARKER = ".electriforge-project.json"
+
+
+class InterruptedProjectCreation(OSError):
+    """Creation stopped after reserving the project folder."""
 
 
 def _folder(folder: Path) -> Path:
@@ -31,12 +36,18 @@ def create_in_folder(folder: Path, project: Project) -> str:
     # Exclusive creation reserves the folder; an interrupted creation is intentionally visible.
     with marker.open("x", encoding="utf-8") as stream:
         stream.write('{"version":1,"state":"creating"}')
-    service = ProjectService(WorkspaceStore(root))
-    project_id = service.create(project)
-    temporary = root / (MARKER + ".tmp")
-    with temporary.open("x", encoding="utf-8") as stream:
-        json.dump({"version": 1, "project_id": project_id}, stream)
-    os.replace(temporary, marker)
+    try:
+        service = ProjectService(WorkspaceStore(root))
+        project_id = service.create(project)
+        temporary = root / (MARKER + ".tmp")
+        with temporary.open("x", encoding="utf-8") as stream:
+            json.dump({"version": 1, "project_id": project_id}, stream)
+        os.replace(temporary, marker)
+    except (OSError, sqlite3.Error) as error:
+        raise InterruptedProjectCreation(
+            "Project creation was interrupted. Preserve the folder; try Recover only when "
+            "the temporary marker is complete, otherwise seek review."
+        ) from error
     return project_id
 
 
@@ -48,6 +59,10 @@ def open_in_folder(folder: Path) -> tuple[str, Project]:
     document = json.loads(marker.read_text(encoding="utf-8"))
     if not isinstance(document, dict) or document.get("version") != 1:
         raise ValueError("Unsupported project marker.")
+    if document.get("state") == "creating":
+        raise ValueError(
+            "Project creation was interrupted. Preserve the folder; try Recover or seek review."
+        )
     project_id = document.get("project_id")
     if (
         not isinstance(project_id, str)

@@ -6,6 +6,7 @@ from unittest.mock import patch
 import pytest
 
 from electriforge.adapters.project_folder import (
+    InterruptedProjectCreation,
     create_in_folder,
     open_in_folder,
     recover_interrupted_creation,
@@ -36,9 +37,10 @@ def test_invalid_and_failed_write(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         open_in_folder(tmp_path)
     with patch("electriforge.adapters.project_folder.os.replace", side_effect=OSError("simulated")):
-        with pytest.raises(OSError, match="simulated"):
+        with pytest.raises(InterruptedProjectCreation, match="Preserve the folder") as failure:
             create_in_folder(tmp_path, Project("Synthetic", "", "", ""))
-    with pytest.raises(ValueError):
+        assert isinstance(failure.value.__cause__, OSError)
+    with pytest.raises(ValueError, match="creation was interrupted"):
         open_in_folder(tmp_path)
     recovered_id, project = recover_interrupted_creation(tmp_path)
     assert project.title == "Synthetic"

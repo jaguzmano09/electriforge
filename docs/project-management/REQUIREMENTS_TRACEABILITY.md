@@ -20,6 +20,8 @@ CR-042 adds agent-observed normal-build Windows native-dialog automation, normal
 
 CR-043 adds path-entry guidance and an agent-observed desktop error when a synthetic directory occupies the temporary marker path. Other write failures, founder-observed discoverability, offline behavior and process/filesystem security remain unverified.
 
+CR-044 adds user-facing interrupted-creation guidance for post-reservation write and SQLite errors; the native Windows synthetic collision probe observed the message. Early failures, crash durability and race-safe isolation remain open.
+
 > **EF-AB-002 traceability amendment:** Current [65-decision register](../DECISIONS.md), [requirements](../REQUIREMENTS.md), [desktop baseline](../architecture/DESKTOP_BASELINE.md), [project formulation](PROJECT_FORMULATION.md), and [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) take precedence over historical M1-R1 mappings where inconsistent.
 
 | Decision family / requirements | Current work package | Required evidence |

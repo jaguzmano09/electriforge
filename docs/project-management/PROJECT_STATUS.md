@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Interrupted-creation feedback
+
+CR-044 adds explicit preserve-and-review feedback when project creation encounters an I/O or SQLite failure after marker reservation, and when opening an incomplete creation marker. On Windows x64 CPython 3.14.3, `uv run --locked python desktop/native_picker_probe.py` observed that message for a synthetic temporary-path collision, retained the sentinel and passed two-project normal-close/restart recovery. Fourteen pytest tests, Ruff, mypy and `git diff --check` passed. This does not prove power-loss durability, race safety or full recovery. M1-R2 remains unaccepted; USD 0.
+
 ## Folder guidance and desktop write-error probe
 
 CR-043 adds a window instruction to paste a full path in the Windows folder dialog. A normal Windows release rebuild and `uv run --locked python desktop/native_picker_probe.py` passed the two-project native-dialog restart workflow and observed a desktop `[Errno 13] Permission denied` caused by a synthetic directory occupying the temporary marker path; that directory remained intact. This is one file-collision failure mode, not an ACL or disk-full test, and the founder has not yet verified the new guidance. Windows x64 CPython 3.14.3: 14 pytest tests, Ruff, mypy, Node syntax and diff checks passed. Offline, process isolation, race-safe paths, broader recovery and real-data readiness remain unverified; USD 0.

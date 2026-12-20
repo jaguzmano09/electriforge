@@ -150,10 +150,7 @@ def main() -> None:
                     page.locator("#create").click()
                     expect(page.locator("#status")).not_to_have_text("Working...", timeout=20000)
                     error = page.locator("#status").inner_text()
-                    if not any(
-                        text in error.lower()
-                        for text in ("permission denied", "file exists", "access is denied")
-                    ):
+                    if "creation was interrupted" not in error.lower():
                         raise AssertionError(f"Expected write failure, got: {error}")
                     if not (failure_folder / ".electriforge-project.json.tmp").is_dir():
                         raise AssertionError("Synthetic sentinel directory changed")
