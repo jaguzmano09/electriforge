@@ -82,4 +82,27 @@ The harness ran on the Windows x64 host identified above, from experiment source
 | Electron unpacked runtime | 375,096,692 bytes, summed from `node_modules/electron/dist`. | Includes Electron runtime distribution; excludes experiment application files, Python and installer overhead. |
 | Tauri executable | 8,534,016 bytes, executable only. | Excludes Python, WebView2 runtime, installer overhead and other prerequisites. The two size rows are not comparable complete distributions. |
 
-Memory snapshots were taken after 60 seconds idle; CPU deltas use processes present in both snapshots and elapsed monotonic time, expressing 100% as one fully occupied logical core. The reported interval is a single observation rather than the five required by the frozen procedure. Background activity was not controlled, and shared WebView2 process attribution was not independently established. There were no ten OS-reboot cold samples. The results cannot establish a winner or support a hardware-wide claim. No framework has been selected. Remaining gating work includes five repeated idle/active tests, cold starts, equivalent production-like packages, install/uninstall and offline tests, permissions/path/junction and process isolation review, accessibility checks, full dependency/notice review and founder G1 decision.
+Memory snapshots were taken after 60 seconds idle; CPU deltas use processes present in both snapshots and elapsed monotonic time, expressing 100% as one fully occupied logical core. At this earlier measurement stage there was one idle interval rather than the five required by the frozen procedure. Background activity was not controlled, and shared WebView2 process attribution was not independently established. There were no ten OS-reboot cold samples. The initial results could not establish a winner or support a hardware-wide claim. No framework has been selected. Remaining gating work is listed below.
+
+## Repeated Windows idle observations — 2026-12-20
+
+Four further 60-second-idle/approximately-30-second-CPU intervals were attempted per candidate using fresh synthetic fixture roots. Together with the first interval above, this provides five observed intervals per candidate on this host. One Electron interval failed while PowerShell returned empty process-snapshot output (`JSONDecodeError`); it was not counted as a measurement and was repeated successfully with a separate fresh synthetic fixture. Raw aggregate samples, without local process identifiers, are in [the evidence record](evidence/desktop-idle-windows-2026-12-20.json).
+
+| Candidate | Summed private bytes, median (range) | Summed working set, median | CPU, median (range) as % of one logical core | Successful intervals |
+|---|---:|---:|---:|---:|
+| Electron 45.8.2 | 134.68 MiB (131.62–145.89) | 312.44 MiB | 0.0509% (0.0000–0.2549%) | 5 |
+| Tauri 2.13.1 | 157.14 MiB (155.19–157.83) | 365.46 MiB | 0.4468% (0.0509–1.6613%) | 5 |
+
+These are process-tree sums from one Windows x64 host and uncontrolled background activity. Working sets can double-count shared pages; WebView2 process ownership was not established. The interval count now meets the idle-repeat quantity in the protocol, but idle observations alone do not satisfy M1-R2.2: OS-reboot cold starts, active workload, comparable packaged distributions and install/uninstall, offline operation, security/path/process isolation, accessibility, and full dependency/license review remain open. No candidate is selected.
+
+The additional intervals can be reproduced from fresh fixture directories on the same configured Windows experiment host:
+
+```powershell
+$env:EF_MEASURE_RUN_TAG = 'idle4'
+$env:EF_IDLE_REPEATS = '4'
+uv run --locked python experiments/desktop/shared/prepare_fixture.py .desktop-eval-local/measure-idle4-electron
+uv run --locked python experiments/desktop/shared/prepare_fixture.py .desktop-eval-local/measure-idle4-tauri
+uv run --locked python experiments/desktop/measure_warm.py
+```
+
+The default (unset) run tag preserves the original `measure-electron` and `measure-tauri` paths. `EF_MEASURE_CANDIDATES=electron` can be used for a single-candidate retry with a new run tag and fresh fixture. Raw local snapshots include process identifiers and remain ignored; the committed evidence contains aggregated observations only.

@@ -6,6 +6,7 @@ It uses local debugging ports and synthetic fixtures; never run with real data.
 
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -19,6 +20,11 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL = ROOT / ".desktop-eval-local"
+
+
+def fixture_path(tag: str, candidate: str) -> Path:
+    suffix = f"{tag}-" if tag else ""
+    return LOCAL / f"measure-{suffix}{candidate}"
 
 
 def snapshot(root_pid: int) -> dict[str, Any]:
@@ -56,7 +62,10 @@ def run_once(playwright: Any, candidate: str, idle: bool) -> dict[str, Any]:
     port = free_port()
     endpoint = f"http://127.0.0.1:{port}"
     env = os.environ.copy()
-    env["EF_EXPERIMENT_ROOT"] = str(LOCAL / f"measure-{candidate}")
+    tag = os.environ.get("EF_MEASURE_RUN_TAG", "")
+    if tag and not re.fullmatch(r"[a-z0-9-]+", tag):
+        raise ValueError("EF_MEASURE_RUN_TAG must contain lowercase letters, digits, or hyphens")
+    env["EF_EXPERIMENT_ROOT"] = str(fixture_path(tag, candidate))
     env["EF_EXPERIMENT_PYTHON"] = sys.executable
     if candidate == "electron":
         env["EF_EXPERIMENT_HIDDEN"] = "0"
@@ -114,10 +123,52 @@ def run_once(playwright: Any, candidate: str, idle: bool) -> dict[str, Any]:
 
 
 def main() -> None:
-    for candidate in ("electron", "tauri"):
-        fixture = LOCAL / f"measure-{candidate}"
+    idle_repeats = int(os.environ.get("EF_IDLE_REPEATS", "0"))
+    if idle_repeats < 0:
+        raise SystemExit("EF_IDLE_REPEATS cannot be negative")
+    tag = os.environ.get("EF_MEASURE_RUN_TAG", "")
+    candidates = tuple(
+        item.strip()
+        for item in os.environ.get("EF_MEASURE_CANDIDATES", "electron,tauri").split(",")
+        if item.strip()
+    )
+    if not candidates or any(item not in {"electron", "tauri"} for item in candidates):
+        raise SystemExit("EF_MEASURE_CANDIDATES must list electron and/or tauri")
+    for candidate in candidates:
+        fixture = fixture_path(tag, candidate)
         if not (fixture / "sample.txt").is_file() or (fixture / "result.json").exists():
             raise SystemExit(f"Create fresh synthetic fixture {fixture} first")
+    if idle_repeats:
+        partial_result: dict[str, Any] = {
+            "description": "Additional Windows idle repetitions; not startup samples",
+            "candidate_order": list(candidates),
+            "idle_repetitions_per_candidate": idle_repeats,
+            "samples": {candidate: [] for candidate in candidates},
+            "limitations": [
+                "Each observation is one 60s idle plus 30s CPU interval.",
+                "Cold starts, active workload, packaging, offline and security gates are separate.",
+                "CDP polling and Playwright observation add instrumentation overhead.",
+                "Shared or detached WebView2 process attribution may be incomplete.",
+                "Electron is unpackaged while Tauri is a release executable.",
+            ],
+        }
+        output = LOCAL / f"idle-repetitions-{tag}.json"
+        with sync_playwright() as playwright:
+            for index in range(idle_repeats):
+                for candidate in candidates:
+                    try:
+                        sample = run_once(playwright, candidate, True)
+                    except Exception as exc:
+                        sample = {"error": f"{type(exc).__name__}: {exc}"}
+                    partial_result["samples"][candidate].append(sample)
+                    output.write_text(json.dumps(partial_result, indent=2), encoding="utf-8")
+                    print(
+                        f"{candidate} idle interval {index + 1}: "
+                        f"{sample.get('idle_end', sample.get('error'))}",
+                        flush=True,
+                    )
+        print(f"Observations saved to {output}")
+        return
     result: dict[str, Any] = {
         "description": "Windows warm starts via local CDP; 1 idle sample per candidate",
         "candidate_order": ["electron", "tauri"],

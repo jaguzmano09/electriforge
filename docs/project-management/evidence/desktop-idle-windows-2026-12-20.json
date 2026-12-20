@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-20",
+  "host": "Windows 10 Enterprise 10.0.19045 x64; Intel Core i5-1035G1; 8 logical processors; 8355045376 bytes RAM",
+  "runtime": {
+    "python": "CPython 3.14.3",
+    "uv": "0.13.7",
+    "electron": "45.8.2",
+    "tauri_cli": "2.13.1",
+    "webview2": "159.0.4402.55"
+  },
+  "method": "Five 60-second idle snapshots and approximately 30-second CPU intervals per candidate; one earlier interval on 2026-12-19 plus four additional repetitions on 2026-12-20. Synthetic fixtures only; app observed through local CDP/Playwright. Memory totals sum process-tree values; working set may double-count shared pages. Shared WebView2 attribution is not established. Electron remained unpackaged; Tauri was a release executable.",
+  "observations": {
+    "electron": [
+      {
+        "private_bytes_sum": 138014720,
+        "working_set_bytes_sum": 344551424,
+        "process_count": 7,
+        "cpu_seconds_delta_common_processes": 0.015625,
+        "cpu_percent_one_logical_core": 0.0503,
+        "cpu_window_seconds": 31.042
+      },
+      {
+        "private_bytes_sum": 145883136,
+        "working_set_bytes_sum": 297586688,
+        "process_count": 7,
+        "cpu_seconds_delta_common_processes": 0.015625,
+        "cpu_percent_one_logical_core": 0.0509,
+        "cpu_window_seconds": 30.676
+      },
+      {
+        "private_bytes_sum": 140599296,
+        "working_set_bytes_sum": 340197376,
+        "process_count": 7,
+        "cpu_seconds_delta_common_processes": 0.078125,
+        "cpu_percent_one_logical_core": 0.2549,
+        "cpu_window_seconds": 30.65
+      },
+      {
+        "private_bytes_sum": 152981504,
+        "working_set_bytes_sum": 327614464,
+        "process_count": 7,
+        "cpu_seconds_delta_common_processes": 0.0625,
+        "cpu_percent_one_logical_core": 0.2038,
+        "cpu_window_seconds": 30.667
+      },
+      {
+        "private_bytes_sum": 141221888,
+        "working_set_bytes_sum": 318976000,
+        "process_count": 7,
+        "cpu_seconds_delta_common_processes": 0,
+        "cpu_percent_one_logical_core": 0.0,
+        "cpu_window_seconds": 30.691
+      }
+    ],
+    "tauri": [
+      {
+        "private_bytes_sum": 164773888,
+        "working_set_bytes_sum": 383217664,
+        "process_count": 11,
+        "cpu_seconds_delta_common_processes": 0.140625,
+        "cpu_percent_one_logical_core": 0.4542,
+        "cpu_window_seconds": 30.958
+      },
+      {
+        "private_bytes_sum": 163377152,
+        "working_set_bytes_sum": 383930368,
+        "process_count": 11,
+        "cpu_seconds_delta_common_processes": 0.078125,
+        "cpu_percent_one_logical_core": 0.2493,
+        "cpu_window_seconds": 31.332
+      },
+      {
+        "private_bytes_sum": 165445632,
+        "working_set_bytes_sum": 382423040,
+        "process_count": 11,
+        "cpu_seconds_delta_common_processes": 0.015625,
+        "cpu_percent_one_logical_core": 0.0509,
+        "cpu_window_seconds": 30.715
+      },
+      {
+        "private_bytes_sum": 165498880,
+        "working_set_bytes_sum": 385187840,
+        "process_count": 11,
+        "cpu_seconds_delta_common_processes": 0.140625,
+        "cpu_percent_one_logical_core": 0.4468,
+        "cpu_window_seconds": 31.471
+      },
+      {
+        "private_bytes_sum": 162725888,
+        "working_set_bytes_sum": 378527744,
+        "process_count": 11,
+        "cpu_seconds_delta_common_processes": 0.515625,
+        "cpu_percent_one_logical_core": 1.6613,
+        "cpu_window_seconds": 31.037
+      }
+    ]
+  },
+  "harness_failures": [
+    {
+      "source": "idle-repetitions-idle4.json",
+      "candidate": "electron",
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    }
+  ],
+  "limitations": [
+    "No OS-reboot cold-start samples.",
+    "No active workload peak measurement.",
+    "No equivalent installer, install/uninstall, or offline validation.",
+    "No completed path/junction, process isolation, security, or accessibility gates.",
+    "Background OS activity was not controlled."
+  ]
+}
