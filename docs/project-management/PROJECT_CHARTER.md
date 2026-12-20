@@ -1,5 +1,7 @@
 # ElectriForge Project Charter
 
+> **EF-AB-002 amendment (2026-12-19):** Expand strategic scope to an integrated R&D&I open engineering desktop workspace, with full Logical Framework, technical and project management, progressive AI and deterministic engineering. Current stage M1-R2; M0 remains closed, M1-R1 historical evidence preserved. USD 0 additional cash and founder accountability unchanged; actual resource availability and budget valuation TBD. [Scope](SCOPE_BASELINE.md), [formulation](PROJECT_FORMULATION.md), [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) govern current execution. Earlier charter below is retained as M0 historical evidence.
+
 **Project owner/sponsor:** Javier Guzmán (founder)  
 **Project manager:** Founder retains accountability; day-to-day role assignment is not delegated by this charter. Codex is a technical development collaborator, not an engineering signatory or project sponsor.  
 **Baseline date:** 2026-12-08  

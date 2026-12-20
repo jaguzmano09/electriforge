@@ -1,5 +1,7 @@
 # Engineering Validation and Benchmark Proposal
 
+> **EF-AB-002:** Keep B1–B7 and V1–V6 independent validation; add the [equivalent desktop experiment and M1-R2 acceptance gates](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md). Freeze task/desktop rubrics, tolerances and evidence before evaluation; compare capabilities on equivalent hardware and synthetic data. No desktop, AI or scientific benchmark results are claimed by this documentation.
+
 **Status:** DT-004 and DI-008 are approved. The benchmark design and thresholds below are proposed; no cases have been executed, thresholds approved, or engineering results validated.
 
 Technology alternatives, candidate libraries, experiment design and evidence register are in [`TECHNICAL_DESIGN.md`](TECHNICAL_DESIGN.md).

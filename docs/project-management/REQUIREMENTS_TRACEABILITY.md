@@ -1,5 +1,18 @@
 # Requirements Traceability
 
+> **EF-AB-002 traceability amendment:** Current [65-decision register](../DECISIONS.md), [requirements](../REQUIREMENTS.md), [desktop baseline](../architecture/DESKTOP_BASELINE.md), [project formulation](PROJECT_FORMULATION.md), and [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) take precedence over historical M1-R1 mappings where inconsistent.
+
+| Decision family / requirements | Current work package | Required evidence |
+|---|---|---|
+| AD-001–004, CA-005; R2-FR-01–03 | R2.2–R2.4 | Equivalent framework experiments; shell/bridge and root/recovery checks |
+| AD-005–006, CA-006; R2-FR-04–05, R2-NFR-03 | R2.5–R2.6 | Provider/extension review, policy/consent and proposal/memory tests |
+| AD-007, CA-007; R2-NFR-03 | R2 design; M2–M6 gated | Scientific independence; individual professional adapter evidence later |
+| AD-008–009, CA-008; R2-NFR-01–02 | R2.2, R2.5, R2.8 | Threat gates, resource, package/offline/rollback evidence |
+| AD-010, CA-001–004, CA-009–010; R2-PM-01 | R2.1, all packages | Documentary consistency and evidence handoff; architectural not software acceptance |
+| ML-001–009, VI-001–009, PP-001–005; R2-PM-01, R2-FR-06 | R2.1, R2.7, transversal | Formulation/viability, traceable scope and project-management workflow; evidence and capacity TBD |
+
+Existing M1-R1 evidence remains exactly as recorded; no new test outcomes are claimed.
+
 Traceability is maintained by stable IDs; this table points to authoritative records rather than copying their full content. Acceptance requires evidence links to tests, benchmark records, independent reviews or approval records when implementation is authorized.
 
 | Requirement / decision | Design or management control | WBS / milestone | Verification evidence / status |

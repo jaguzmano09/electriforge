@@ -1,5 +1,7 @@
 # Work Breakdown Structure
 
+> **Current EF-AB-002 work breakdown:** Retain EF-0–EF-7 and historic M0/M1-R1 package IDs below. EF-1 is now M1-R2 Intelligent Desktop Workspace (M1-R1 browser history retained). The [M1-R2 WBS dictionary](milestones/M1_R2_IMPLEMENTATION_PLAN.md) defines M1-R2.1–.8 and 58 detailed working package slots, acceptance criteria, G0–G7 gates. The [formulation EAP](PROJECT_FORMULATION.md) is a complementary outcome structure, not double-counted WBS effort. Effort/capacity/forecast remain TBD. Other milestone work remains rolling-wave and gated.
+
 **Method:** deliverable-oriented hierarchical decomposition with rolling-wave refinement. M0 is decomposed to manageable work packages. Later milestones are decomposed only to outcomes until separately authorized. Parent milestone objectives are elaborated in [`../ROADMAP.md`](../ROADMAP.md).
 
 Work-state vocabulary: `Backlog`, `Ready`, `In Progress`, `In Review`, `Blocked`, `Accepted`, `Deferred`. A work state does not by itself establish completion or acceptance. Track these additional dimensions separately for each active package:

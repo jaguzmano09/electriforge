@@ -1,5 +1,7 @@
 # ElectriForge — Master Conceptual and Technical Design
 
+> **Current baseline: EF-AB-002 (2026-12-19).** The original v1.3 material below is retained for traceability; where inconsistent, the approved later decisions and [desktop baseline](architecture/DESKTOP_BASELINE.md) control. ElectriForge now targets a local-first desktop agentic engineering IDE, filesystem-first workspace, asynchronous bridge, optional supervised AI early in M1-R2, full logical-framework/management rubrics and controlled professional/scientific expansion. M0 remains accepted; M1-R1 is historical Windows-checked browser work, acceptance pending. [M1-R2](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md) is the execution direction; M2–M7 remain gated. See [65 numbered decisions](DECISIONS.md), [formulation](project-management/PROJECT_FORMULATION.md) and [agent guide](AGENT_GUIDE.md).
+
 **Version:** 1.3 — conceptual foundation and proposed technical design.
 **Status:** DT-001–DT-010 and DI-001–DI-012 approved on 2026-12-08; M0 accepted 2026-12-10; bounded M1 workspace implementation authorized on Windows and in progress; M2–M7 not authorized. No scientific benchmark, regulatory assessment, or professional engineering validation is claimed.
 

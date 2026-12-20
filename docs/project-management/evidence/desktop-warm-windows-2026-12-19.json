@@ -1,0 +1,318 @@
+{
+  "description": "Windows warm starts via local CDP; 1 idle sample per candidate",
+  "candidate_order": [
+    "electron",
+    "tauri"
+  ],
+  "warmups_per_candidate": 1,
+  "requested_samples_per_candidate": 10,
+  "samples": {
+    "electron": [
+      {
+        "startup_seconds": 7.799199199998839,
+        "idle_start": {
+          "processes": [
+            {
+              "Id": 15308,
+              "CPU": 0.78125,
+              "WorkingSet64": 92553216,
+              "PrivateMemorySize64": 34840576
+            },
+            {
+              "Id": 3548,
+              "CPU": 0.328125,
+              "WorkingSet64": 92307456,
+              "PrivateMemorySize64": 45690880
+            },
+            {
+              "Id": 8452,
+              "CPU": 0.046875,
+              "WorkingSet64": 45244416,
+              "PrivateMemorySize64": 11788288
+            },
+            {
+              "Id": 17700,
+              "CPU": 0,
+              "WorkingSet64": 3506176,
+              "PrivateMemorySize64": 864256
+            },
+            {
+              "Id": 14216,
+              "CPU": 0.015625,
+              "WorkingSet64": 11931648,
+              "PrivateMemorySize64": 6537216
+            },
+            {
+              "Id": 18264,
+              "CPU": 0.09375,
+              "WorkingSet64": 16338944,
+              "PrivateMemorySize64": 10457088
+            },
+            {
+              "Id": 9844,
+              "CPU": 0.34375,
+              "WorkingSet64": 82669568,
+              "PrivateMemorySize64": 27836416
+            }
+          ],
+          "monotonic": 29683.0061448
+        },
+        "idle_end": {
+          "processes": [
+            {
+              "Id": 15308,
+              "CPU": 0.796875,
+              "WorkingSet64": 92536832,
+              "PrivateMemorySize64": 34824192
+            },
+            {
+              "Id": 3548,
+              "CPU": 0.328125,
+              "WorkingSet64": 92307456,
+              "PrivateMemorySize64": 45690880
+            },
+            {
+              "Id": 8452,
+              "CPU": 0.046875,
+              "WorkingSet64": 45232128,
+              "PrivateMemorySize64": 11776000
+            },
+            {
+              "Id": 17700,
+              "CPU": 0,
+              "WorkingSet64": 3506176,
+              "PrivateMemorySize64": 864256
+            },
+            {
+              "Id": 14216,
+              "CPU": 0.015625,
+              "WorkingSet64": 11931648,
+              "PrivateMemorySize64": 6537216
+            },
+            {
+              "Id": 18264,
+              "CPU": 0.09375,
+              "WorkingSet64": 16338944,
+              "PrivateMemorySize64": 10457088
+            },
+            {
+              "Id": 9844,
+              "CPU": 0.34375,
+              "WorkingSet64": 82677760,
+              "PrivateMemorySize64": 27844608
+            }
+          ],
+          "monotonic": 29714.0483319
+        }
+      },
+      {
+        "startup_seconds": 8.978851299998496
+      },
+      {
+        "startup_seconds": 9.652869000001374
+      },
+      {
+        "startup_seconds": 9.661101599998801
+      },
+      {
+        "startup_seconds": 9.52198320000025
+      },
+      {
+        "startup_seconds": 9.607328300000518
+      },
+      {
+        "startup_seconds": 9.826646700003039
+      },
+      {
+        "startup_seconds": 9.852112399999896
+      },
+      {
+        "startup_seconds": 8.375674200000503
+      },
+      {
+        "startup_seconds": 7.865155200001027
+      }
+    ],
+    "tauri": [
+      {
+        "startup_seconds": 1.4921659999999974,
+        "idle_start": {
+          "processes": [
+            {
+              "Id": 1328,
+              "CPU": 0.171875,
+              "WorkingSet64": 21192704,
+              "PrivateMemorySize64": 4739072
+            },
+            {
+              "Id": 12892,
+              "CPU": 0.046875,
+              "WorkingSet64": 11952128,
+              "PrivateMemorySize64": 6549504
+            },
+            {
+              "Id": 13180,
+              "CPU": 1.34375,
+              "WorkingSet64": 113389568,
+              "PrivateMemorySize64": 33808384
+            },
+            {
+              "Id": 15288,
+              "CPU": 0.046875,
+              "WorkingSet64": 10711040,
+              "PrivateMemorySize64": 3186688
+            },
+            {
+              "Id": 17384,
+              "CPU": 0.171875,
+              "WorkingSet64": 75751424,
+              "PrivateMemorySize64": 55230464
+            },
+            {
+              "Id": 18392,
+              "CPU": 0.203125,
+              "WorkingSet64": 37597184,
+              "PrivateMemorySize64": 11350016
+            },
+            {
+              "Id": 5124,
+              "CPU": 0.046875,
+              "WorkingSet64": 19918848,
+              "PrivateMemorySize64": 7397376
+            },
+            {
+              "Id": 6576,
+              "CPU": 0.359375,
+              "WorkingSet64": 60964864,
+              "PrivateMemorySize64": 24633344
+            },
+            {
+              "Id": 12608,
+              "CPU": 0,
+              "WorkingSet64": 3510272,
+              "PrivateMemorySize64": 868352
+            },
+            {
+              "Id": 11404,
+              "CPU": 0.046875,
+              "WorkingSet64": 11935744,
+              "PrivateMemorySize64": 6541312
+            },
+            {
+              "Id": 18024,
+              "CPU": 0.171875,
+              "WorkingSet64": 16293888,
+              "PrivateMemorySize64": 10469376
+            }
+          ],
+          "monotonic": 29776.8057551
+        },
+        "idle_end": {
+          "processes": [
+            {
+              "Id": 1328,
+              "CPU": 0.203125,
+              "WorkingSet64": 21180416,
+              "PrivateMemorySize64": 4710400
+            },
+            {
+              "Id": 12892,
+              "CPU": 0.046875,
+              "WorkingSet64": 11952128,
+              "PrivateMemorySize64": 6549504
+            },
+            {
+              "Id": 13180,
+              "CPU": 1.453125,
+              "WorkingSet64": 113430528,
+              "PrivateMemorySize64": 33148928
+            },
+            {
+              "Id": 15288,
+              "CPU": 0.046875,
+              "WorkingSet64": 10711040,
+              "PrivateMemorySize64": 3186688
+            },
+            {
+              "Id": 17384,
+              "CPU": 0.171875,
+              "WorkingSet64": 75776000,
+              "PrivateMemorySize64": 55230464
+            },
+            {
+              "Id": 18392,
+              "CPU": 0.203125,
+              "WorkingSet64": 37437440,
+              "PrivateMemorySize64": 11120640
+            },
+            {
+              "Id": 5124,
+              "CPU": 0.046875,
+              "WorkingSet64": 19918848,
+              "PrivateMemorySize64": 7397376
+            },
+            {
+              "Id": 6576,
+              "CPU": 0.359375,
+              "WorkingSet64": 61607936,
+              "PrivateMemorySize64": 24879104
+            },
+            {
+              "Id": 12608,
+              "CPU": 0,
+              "WorkingSet64": 3510272,
+              "PrivateMemorySize64": 868352
+            },
+            {
+              "Id": 11404,
+              "CPU": 0.046875,
+              "WorkingSet64": 11935744,
+              "PrivateMemorySize64": 6541312
+            },
+            {
+              "Id": 18024,
+              "CPU": 0.171875,
+              "WorkingSet64": 16293888,
+              "PrivateMemorySize64": 10469376
+            }
+          ],
+          "monotonic": 29807.7639169
+        }
+      },
+      {
+        "startup_seconds": 1.4351459999998042
+      },
+      {
+        "startup_seconds": 1.1063545000033628
+      },
+      {
+        "startup_seconds": 1.4507989000012458
+      },
+      {
+        "startup_seconds": 1.091136600000027
+      },
+      {
+        "startup_seconds": 1.463820200002374
+      },
+      {
+        "startup_seconds": 1.1077083999989554
+      },
+      {
+        "startup_seconds": 1.4420042999990983
+      },
+      {
+        "startup_seconds": 1.392262400000618
+      },
+      {
+        "startup_seconds": 1.2418312999980117
+      }
+    ]
+  },
+  "limitations": [
+    "Cold starts, packaged install/uninstall, offline and active workload not measured.",
+    "One 60s idle + 30s CPU interval per candidate; protocol calls for five.",
+    "CDP polling and Playwright observation add instrumentation overhead.",
+    "Process-tree attribution may omit shared or detached WebView2 processes.",
+    "Electron application is unpackaged; Tauri is a release executable."
+  ]
+}

@@ -1,5 +1,7 @@
 # Quality, Resource and Budget Plan
 
+> **EF-AB-002 / PP-005 amendment:** The founder is accountable for material decisions; Codex contributes development and documentation, not engineering sign-off. Specialist reviewers and human availability TBD. Resource breakdown: human effort/review, AI quota/model/hardware, local computing/storage, toolchains and optional professional tools, data/reference rights, verification and maintenance. Allocate by WBS, level against verified capacity, separate cash spend from imputed labor/device costs and opportunity cost; USD 0 extra monetary expenditure remains binding. PP-006–PP-015 detailed planning pending. For desktop quality use identical benchmark workload/rubric and record actual platform/environment/limits; see [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md).
+
 ## Quality management
 
 Quality is evidence-based and risk-proportionate. For all milestones, acceptance requires: requirement traceability; reviewed scope; reproducible artifacts/environment; known limitations; security/privacy/licensing review; and an explicit owner decision. Critical engineering, authorization, privacy or security failures block acceptance of the affected capability and cannot be averaged away.

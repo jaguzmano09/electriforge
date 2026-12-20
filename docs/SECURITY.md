@@ -1,5 +1,7 @@
 # Security, Privacy, and Professional Responsibility — Design Proposal
 
+> **EF-AB-002 current direction:** AD-008 and CA-008 approve zero trust, defense in depth, supervised autonomy and modular distribution. The existing controls below remain required. Desktop-specific threat controls (renderer/bridge, project roots, symlinks/junctions, process lifecycle, credentials, model/agent egress and update/rollback chain) are specified in the [desktop baseline](architecture/DESKTOP_BASELINE.md). Technical evidence is not yet available for those controls; historical M1-R1 tests are not a desktop security audit.
+
 **Status:** DT-010 is approved; controls below are design requirements and are not implemented or legally certified. Do not claim compliance before qualified review and evidence.
 
 The comparative technology study and phased adoption gates are in [`TECHNICAL_DESIGN.md`](TECHNICAL_DESIGN.md).

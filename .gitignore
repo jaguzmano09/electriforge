@@ -4,6 +4,8 @@ __pycache__/
 .pytest_cache/
 .pytest-tmp/
 .m1-browser-project-url
+.desktop-eval-local/
+experiments/desktop/tauri/src-tauri/gen/
 .mypy_cache/
 .pyright/
 .ruff_cache/

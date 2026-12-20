@@ -1,0 +1,26 @@
+# Agent-oriented execution and knowledge guide
+
+**Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
+
+## Distinguish agent roles
+
+Development agents (Codex and other reviewed development tools) modify the repository within founder authorization. Runtime engineering agents use typed operations controlled by ElectriForge, whose outputs are untrusted proposals. Neither approves its own work, grants itself rights, acts as project sponsor or certifies engineering. Development-agent skills and runtime skills have separate trust, installation, version and approval lifecycles.
+
+## Session contract
+
+Read authoritative records in AGENTS.md order; establish git branch/SHA, worktree status, active gate, decision/requirement/WBS IDs, assumptions, permitted tools/data and acceptance criteria. Work on a bounded increment; preserve existing code and history. If a detail is unknown, mark TBD and proceed only where safe. Do not spend, transmit external data, install unreviewed dependencies or override controls. Audit candidate skills/frameworks before running them. Record evidence before committing; require real tests, not imagined results.
+
+Each session leaves a resumable checkpoint in [PROJECT_STATUS](project-management/PROJECT_STATUS.md) and [CHANGE_REGISTER](project-management/CHANGE_REGISTER.md):
+- active milestone/package, actual base/head SHA and changed files;
+- decision/requirement links, implementation intent, alternatives and unresolved assumptions;
+- exact commands, observed outputs, environment, evidence file and limitations;
+- risks/issues, actual spend, estimated/actual/remaining effort (unknown = TBD);
+- remaining work, next allowed action, blocked actions and required human approval.
+
+The [traceability register](project-management/REQUIREMENTS_TRACEABILITY.md) links requirements to tests and evidence. Use stable Markdown headings/IDs and structured tables; structured schemas/manifests may be added when justified. Do not copy full specifications into multiple agent prompts or issues; link authoritative sources and version them.
+
+Knowledge remains scoped: general science, reviewed specialization knowledge, private project records, private lessons, and approved shared knowledge. Never expose actual projects, credentials, drawings, provider prompts or copyrighted standards in public repository files, even if a local agent can read them.
+
+## Codex kickoff
+
+Start M1-R2.1 review, then the equal Tauri/Electron experiment (M1-R2.2). Respect gate G1: no framework is preselected. After founder selection, implement the native shell and Python application boundary progressively, preserving the historical browser regression. The detailed work order is [M1-R2](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md). Keep English repository records and report to Javier in Spanish.

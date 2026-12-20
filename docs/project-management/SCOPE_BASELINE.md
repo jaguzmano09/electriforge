@@ -1,5 +1,7 @@
 # Current Scope Baseline — M1
 
+> **Current scope EF-AB-002 / M1-R2:** Founder directed implementation on 2026-12-19. In scope: controlled architecture realignment, equivalent desktop experiments, approved shell/async bridge, filesystem-first project workspace, security foundation, reviewed early AI integration and AI-off mode, basic intelligent project management, experimental packaging and acceptance evidence. USD 0 additional monetary spending, Windows initial target, synthetic data. No full science/PV engine, CAD editing, unreviewed provider/tools, mandatory cloud, unrestricted autonomy, SaaS, production deployment or later milestone acceptance. [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) gives packages and gates. Preserve historical M1-R1 scope below, not the active product target.
+
 The founder accepted M0 and separately authorized M1 on Windows with a USD 0 budget. This update supersedes the M0-only execution boundary below for the specific M1 work described here; it does not authorize M2–M7.
 
 ## In scope

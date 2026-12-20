@@ -1,5 +1,7 @@
 # Risk and Issue Register
 
+> **EF-AB-002 active risk additions (draft register entries):** R2-R01 unequal desktop comparison or unsupported low-memory host (freeze rubric, measure raw resource data); R2-R02 unsafe project-root traversal/junctions or migration data loss (deny by default, synthetic tests, backup/restore); R2-R03 bridge/renderer privilege escalation or orphan process (typed IPC, least privilege, adversarial/cancel tests); R2-R04 unsolicited provider egress, paid fallback or unsafe model output (eligibility and consent gate, AI-off path); R2-R05 incomplete agent handoff or inconsistent docs (canonical IDs and status checkpoints); R2-R06 capacity and cost estimates unavailable (TBD, rolling-wave tracking). Treat security/privacy/authorization failures as hard gates. Existing risks below remain applicable; no likelihood or closure evidence is claimed.
+
 Scores are qualitative, not probability estimates. `P0` blocks affected capability or milestone; `P1` needs mitigation before the related design gate; `P2` can be handled progressively. Safety, privacy, authorization, security, licensing or critical engineering failure is a hard gate even if likelihood is low.
 
 ## Risks

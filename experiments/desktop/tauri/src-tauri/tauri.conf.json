@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ElectriForge Desktop Experiment",
+  "version": "0.1.0",
+  "identifier": "org.electriforge.desktop-experiment",
+  "build": { "frontendDist": "../../shared" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "label": "main", "title": "ElectriForge Desktop Experiment", "width": 1000, "height": 750 }],
+    "security": { "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self'; script-src 'self'" }
+  },
+  "bundle": { "active": false }
+}

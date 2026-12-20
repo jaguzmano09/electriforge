@@ -1,5 +1,7 @@
 # Governance and Supervised Learning
 
+> **EF-AB-002:** VI-006 and CA-009 reaffirm founder accountability, progressive evidence-based academic-to-professional adoption, AI-agent-oriented documentation and private project memory. [Agent guide](AGENT_GUIDE.md) specifies resumable development-agent checkpoints; [desktop baseline](architecture/DESKTOP_BASELINE.md) specifies runtime agent boundaries. Documentation licensing and actual reviewer capacity remain open.
+
 **Approved:** a supervised hybrid learning model. The detailed governance below is proposed.
 
 ## Five conceptual knowledge layers

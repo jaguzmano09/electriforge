@@ -1,5 +1,7 @@
 # Contributing to ElectriForge
 
+> **Active architecture:** EF-AB-002 desktop-first evolution. Contributions follow [agent instructions](AGENTS.md), [decision register](docs/DECISIONS.md), [agent guide](docs/AGENT_GUIDE.md), and the active [M1-R2 plan](docs/project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md). Preserve historical M0/M1-R1 evidence; do not preselect desktop or provider technology, and do not modify later milestone scope without applicable approval.
+
 ElectriForge welcomes thoughtful, evidence-based contributions once the project is opened for active contribution. The initial review and maintainer structure is still a proposal, not a fully staffed governance program.
 
 ## Language
