@@ -5,6 +5,8 @@ __pycache__/
 .pytest-tmp/
 .m1-browser-project-url
 .desktop-eval-local/
+# Windows shell cache accidentally created by the experimental folder dialog.
+/%SystemDrive%/
 experiments/desktop/tauri/src-tauri/gen/
 desktop/src-tauri/gen/
 .mypy_cache/
