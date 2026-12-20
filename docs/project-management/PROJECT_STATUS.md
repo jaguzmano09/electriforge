@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Extracted portable workflow
+
+From `fede84d2d5ecb5de92c419849b68ee0b3ac6cc49`, both previously inventoried ZIPs were extracted into new local experiment directories and completed synthetic list, read, cancel, result and restart workflows with external Python; Tauri additionally used installed WebView2. The first extraction attempt failed due to an unsupported argument; the corrected run passed with exit 0. See CR-026 and `DESKTOP_EXPERIMENT.md`. Network isolation, installation/removal, orphan-process checks, accessibility, security and complete dependency review remain open. USD 0.
+
 ## Portable experiment archive inventory
 
 From `main` at `ef29c32f47a05e1d70e5f932f44b4dcbe24d359c`, portable ZIPs were assembled from the existing Electron runtime/prototype and Tauri release executable/worker; both passed archive CRC checks. They exclude Python, launcher and license notices, and Tauri excludes WebView2; no installation, removal or offline execution was tested. See CR-025 and `DESKTOP_EXPERIMENT.md`. M1-R2.2 and founder framework selection remain open; USD 0 additional expenditure.
