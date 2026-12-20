@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Project service continuation
+
+Project create, open and save operations are available behind the Python application service and SQLite adapter; the existing browser save route uses that service. Windows x64 CPython 3.14.3: nine pytest tests, Ruff, mypy and `git diff --check` passed. Synthetic tests cover reopening a store, isolation across stores, missing projects and failed validation. See CR-032. Tauri folder selection, secure worker launch, actual write-failure handling and desktop restart recovery remain incomplete. M1-R2 remains unaccepted; USD 0.
+
 ## Founder selection and desktop increment
 
 The founder selected Tauri as the initial experimental desktop framework and authorized the first project-folder workflow. This does not waive the unresolved G1 security, offline, packaging and accessibility evidence or accept M1-R2. Project creation is extracted through a Python application service and repository contract; the desktop interface, folder selection, restart recovery and hardened worker launch remain incomplete. On Windows x64 with CPython 3.14.3, `uv run --locked pytest` passed 8 tests, `uv run --locked ruff check src tests experiments`, `uv run --locked mypy`, and `git diff --check` passed. See CR-031. USD 0.

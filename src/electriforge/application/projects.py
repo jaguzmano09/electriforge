@@ -10,6 +10,10 @@ from electriforge.domain.workspace import Project
 class ProjectRepository(Protocol):
     def create_project(self, project_id: str, project: Project, timestamp: str) -> None: ...
 
+    def get_project(self, project_id: str) -> Project | None: ...
+
+    def update_project(self, project_id: str, project: Project, timestamp: str) -> bool: ...
+
 
 class ProjectService:
     def __init__(self, repository: ProjectRepository) -> None:
@@ -20,3 +24,14 @@ class ProjectService:
         project_id = uuid4().hex
         self.repository.create_project(project_id, project, datetime.now(UTC).isoformat())
         return project_id
+
+    def open(self, project_id: str) -> Project:
+        project = self.repository.get_project(project_id)
+        if project is None:
+            raise LookupError("Project not found.")
+        return project
+
+    def save(self, project_id: str, project: Project) -> None:
+        project.validate()
+        if not self.repository.update_project(project_id, project, datetime.now(UTC).isoformat()):
+            raise LookupError("Project not found.")

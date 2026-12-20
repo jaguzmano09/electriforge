@@ -140,16 +140,12 @@ def create_app(data_dir: Path | None = None, testing: bool = False) -> Flask:
             request.form.get("exclusions", "").strip(),
         )
         try:
-            record.validate()
+            ProjectService(store).save(project_id, record)
         except ValueError as error:
             flash(str(error), "error")
             return redirect(url_for("project_detail", project_id=project_id))
-        with store.connect() as db:
-            touch_project(db, project_id)
-            db.execute(
-                "UPDATE projects SET title=?,objective=?,scope=?,exclusions=? WHERE id=?",
-                (record.title, record.objective, record.scope, record.exclusions, project_id),
-            )
+        except LookupError:
+            abort(404)
         flash("Proyecto guardado.", "success")
         return redirect(url_for("project_detail", project_id=project_id))
 

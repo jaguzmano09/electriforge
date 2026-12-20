@@ -38,6 +38,32 @@ class WorkspaceStore:
                 ),
             )
 
+    def get_project(self, project_id: str) -> Project | None:
+        with self.connect() as db:
+            row = db.execute(
+                "SELECT title, objective, scope, exclusions FROM projects WHERE id = ?",
+                (project_id,),
+            ).fetchone()
+        if row is None:
+            return None
+        return Project(row["title"], row["objective"], row["scope"], row["exclusions"])
+
+    def update_project(self, project_id: str, project: Project, timestamp: str) -> bool:
+        with self.connect() as db:
+            changed = db.execute(
+                "UPDATE projects SET title=?, objective=?, scope=?, exclusions=?, updated_at=?, "
+                "revision=revision+1 WHERE id=?",
+                (
+                    project.title,
+                    project.objective,
+                    project.scope,
+                    project.exclusions,
+                    timestamp,
+                    project_id,
+                ),
+            ).rowcount
+        return changed == 1
+
     def _initialize(self) -> None:
         with self.connect() as db:
             db.executescript(
