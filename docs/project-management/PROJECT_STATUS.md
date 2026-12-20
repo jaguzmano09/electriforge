@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Keyboard and scale probe
+
+From `main` at `f62edde67f899cbb1da3812354d5c07c776df0af`, both experimental shells exposed six buttons in keyboard focus order and activated the sample-read action with Enter. CDP scale 2 was reported as 1 in Electron and 2 in Tauri; the first Tauri close timed out until scale was reset on the second attempt. Actual 200% usability and accessibility conformance remain unverified. See CR-024 and `DESKTOP_EXPERIMENT.md`. Packaging, offline operation, cold start, security and dependency gates remain open; USD 0.
+
 ## Worker junction probe
 
 From clean `main` at `069ffd2226a140352675485a408046316059b837`, a synthetic Windows junction from the worker's `files` path to an outside directory was rejected as `invalid_fixture`; the outside sentinel remained unchanged. This does not validate either shell's security boundary. See CR-023 and `DESKTOP_EXPERIMENT.md`. Cold starts, packaging, offline operation, accessibility, broader security and dependency review remain open; USD 0 additional expenditure.

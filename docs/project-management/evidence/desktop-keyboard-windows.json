@@ -1,0 +1,180 @@
+[
+  {
+    "candidate": "electron",
+    "focus": [
+      {
+        "id": "list",
+        "text": "List synthetic files",
+        "outline": "solid",
+        "width": "2.66667px"
+      },
+      {
+        "id": "sample",
+        "text": "Read synthetic sample",
+        "outline": "solid",
+        "width": "2.66667px"
+      },
+      {
+        "id": "start",
+        "text": "Start digest",
+        "outline": "solid",
+        "width": "2.66667px"
+      },
+      {
+        "id": "cancel",
+        "text": "Cancel digest",
+        "outline": "solid",
+        "width": "2.66667px"
+      },
+      {
+        "id": "result",
+        "text": "Read saved result",
+        "outline": "solid",
+        "width": "2.66667px"
+      },
+      {
+        "id": "close",
+        "text": "Close experiment",
+        "outline": "solid",
+        "width": "2.66667px"
+      }
+    ],
+    "scale_metrics": {
+      "layoutViewport": {
+        "pageX": 0,
+        "pageY": 0,
+        "clientWidth": 1456,
+        "clientHeight": 987
+      },
+      "visualViewport": {
+        "offsetX": 0,
+        "offsetY": 0,
+        "pageX": 0,
+        "pageY": 0,
+        "clientWidth": 1456,
+        "clientHeight": 987,
+        "scale": 1,
+        "zoom": 1
+      },
+      "contentSize": {
+        "x": 0,
+        "y": 0,
+        "width": 1456,
+        "height": 2145
+      },
+      "cssLayoutViewport": {
+        "pageX": 0,
+        "pageY": 0,
+        "clientWidth": 970,
+        "clientHeight": 658
+      },
+      "cssVisualViewport": {
+        "offsetX": 0,
+        "offsetY": 0,
+        "pageX": 0,
+        "pageY": 0,
+        "clientWidth": 970.6666870117188,
+        "clientHeight": 658,
+        "scale": 1,
+        "zoom": 1
+      },
+      "cssContentSize": {
+        "x": 0,
+        "y": 0,
+        "width": 970,
+        "height": 1430
+      }
+    },
+    "exit_code": 0,
+    "note": "CDP page scale; not OS scaling or WCAG conformance"
+  },
+  {
+    "candidate": "tauri",
+    "focus": [
+      {
+        "id": "list",
+        "text": "List synthetic files",
+        "outline": "solid",
+        "width": "2.66667px"
+      },
+      {
+        "id": "sample",
+        "text": "Read synthetic sample",
+        "outline": "solid",
+        "width": "2.66667px"
+      },
+      {
+        "id": "start",
+        "text": "Start digest",
+        "outline": "solid",
+        "width": "2.66667px"
+      },
+      {
+        "id": "cancel",
+        "text": "Cancel digest",
+        "outline": "solid",
+        "width": "2.66667px"
+      },
+      {
+        "id": "result",
+        "text": "Read saved result",
+        "outline": "solid",
+        "width": "2.66667px"
+      },
+      {
+        "id": "close",
+        "text": "Close experiment",
+        "outline": "solid",
+        "width": "2.66667px"
+      }
+    ],
+    "scale_metrics": {
+      "layoutViewport": {
+        "pageX": 0,
+        "pageY": 0,
+        "clientWidth": 1477,
+        "clientHeight": 1050
+      },
+      "visualViewport": {
+        "offsetX": 0,
+        "offsetY": 0,
+        "pageX": 0,
+        "pageY": 0,
+        "clientWidth": 738.5,
+        "clientHeight": 525,
+        "scale": 2,
+        "zoom": 1
+      },
+      "contentSize": {
+        "x": 0,
+        "y": 0,
+        "width": 1477,
+        "height": 2122
+      },
+      "cssLayoutViewport": {
+        "pageX": 0,
+        "pageY": 0,
+        "clientWidth": 984,
+        "clientHeight": 700
+      },
+      "cssVisualViewport": {
+        "offsetX": 0,
+        "offsetY": 0,
+        "pageX": 0,
+        "pageY": 0,
+        "clientWidth": 492.3333435058594,
+        "clientHeight": 350,
+        "scale": 2,
+        "zoom": 1
+      },
+      "cssContentSize": {
+        "x": 0,
+        "y": 0,
+        "width": 984,
+        "height": 1414
+      }
+    },
+    "exit_code": 0,
+    "note": "CDP page scale; not OS scaling or WCAG conformance"
+  }
+]
