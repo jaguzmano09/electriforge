@@ -21,7 +21,7 @@ PP-003 approved eight top-level packages and 58 detailed package slots. The foll
 | M1-R2.7 | Intelligent project management | M1-R2.7.01 Project intake and scope; M1-R2.7.02 Structured requirements and assumptions; M1-R2.7.03 Milestones/WBS/activity plans; M1-R2.7.04 Dependencies and decisions; M1-R2.7.05 Risks/issues and proposed changes; M1-R2.7.06 Evidence/status/reporting; M1-R2.7.07 Integrated user review | User-controlled versioned project-management workflow |
 | M1-R2.8 | Packaging and acceptance | M1-R2.8.01 Dependency and license review; M1-R2.8.02 Package experiment; M1-R2.8.03 Offline install/startup; M1-R2.8.04 Uninstall/rollback and backup; M1-R2.8.05 Accessibility and resource checks; M1-R2.8.06 Full regression and adversarial checks; M1-R2.8.07 Evidence/known limitations; M1-R2.8.08 Founder acceptance gate | Install/restart/offline/rollback and integrated evidence; founder acceptance |
 
-**M1-R2.2 execution:** The common pre-measurement workload, comparison gates, host/tool observations and unresolved installation approvals are recorded in [DESKTOP_EXPERIMENT.md](../DESKTOP_EXPERIMENT.md). No prototype performance result or framework decision is claimed.
+**M1-R2.2 execution:** The pre-measurement protocol, approved experimental toolchain, functional probes and partial Windows performance observations are in [DESKTOP_EXPERIMENT.md](../DESKTOP_EXPERIMENT.md). Required comparison and security/package gates remain incomplete; no framework is selected.
 
 ## Dependency and control logic
 
