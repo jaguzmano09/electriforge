@@ -1,5 +1,11 @@
 # Project Status Report
 
+## M1-R2 experiment execution — 2026-12-19
+
+- The founder authorized reviewed desktop experiment dependencies and the necessary Microsoft C++ compiler. The active branch began this continuation at `2429346df747b9df5aa73685064baec1261aca9d`; no unrelated local changes were present. The existing PR #1 remains open/draft; founder review and framework choice remain distinct gates.
+- npm packages Electron 45.8.2 and Tauri CLI 2.13.1, plus Rust/Cargo 1.100.1, were installed in the ignored `.desktop-eval-local/` directory. npm lifecycle scripts were disabled during package installation; Electron's reviewed official installer was run explicitly. The npm audit returned no known vulnerabilities at that time; full Rust dependency and binary advisories/license audit is not complete. MSVC Build Tools 2022 17.14.47 with C++ workload was installed machine-wide after the founder's explicit authorization; Visual Studio reports `isComplete=1`. The C: free space observed before/after decreased by approximately 8.2 GB; unrelated activity means that is not an exact installed-size measurement. No global PATH was changed. Additional cash expenditure remains USD 0.
+- The executable experiments and evidence are being recorded separately. The common desktop protocol was committed before desktop measurements. Required packaging, offline, accessibility, security, CPU/memory, performance measurements and G1 selection remain pending; do not infer a winner from an isolated functional run.
+
 ## M1-R2 review and experiment preparation — 2026-12-19
 
 - At session start `main` and live `origin/main` were `55ec2d1494155306f1e9b8b7b4ead0fc8517f735`, with a clean worktree. The live `implementation/desktop-baseline-ef-ab-002` branch was `8711d1553b1b22ce0320cd3dc0deef5ce2ee5ec7`; PR #1 was open and draft. This review continues on that branch, without merging or accepting G0 on the founder's behalf.
