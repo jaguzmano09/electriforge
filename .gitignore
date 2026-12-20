@@ -6,6 +6,7 @@ __pycache__/
 .m1-browser-project-url
 .desktop-eval-local/
 experiments/desktop/tauri/src-tauri/gen/
+desktop/src-tauri/gen/
 .mypy_cache/
 .pyright/
 .ruff_cache/

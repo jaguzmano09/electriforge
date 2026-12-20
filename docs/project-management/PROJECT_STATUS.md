@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Experimental desktop window
+
+CR-036 adds a separate experimental Tauri window with Windows folder dialog, project fields and version-1 Python worker bridge. On Windows x64 the release build succeeded and a CDP probe observed the controls and rejection of Open without a selected folder; 14 Python tests, Ruff, mypy and `git diff --check` passed. The native selector and create/save/restart flow have not been tested end to end, and path identity, process-tree cleanup, race-safe access and offline operation remain unverified. Rust formatting tool was unavailable. Synthetic projects only; M1-R2 remains unaccepted and USD 0 additional expense.
+
 ## Desktop request boundary preparation
 
 CR-035 adds a version-1 Python request handler and line-oriented worker for synthetic create/open/save/recover operations. Windows x64 CPython 3.14.3: `uv run --locked pytest` passed 14 tests, including browser regression, two-project isolation and worker error continuation; Ruff, mypy and `git diff --check` passed. The requested Tauri project window and folder picker, caller authorization, controlled worker process and desktop integration have not been implemented or verified. Existing experimental Tauri shell still trusts environment-provided paths and is unsuitable for real data. M1-R2 remains open; USD 0.
