@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Desktop worker and selector continuation
+
+CR-037 changes worker stdout handling to avoid waiting on an unread pipe, limits message sizes and makes the selector command asynchronous. Windows x64: locked Rust release build, 14 pytest tests, Ruff, mypy and diff check passed. An earlier native-dialog probe displayed a ghosted desktop window; revised automated folder selection did not establish a selected folder. No desktop create/save/restart acceptance, full process cleanup or race-safe isolation is claimed. Synthetic projects only; USD 0.
+
 ## Experimental desktop window
 
 CR-036 adds a separate experimental Tauri window with Windows folder dialog, project fields and version-1 Python worker bridge. On Windows x64 the release build succeeded and a CDP probe observed the controls and rejection of Open without a selected folder; 14 Python tests, Ruff, mypy and `git diff --check` passed. The native selector and create/save/restart flow have not been tested end to end, and path identity, process-tree cleanup, race-safe access and offline operation remain unverified. Rust formatting tool was unavailable. Synthetic projects only; M1-R2 remains unaccepted and USD 0 additional expense.

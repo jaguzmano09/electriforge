@@ -12,6 +12,8 @@ CR-035 adds versioned Python request handling for the project folder operations.
 
 CR-036 adds an experimental Tauri window and selected-folder bridge for DT-005, DT-009, DI-005 and DI-006. Only startup and the missing-folder error have been observed at desktop level; end-to-end recovery, path/process security and production readiness are unverified.
 
+CR-037 bounds worker messages and reads stdout concurrently; the selector command is asynchronous. Full desktop selection, recovery and process/filesystem security evidence remains pending.
+
 > **EF-AB-002 traceability amendment:** Current [65-decision register](../DECISIONS.md), [requirements](../REQUIREMENTS.md), [desktop baseline](../architecture/DESKTOP_BASELINE.md), [project formulation](PROJECT_FORMULATION.md), and [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) take precedence over historical M1-R1 mappings where inconsistent.
 
 | Decision family / requirements | Current work package | Required evidence |

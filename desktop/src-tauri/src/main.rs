@@ -1,4 +1,4 @@
-use std::io::Write;
+use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::Mutex;
@@ -9,7 +9,7 @@ use tauri::{Manager, State};
 struct Selected(Mutex<Option<PathBuf>>);
 
 #[tauri::command]
-fn choose_folder(selected: State<'_, Selected>) -> Result<Option<String>, String> {
+async fn choose_folder(selected: State<'_, Selected>) -> Result<Option<String>, String> {
     let system = std::env::var_os("SystemRoot").ok_or("SystemRoot unavailable")?;
     let shell = PathBuf::from(&system).join("System32/WindowsPowerShell/v1.0/powershell.exe");
     if !shell.is_file() { return Err("Windows folder selector unavailable".into()); }
@@ -41,6 +41,12 @@ async fn project_request(operation: String, project: serde_json::Value, selected
     let mut child = Command::new(python).arg("-I").arg(worker).current_dir(&repo).env_clear().env("SystemRoot", system)
         .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().map_err(|e| e.to_string())?;
     let message = serde_json::json!({"version":1,"operation":operation,"folder":folder.to_string_lossy(),"project":project});
+    if message.to_string().len() > 65535 { let _ = child.kill(); let _ = child.wait(); return Err("Project request is too large".into()); }
+    let stdout = child.stdout.take().ok_or("Worker stdout unavailable")?;
+    let reader = std::thread::spawn(move || {
+        let mut output = Vec::new();
+        stdout.take(131073).read_to_end(&mut output).map(|_| output)
+    });
     let mut stdin = child.stdin.take().ok_or("Worker stdin unavailable")?;
     writeln!(stdin, "{message}").map_err(|e| e.to_string())?;
     drop(stdin);
@@ -54,9 +60,11 @@ async fn project_request(operation: String, project: serde_json::Value, selected
         }
         std::thread::sleep(Duration::from_millis(25));
     }
-    let output = child.wait_with_output().map_err(|e| e.to_string())?;
-    if !output.status.success() { return Err("Project worker failed".into()); }
-    serde_json::from_slice(&output.stdout).map_err(|_| "Invalid worker response".into())
+    let status = child.wait().map_err(|e| e.to_string())?;
+    let output = reader.join().map_err(|_| "Worker output reader failed")?.map_err(|e| e.to_string())?;
+    if !status.success() { return Err("Project worker failed".into()); }
+    if output.len() > 131072 { return Err("Worker response is too large".into()); }
+    serde_json::from_slice(&output).map_err(|_| "Invalid worker response".into())
 }
 
 fn main() {
