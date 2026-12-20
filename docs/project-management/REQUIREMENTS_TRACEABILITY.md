@@ -24,6 +24,8 @@ CR-044 adds user-facing interrupted-creation guidance for post-reservation write
 
 CR-045 moves worker input writing off the deadline thread and attempts direct-child cleanup on early return. A Windows native-dialog synthetic test exercised a 40,000-character request and response; timeout, broken pipe, descendant isolation and forced desktop shutdown remain unverified.
 
+CR-046 adds direct supervisor unit tests for timeout, exited-worker pipe and nonzero exit, plus synthetic UI lock and normal/forced shutdown probes. The latter demonstrate unresolved Python descendant survival (P0 I-012); process isolation and real-data authorization remain unverified.
+
 > **EF-AB-002 traceability amendment:** Current [65-decision register](../DECISIONS.md), [requirements](../REQUIREMENTS.md), [desktop baseline](../architecture/DESKTOP_BASELINE.md), [project formulation](PROJECT_FORMULATION.md), and [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) take precedence over historical M1-R1 mappings where inconsistent.
 
 | Decision family / requirements | Current work package | Required evidence |

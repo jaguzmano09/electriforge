@@ -1,0 +1,268 @@
+[
+  {
+    "mode": "normal",
+    "desktop_exited_within_5s": true,
+    "desktop_exit_code": 0,
+    "ui_responsive_while_blocked": true,
+    "observed_children_after_1s": [
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "direct",
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "direct",
+        "state": "alive"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "grandchild",
+        "state": "alive"
+      }
+    ],
+    "observed_children_after_12s": [
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "direct",
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "direct",
+        "state": "alive"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "grandchild",
+        "state": "alive"
+      }
+    ],
+    "observed_children_3s_after_lock_release": [
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "direct",
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "direct",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      }
+    ],
+    "saved_project_intact": true
+  },
+  {
+    "mode": "forced",
+    "desktop_exited_within_5s": true,
+    "desktop_exit_code": 1,
+    "ui_responsive_while_blocked": true,
+    "observed_children_after_1s": [
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "direct",
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "direct",
+        "state": "alive"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "grandchild",
+        "state": "alive"
+      }
+    ],
+    "observed_children_after_12s": [
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "direct",
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "direct",
+        "state": "alive"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "grandchild",
+        "state": "alive"
+      }
+    ],
+    "observed_children_3s_after_lock_release": [
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "direct",
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "direct",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "grandchild",
+        "state": "exited"
+      }
+    ],
+    "saved_project_intact": true
+  }
+]

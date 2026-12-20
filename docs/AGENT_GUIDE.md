@@ -6,6 +6,8 @@ The version-1 Python request handler and line-oriented worker are experimental a
 
 `desktop/` contains a separate experimental Windows Tauri project window (CR-036). Its folder dialog and project actions still require end-to-end verification; the fixed local worker/interpreter paths and reduced environment do not establish trusted binaries, race-safe paths, network isolation or process-tree containment. Use synthetic folders only and preserve the comparison prototype.
 
+P0 issue I-012: synthetic Windows tests observed Python direct and grandchild processes remaining alive after normal and forced desktop closure while SQLite was locked. Do not authorize real project data or claim process isolation until containment is implemented and independently verified. See CR-046 and `desktop/README.md`.
+
 **Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
 
 ## Distinguish agent roles

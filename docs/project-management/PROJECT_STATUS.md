@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Worker failure and shutdown verification — P0 open
+
+At `02b3b4f295bb87ec9b4c1bbb106f4d0e24605523`, founder manual native-folder verification remained pending; Javier asked the agent to perform the checks. Earlier normal-build native selection and two-project recovery were agent-observed automation, not founder manual acceptance. CR-046 extracts worker supervision and adds three passing Rust unit tests for timeout, exited-worker pipe and nonzero worker exit. A Windows synthetic locked-SQLite desktop probe showed an understandable `database is locked` error, UI responsiveness and preserved project fields. Separate normal and forced desktop shutdown probes observed Python direct and grandchild processes still running 12 seconds after closure while the lock was held; both had exited three seconds after lock release. This is an observed containment failure, tracked as P0 I-012, blocking use with real project data. No founder milestone acceptance, production readiness or offline guarantee. USD 0.
+
 ## Worker input and direct-child cleanup
 
 CR-045 starts the worker input writer separately from the deadline loop and adds a direct-child cleanup guard for early returns. Windows x64 locked normal release build passed; `uv run --locked python desktop/native_picker_probe.py` passed with a 40,000-character synthetic objective as well as the existing native-dialog, two-project restart and write-error checks. Fourteen pytest tests, Ruff, mypy and diff checks passed. Forced timeout, broken pipe, process descendants and abnormal desktop shutdown remain untested; this is not a process isolation guarantee. M1-R2 remains unaccepted; USD 0.
