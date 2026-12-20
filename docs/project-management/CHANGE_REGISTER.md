@@ -28,6 +28,7 @@ This register tracks proposed or approved changes to the ElectriForge project ba
 ## Change-control procedure
 
 | CR-020 | 2026-12-20 | Record a current npm advisory check and synthetic worker request probe | Preserve the actual limited results and distinguish them from the remaining desktop comparison gates. | Founder M1-R2.2 continuation | `DESKTOP_EXPERIMENT.md` and `evidence/desktop-worker-probe.json`; no framework selection, new package installation, or monetary expense. |
+| CR-021 | 2026-12-20 | Measure the common synthetic digest workload in both desktop prototypes | Collect time-stamped process-tree CPU and memory snapshots with identical instrumentation; retain limitations and do not treat sampled maxima as guaranteed peaks. | Founder M1-R2.2 continuation | `experiments/desktop/measure_active.py`, `DESKTOP_EXPERIMENT.md`, and `evidence/desktop-active-windows.json`. Both produced results and exited successfully; four snapshots each. Packaging, cold starts, offline, accessibility, security, Rust dependency review and G1 remain open; USD 0. |
 
 1. Record origin, affected baseline IDs/files, purpose and alternatives.
 2. Assess scope, architecture, requirements, schedule/effort, cost, security, privacy, licensing, engineering validation and disclosure impacts.

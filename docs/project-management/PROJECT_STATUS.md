@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Active workload continuation
+
+From clean `main` at `7d877ffe27a151766ab57b220bdaa5ac8cc78bee`, one equivalent synthetic digest per desktop prototype produced four process-tree samples and a successful result. See CR-021 and `DESKTOP_EXPERIMENT.md` for raw aggregate observations and measurement limits. Cold starts, packaging and installation/removal, offline operation, accessibility, security and dependency reviews remain open. Framework selection and M1-R2 acceptance remain with the founder; additional monetary expense USD 0.
+
 ## M1-R2.2 continuation
 
 Starting `main` and remote: `7f413121ede924947f2773ede56cd74fedbe7221`, clean. The existing five idle observations per candidate are retained. A current npm advisory query found zero reported advisories for its graph, and a synthetic direct worker request probe rejected an unknown traversal action and continued handling valid requests. See `DESKTOP_EXPERIMENT.md` and CR-020 for limitations. Active workload, cold starts, comparable installation/removal and offline tests, accessibility, shell security, and Rust dependency review remain open. PR #1 was merged; G1 framework selection and M1-R2 acceptance remain pending. Additional expenditure: USD 0.

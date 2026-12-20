@@ -1,0 +1,84 @@
+{
+  "base_commit": "7d877ffe27a151766ab57b220bdaa5ac8cc78bee",
+  "host": "Windows 10 Enterprise 10.0.19045 x64, Intel i5-1035G1, 8 logical CPUs, 8355045376 bytes RAM",
+  "python": "3.14.3",
+  "uv": "0.13.7",
+  "electron": "45.8.2",
+  "tauri_cli": "2.13.1",
+  "webview2": "159.0.4402.55",
+  "method": "Snapshots start immediately before synthetic digest; PowerShell process tree snapshots with 0.5 second wait after each snapshot; cadence includes command overhead. Synthetic worker includes five seconds of intentional sleep. CPU values are cumulative process CPU sums, not peak CPU. WebView2 shared attribution uncertain; no background control; Electron unpackaged, Tauri release exe.",
+  "results": [
+    {
+      "candidate": "electron",
+      "samples": [
+        {
+          "elapsed_seconds": 0.0,
+          "private_bytes": 153784320,
+          "working_set_bytes": 320126976,
+          "process_count": 7,
+          "cpu_seconds_sum": 2.28125
+        },
+        {
+          "elapsed_seconds": 1.4875,
+          "private_bytes": 153923584,
+          "working_set_bytes": 320528384,
+          "process_count": 7,
+          "cpu_seconds_sum": 2.359375
+        },
+        {
+          "elapsed_seconds": 3.0243,
+          "private_bytes": 156020736,
+          "working_set_bytes": 321458176,
+          "process_count": 7,
+          "cpu_seconds_sum": 2.390625
+        },
+        {
+          "elapsed_seconds": 4.433,
+          "private_bytes": 156086272,
+          "working_set_bytes": 321732608,
+          "process_count": 7,
+          "cpu_seconds_sum": 2.40625
+        }
+      ],
+      "snapshot_errors": [],
+      "result_created": true,
+      "exit_code": 0
+    },
+    {
+      "candidate": "tauri",
+      "samples": [
+        {
+          "elapsed_seconds": 0.0,
+          "private_bytes": 168628224,
+          "working_set_bytes": 370393088,
+          "process_count": 11,
+          "cpu_seconds_sum": 3.421875
+        },
+        {
+          "elapsed_seconds": 1.387,
+          "private_bytes": 171515904,
+          "working_set_bytes": 376729600,
+          "process_count": 11,
+          "cpu_seconds_sum": 3.5625
+        },
+        {
+          "elapsed_seconds": 2.861,
+          "private_bytes": 171556864,
+          "working_set_bytes": 376946688,
+          "process_count": 11,
+          "cpu_seconds_sum": 3.578125
+        },
+        {
+          "elapsed_seconds": 4.1721,
+          "private_bytes": 171806720,
+          "working_set_bytes": 377217024,
+          "process_count": 11,
+          "cpu_seconds_sum": 3.625
+        }
+      ],
+      "snapshot_errors": [],
+      "result_created": true,
+      "exit_code": 0
+    }
+  ]
+}
