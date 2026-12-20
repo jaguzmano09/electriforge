@@ -18,6 +18,8 @@ CR-040 provides automated Tauri/Python/SQLite integration evidence for two synth
 
 CR-042 adds agent-observed normal-build Windows native-dialog automation, normal window close, restart and two-project field recovery. Manual folder discoverability, desktop-level write failures, offline and process/filesystem security remain open.
 
+CR-043 adds path-entry guidance and an agent-observed desktop error when a synthetic directory occupies the temporary marker path. Other write failures, founder-observed discoverability, offline behavior and process/filesystem security remain unverified.
+
 > **EF-AB-002 traceability amendment:** Current [65-decision register](../DECISIONS.md), [requirements](../REQUIREMENTS.md), [desktop baseline](../architecture/DESKTOP_BASELINE.md), [project formulation](PROJECT_FORMULATION.md), and [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) take precedence over historical M1-R1 mappings where inconsistent.
 
 | Decision family / requirements | Current work package | Required evidence |

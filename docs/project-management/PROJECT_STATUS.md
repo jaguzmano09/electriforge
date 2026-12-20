@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Folder guidance and desktop write-error probe
+
+CR-043 adds a window instruction to paste a full path in the Windows folder dialog. A normal Windows release rebuild and `uv run --locked python desktop/native_picker_probe.py` passed the two-project native-dialog restart workflow and observed a desktop `[Errno 13] Permission denied` caused by a synthetic directory occupying the temporary marker path; that directory remained intact. This is one file-collision failure mode, not an ACL or disk-full test, and the founder has not yet verified the new guidance. Windows x64 CPython 3.14.3: 14 pytest tests, Ruff, mypy, Node syntax and diff checks passed. Offline, process isolation, race-safe paths, broader recovery and real-data readiness remain unverified; USD 0.
+
 ## Native Windows desktop verification
 
 At baseline `9b98f3370c11ab0f1623e6f83a02b1ffba10d6a2`, agent-observed automated `uv run --locked python desktop/native_picker_probe.py` passed on Windows x64 using the normal Tauri binary: native dialog path entry, two synthetic projects, creation/save, `WM_CLOSE`, restart and recovery of four fields with isolation. The founder separately reported that the dialog opened but the prepared folder was not visible while browsing; that usability issue remains unresolved. Earlier automation attempts failed at page close and CDP reuse; corrected as documented in `desktop/README.md`. Desktop-level write-failure, offline, process-tree isolation and full security remain unverified; the five Windows cache databases remain untouched. See CR-042. USD 0; M1-R2 not accepted.

@@ -86,6 +86,9 @@ def main() -> None:
     folders = [base / "project-one", base / "project-two"]
     for folder in folders:
         folder.mkdir()
+    failure_folder = base / "write-failure"
+    failure_folder.mkdir()
+    (failure_folder / ".electriforge-project.json.tmp").mkdir()
     env = os.environ.copy()
     executable = LOCAL / "tauri-target/release/electriforge-workspace-experiment.exe"
     with sync_playwright() as playwright:
@@ -141,6 +144,20 @@ def main() -> None:
                             "exclusions": "Synthetic exclusions",
                         }.items():
                             expect(page.locator(f"#{field}")).to_have_value(value)
+                if run == 1:
+                    select_native(page, proc.pid, failure_folder)
+                    page.locator("#title").fill("Synthetic write failure")
+                    page.locator("#create").click()
+                    expect(page.locator("#status")).not_to_have_text("Working...", timeout=20000)
+                    error = page.locator("#status").inner_text()
+                    if not any(
+                        text in error.lower()
+                        for text in ("permission denied", "file exists", "access is denied")
+                    ):
+                        raise AssertionError(f"Expected write failure, got: {error}")
+                    if not (failure_folder / ".electriforge-project.json.tmp").is_dir():
+                        raise AssertionError("Synthetic sentinel directory changed")
+                    print(f"Observed desktop write error: {error}", flush=True)
                 browser.close()
                 handles: list[int] = []
 
