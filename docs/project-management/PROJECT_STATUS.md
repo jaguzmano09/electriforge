@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Native Windows desktop verification
+
+At baseline `9b98f3370c11ab0f1623e6f83a02b1ffba10d6a2`, agent-observed automated `uv run --locked python desktop/native_picker_probe.py` passed on Windows x64 using the normal Tauri binary: native dialog path entry, two synthetic projects, creation/save, `WM_CLOSE`, restart and recovery of four fields with isolation. The founder separately reported that the dialog opened but the prepared folder was not visible while browsing; that usability issue remains unresolved. Earlier automation attempts failed at page close and CDP reuse; corrected as documented in `desktop/README.md`. Desktop-level write-failure, offline, process-tree isolation and full security remain unverified; the five Windows cache databases remain untouched. See CR-042. USD 0; M1-R2 not accepted.
+
 ## Founder-guided normal desktop verification — in progress
 
 At clean `main` `56e8871b15c5633b606717a5a1e1ad31805b6aff`, the existing normal Windows Tauri executable was launched and its responsive window observed. Two newly created synthetic folders under ignored `.desktop-eval-local/` were verified empty. This is setup evidence only: native folder selection, project creation, save, normal close, restart and recovery are not yet verified or reported by the founder. The Windows cache directory was inspected by path, timestamps and size and preserved; its contents and current use are uncertain. A safe desktop write-failure procedure remains under investigation. See CR-041; USD 0.
