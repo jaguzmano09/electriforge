@@ -24,6 +24,7 @@ from werkzeug.wrappers import Response
 
 from electriforge.adapters.sqlite_workspace import WorkspaceStore
 from electriforge.application.assistant import DisabledAssistant
+from electriforge.application.projects import ProjectService
 from electriforge.domain.workspace import InputState, Project, ProjectInput
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
@@ -85,8 +86,6 @@ def create_app(data_dir: Path | None = None, testing: bool = False) -> Flask:
 
     @app.post("/projects")
     def create_project() -> Response:
-        project_id = uuid4().hex
-        now = datetime.now(UTC).isoformat()
         record = Project(
             request.form.get("title", "").strip(),
             request.form.get("objective", "").strip(),
@@ -94,23 +93,10 @@ def create_app(data_dir: Path | None = None, testing: bool = False) -> Flask:
             request.form.get("exclusions", "").strip(),
         )
         try:
-            record.validate()
+            project_id = ProjectService(store).create(record)
         except ValueError as error:
             flash(str(error), "error")
             return redirect(url_for("index"))
-        with store.connect() as db:
-            db.execute(
-                "INSERT INTO projects(id,title,objective,scope,exclusions,created_at,updated_at) VALUES(?,?,?,?,?,?,?)",
-                (
-                    project_id,
-                    record.title,
-                    record.objective,
-                    record.scope,
-                    record.exclusions,
-                    now,
-                    now,
-                ),
-            )
         return redirect(url_for("project_detail", project_id=project_id))
 
     @app.get("/projects/<project_id>")

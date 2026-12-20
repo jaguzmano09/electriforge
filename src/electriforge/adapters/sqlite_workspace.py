@@ -5,6 +5,8 @@ import sqlite3
 from pathlib import Path
 from uuid import uuid4
 
+from electriforge.domain.workspace import Project
+
 
 class WorkspaceStore:
     def __init__(self, root: Path) -> None:
@@ -20,6 +22,21 @@ class WorkspaceStore:
         connection.row_factory = sqlite3.Row
         connection.execute("PRAGMA foreign_keys = ON")
         return connection
+
+    def create_project(self, project_id: str, project: Project, timestamp: str) -> None:
+        with self.connect() as db:
+            db.execute(
+                "INSERT INTO projects(id,title,objective,scope,exclusions,created_at,updated_at) VALUES(?,?,?,?,?,?,?)",
+                (
+                    project_id,
+                    project.title,
+                    project.objective,
+                    project.scope,
+                    project.exclusions,
+                    timestamp,
+                    timestamp,
+                ),
+            )
 
     def _initialize(self) -> None:
         with self.connect() as db:

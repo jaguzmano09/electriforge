@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Founder selection and desktop increment
+
+The founder selected Tauri as the initial experimental desktop framework and authorized the first project-folder workflow. This does not waive the unresolved G1 security, offline, packaging and accessibility evidence or accept M1-R2. Project creation is extracted through a Python application service and repository contract; the desktop interface, folder selection, restart recovery and hardened worker launch remain incomplete. On Windows x64 with CPython 3.14.3, `uv run --locked pytest` passed 8 tests, `uv run --locked ruff check src tests experiments`, `uv run --locked mypy`, and `git diff --check` passed. See CR-031. USD 0.
+
 ## Time-limited desktop readiness review
 
 From clean `main` at `22216a514b20fa77ae0b76723bdf95ad19d73e44`, source inspection identified experimental worker-path environment trust and inherited child environment as unresolved production security concerns. No installer tool was found via the documented PATH search; comparable installers, offline operation, removal and hard security/accessibility gates remain unverified. A narrow build-script keyword scan is not a security audit. See CR-030 and `DESKTOP_EXPERIMENT.md`. Tauri remains a conditional investigation candidate, not a selected framework; founder G1 and milestone acceptance remain open. USD 0.

@@ -1,5 +1,7 @@
 # M1-R2 — Intelligent Desktop Workspace
 
+> **Founder update, 2026-12-20:** Tauri is selected for the initial experimental desktop increment. The create/open/save/restart project workflow is authorized. This selection does not close the remaining G1 security, packaging, offline or accessibility evidence, nor accept M1-R2. The status text below records the earlier baseline and is historical where it says no framework is selected.
+
 **Founder direction:** transition to implementation on 2026-12-19 after 65 numbered approvals; preserve the existing repository. **Baseline:** EF-AB-002. **Target:** Windows local-first initially. **Additional monetary cap:** USD 0. **Status:** Architecture realignment in review; no desktop framework selected, no runtime change claimed by this documentary package. M1-R1 remains historical implemented/Windows-checked, unaccepted. M0 remains accepted; later milestones require separate gates.
 
 ## Deliverable and boundary

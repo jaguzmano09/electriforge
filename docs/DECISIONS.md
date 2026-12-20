@@ -137,6 +137,10 @@ Python, SQLite/local artifacts and a local browser workspace have approved direc
 
 M0 was accepted on 2026-12-10 based on the Windows and founder-supplied Linux evidence in `docs/project-management/M0_ACCEPTANCE.md`; macOS was deferred. M1 was separately authorized on 2026-12-10 for the bounded Windows-local workspace in `docs/project-management/SCOPE_BASELINE.md`. M2–M7 remain unauthorized. No AI provider/service activation, paid expenditure, deployment, CI, or remote project-management resources are authorized. The founder's standing instruction authorizes reviewed commits and pushes; it does not expand implementation scope.
 
+## Experimental desktop framework selection — 2026-12-20
+
+The founder selected **Tauri as the initial experimental desktop framework** for M1-R2. The Windows synthetic comparison and conditional rationale are documented in `project-management/DESKTOP_EXPERIMENT.md`. This selection authorizes the bounded first desktop project workflow; it does not accept M1-R2, establish production readiness, or waive unresolved G1 evidence on equivalent installers, offline behavior, process and filesystem isolation, 200% accessibility, license notices and dependency review. Electron remains a comparison and fallback candidate. See DT-005, DT-008–DT-010, DI-001, DI-003, DI-005, DI-006 and AD-002.
+
 ## Open decisions and investigations
 
 - Detailed first-demonstration metering/system boundary, data contract, input sources, chosen model complexity, deliverables, and quantitative acceptance criteria (the high-level grid-connected, no-storage direction is approved by DI-007).
