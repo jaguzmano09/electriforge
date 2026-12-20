@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Rust advisory lookup
+
+From clean `main` at `9eb5f5b30190392a941c5b6e52fa22dcd76867c1`, OSV batch queries for the 222 registry package versions in the Windows-filtered Cargo graph returned no vulnerability IDs. See CR-028 and `DESKTOP_EXPERIMENT.md`; this is a point-in-time lookup, not a full dependency or application audit. Individual scripts, notices, maintenance, packaging, offline, cold-start, accessibility and security checks remain open. USD 0 additional expenditure.
+
 ## Windows Rust metadata continuation
 
 From clean `main` at `d609f9f89312641c07890a615d302b00c86339d6`, locked Cargo metadata resolved 223 Windows-filtered nodes, including 33 custom-build targets and five MPL-2.0 declarations. Individual script review, third-party notice assessment and Rust advisory scanning remain pending; see CR-027 and `DESKTOP_EXPERIMENT.md`. Framework selection and acceptance remain open; USD 0.
