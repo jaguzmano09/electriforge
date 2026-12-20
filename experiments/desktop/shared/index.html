@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self'; script-src 'self'">
+  <title>ElectriForge desktop experiment</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <h1>Desktop framework experiment</h1>
+    <p>Synthetic fixture only. No engineering result is produced.</p>
+    <p id="status" role="status" aria-live="polite">Waiting for the worker.</p>
+    <button id="list" type="button">List synthetic files</button>
+    <button id="sample" type="button">Read synthetic sample</button>
+    <button id="start" type="button">Start digest</button>
+    <button id="cancel" type="button">Cancel digest</button>
+    <button id="result" type="button">Read saved result</button>
+    <button id="close" type="button">Close experiment</button>
+    <pre id="output" aria-label="Worker output"></pre>
+  </main>
+  <script src="./view.js"></script>
+</body>
+</html>
