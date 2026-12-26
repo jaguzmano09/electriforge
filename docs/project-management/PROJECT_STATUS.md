@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Windows worker lifetime mitigation — 2026-12-26
+
+Starting `main` and remote `d810eb87969256548c9d6c6b656926cb14d8a5fb` were clean. CR-047 adds a Windows Job Object around the suspended Python worker. On Windows 10 x64, observed direct and grandchild Python processes exited within one second of normal and forced desktop closure during a synthetic locked SQLite operation; saved project fields remained intact. Four Rust supervisor tests, 14 Python tests, native selector/recovery, lock-error and unexpected-worker-exit UI probes, Ruff, mypy and diff checks passed. I-012 remains open and partially mitigated: the launch-crash window and comprehensive isolation are unverified. Timeout and broken-pipe messages were tested at supervisor level only. See `desktop/README.md` and raw evidence. M1-R2 remains unaccepted; no real data, new downloaded tool, service or expenditure.
+
 ## Worker failure and shutdown verification — P0 open
 
 At `02b3b4f295bb87ec9b4c1bbb106f4d0e24605523`, founder manual native-folder verification remained pending; Javier asked the agent to perform the checks. Earlier normal-build native selection and two-project recovery were agent-observed automation, not founder manual acceptance. CR-046 extracts worker supervision and adds three passing Rust unit tests for timeout, exited-worker pipe and nonzero worker exit. A Windows synthetic locked-SQLite desktop probe showed an understandable `database is locked` error, UI responsiveness and preserved project fields. Separate normal and forced desktop shutdown probes observed Python direct and grandchild processes still running 12 seconds after closure while the lock was held; both had exited three seconds after lock release. This is an observed containment failure, tracked as P0 I-012, blocking use with real project data. No founder milestone acceptance, production readiness or offline guarantee. USD 0.

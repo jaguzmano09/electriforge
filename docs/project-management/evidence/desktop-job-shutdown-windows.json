@@ -1,0 +1,318 @@
+[
+  {
+    "mode": "normal",
+    "desktop_pid": 17548,
+    "desktop_exited_within_5s": true,
+    "desktop_exit_code": 0,
+    "ui_responsive_while_blocked": true,
+    "observed_children_after_1s": [
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "direct",
+        "pid": 18000,
+        "state": "alive"
+      },
+      {
+        "name": "python.exe",
+        "relation": "direct",
+        "pid": 12364,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 13884,
+        "state": "alive"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 10448,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 18300,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 4504,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 17076,
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "grandchild",
+        "pid": 14280,
+        "state": "exited"
+      }
+    ],
+    "observed_children_after_12s": [
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "direct",
+        "pid": 18000,
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "direct",
+        "pid": 12364,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 13884,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 10448,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 18300,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 4504,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 17076,
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "grandchild",
+        "pid": 14280,
+        "state": "exited"
+      }
+    ],
+    "observed_children_3s_after_lock_release": [
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "direct",
+        "pid": 18000,
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "direct",
+        "pid": 12364,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 13884,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 10448,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 18300,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 4504,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 17076,
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "grandchild",
+        "pid": 14280,
+        "state": "exited"
+      }
+    ],
+    "saved_project_intact": true
+  },
+  {
+    "mode": "forced",
+    "desktop_pid": 16176,
+    "desktop_exited_within_5s": true,
+    "desktop_exit_code": 1,
+    "ui_responsive_while_blocked": true,
+    "observed_children_after_1s": [
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "direct",
+        "pid": 15764,
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "direct",
+        "pid": 18408,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 3440,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 16308,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 600,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 18064,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 14304,
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "grandchild",
+        "pid": 7564,
+        "state": "exited"
+      }
+    ],
+    "observed_children_after_12s": [
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "direct",
+        "pid": 15764,
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "direct",
+        "pid": 18408,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 3440,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 16308,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 600,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 18064,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 14304,
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "grandchild",
+        "pid": 7564,
+        "state": "exited"
+      }
+    ],
+    "observed_children_3s_after_lock_release": [
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "direct",
+        "pid": 15764,
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "direct",
+        "pid": 18408,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 3440,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 16308,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 600,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 18064,
+        "state": "exited"
+      },
+      {
+        "name": "msedgewebview2.exe",
+        "relation": "grandchild",
+        "pid": 14304,
+        "state": "exited"
+      },
+      {
+        "name": "python.exe",
+        "relation": "grandchild",
+        "pid": 7564,
+        "state": "exited"
+      }
+    ],
+    "saved_project_intact": true
+  }
+]

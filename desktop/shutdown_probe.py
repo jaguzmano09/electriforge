@@ -70,7 +70,7 @@ def main() -> None:
             proc = subprocess.Popen(
                 [str(LOCAL / "tauri-target/release/electriforge-workspace-experiment.exe")], env=env
             )
-            handles: list[tuple[str, str, int]] = []
+            handles: list[tuple[str, str, int, int]] = []
             try:
                 for _ in range(120):
                     if proc.poll() is not None:
@@ -103,7 +103,16 @@ def main() -> None:
                 for child, relation in all_processes:
                     handle = kernel32.OpenProcess(0x00100000, False, int(str(child["ProcessId"])))
                     if handle:
-                        handles.append((str(child["Name"]), relation, handle))
+                        handles.append(
+                            (str(child["Name"]), relation, int(str(child["ProcessId"])), handle)
+                        )
+                python_processes = [
+                    (relation, pid)
+                    for name, relation, pid, _ in handles
+                    if name.lower() == "python.exe"
+                ]
+                assert any(relation == "direct" for relation, _ in python_processes)
+                assert any(relation == "grandchild" for relation, _ in python_processes)
                 browser.close()
                 if mode == "normal":
                     windows: list[int] = []
@@ -136,25 +145,26 @@ def main() -> None:
                     proc.wait(timeout=10)
                 time.sleep(1)
                 shortly = [
-                    {"name": name, "relation": relation, "state": process_state(handle)}
-                    for name, relation, handle in handles
+                    {"name": name, "relation": relation, "pid": pid, "state": process_state(handle)}
+                    for name, relation, pid, handle in handles
                 ]
                 time.sleep(11)
                 later = [
-                    {"name": name, "relation": relation, "state": process_state(handle)}
-                    for name, relation, handle in handles
+                    {"name": name, "relation": relation, "pid": pid, "state": process_state(handle)}
+                    for name, relation, pid, handle in handles
                 ]
                 database.rollback()
                 database.close()
                 time.sleep(3)
                 after_release = [
-                    {"name": name, "relation": relation, "state": process_state(handle)}
-                    for name, relation, handle in handles
+                    {"name": name, "relation": relation, "pid": pid, "state": process_state(handle)}
+                    for name, relation, pid, handle in handles
                 ]
                 intact = open_in_folder(folder)[1] == expected
                 results.append(
                     {
                         "mode": mode,
+                        "desktop_pid": proc.pid,
                         "desktop_exited_within_5s": desktop_exited,
                         "desktop_exit_code": proc.returncode,
                         "ui_responsive_while_blocked": True,
@@ -164,9 +174,15 @@ def main() -> None:
                         "saved_project_intact": intact,
                     }
                 )
+                assert desktop_exited and intact
+                assert all(
+                    item["state"] == "exited"
+                    for item in shortly
+                    if item["name"].lower() == "python.exe"
+                )
             finally:
                 database.close()
-                for _, _, handle in handles:
+                for _, _, _, handle in handles:
                     kernel32.CloseHandle(handle)
                 if proc.poll() is None:
                     proc.kill()

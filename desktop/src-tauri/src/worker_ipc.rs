@@ -1,9 +1,16 @@
-//! Direct worker supervision; this is not process-tree isolation.
+//! Worker supervision and Windows job lifetime; not a security sandbox.
 use std::io::{Read, Write};
-use std::process::Child;
+use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
-struct WorkerGuard(Child);
+#[path = "windows_job.rs"]
+mod windows_job;
+
+pub struct WorkerGuard(Child, Option<windows_job::Job>);
+
+pub fn launch(command: &mut Command) -> Result<WorkerGuard, String> {
+    windows_job::launch(command).map(|(child, job)| WorkerGuard(child, Some(job)))
+}
 
 impl Drop for WorkerGuard {
     fn drop(&mut self) {
@@ -14,8 +21,7 @@ impl Drop for WorkerGuard {
     }
 }
 
-pub fn run(child: Child, message: String, timeout: Duration) -> Result<Vec<u8>, String> {
-    let mut child = WorkerGuard(child);
+pub fn run(mut child: WorkerGuard, message: String, timeout: Duration) -> Result<Vec<u8>, String> {
     if message.len() > 65535 { return Err("Project request is too large".into()); }
     let stdout = child.0.stdout.take().ok_or("Worker stdout unavailable")?;
     let reader = std::thread::spawn(move || {
@@ -31,6 +37,8 @@ pub fn run(child: Child, message: String, timeout: Duration) -> Result<Vec<u8>, 
         std::thread::sleep(Duration::from_millis(25));
     }
     let status = child.0.wait().map_err(|e| e.to_string())?;
+    // Kill remaining descendants before waiting for inherited pipe handles to close.
+    drop(child.1.take());
     let written = writer.join().map_err(|_| "Worker input writer failed")?;
     let output = reader.join().map_err(|_| "Worker output reader failed")?.map_err(|e| e.to_string())?;
     if !status.success() { return Err("Project worker failed".into()); }
@@ -45,10 +53,12 @@ mod tests {
     use std::path::PathBuf;
     use std::process::{Command, Stdio};
 
-    fn python(code: &str) -> Child {
+    fn python(code: &str) -> WorkerGuard {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).parent().unwrap().parent().unwrap().to_path_buf();
-        Command::new(root.join(".venv/Scripts/python.exe")).args(["-I", "-c", code])
-            .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().unwrap()
+        let mut command = Command::new(root.join(".venv/Scripts/python.exe"));
+        command.args(["-I", "-c", code])
+            .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
+        launch(&mut command).unwrap()
     }
 
     #[test]
@@ -69,10 +79,26 @@ mod tests {
     }
 
     #[test]
+    fn timeout_terminates_descendant_before_later_output() {
+        let marker = std::env::temp_dir().join(format!("electriforge-descendant-{}.marker", std::process::id()));
+        let ready = std::env::temp_dir().join(format!("electriforge-descendant-{}.ready", std::process::id()));
+        assert!(!marker.exists());
+        assert!(!ready.exists());
+        let descendant = format!("import time,pathlib; pathlib.Path({:?}).write_text('ready'); time.sleep(2); pathlib.Path({:?}).write_text('late')", ready.to_string_lossy(), marker.to_string_lossy());
+        let code = format!("import subprocess,sys,time; subprocess.Popen([sys.executable, '-c', {:?}]); time.sleep(10)", descendant);
+        let error = run(python(&code), "{}".into(), Duration::from_secs(1)).unwrap_err();
+        assert_eq!(error, "Project worker timed out");
+        std::thread::sleep(Duration::from_millis(2300));
+        assert!(ready.exists(), "descendant never started");
+        assert!(!marker.exists(), "timed-out descendant wrote its sentinel");
+        std::fs::remove_file(ready).unwrap();
+    }
+
+    #[test]
     fn closed_input_pipe_is_reported() {
         let mut child = python("import os; os._exit(0)");
         let deadline = Instant::now() + Duration::from_secs(5);
-        while child.try_wait().unwrap().is_none() {
+        while child.0.try_wait().unwrap().is_none() {
             assert!(Instant::now() < deadline, "test worker did not exit");
             std::thread::sleep(Duration::from_millis(10));
         }

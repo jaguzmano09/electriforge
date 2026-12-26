@@ -54,8 +54,10 @@ async fn project_request(operation: String, project: serde_json::Value, selected
     let python = repo.join(".venv/Scripts/python.exe").canonicalize().map_err(|_| "Project Python environment unavailable")?;
     if !python.is_file() { return Err("Invalid Python executable".into()); }
     let system = std::env::var_os("SystemRoot").ok_or("SystemRoot unavailable")?;
-    let child = Command::new(python).arg("-I").arg(worker).current_dir(&repo).env_clear().env("SystemRoot", system)
-        .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().map_err(|e| e.to_string())?;
+    let mut command = Command::new(python);
+    command.arg("-I").arg(worker).current_dir(&repo).env_clear().env("SystemRoot", system)
+        .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
+    let child = worker_ipc::launch(&mut command)?;
     let message = serde_json::json!({"version":1,"operation":operation,"folder":folder.to_string_lossy(),"project":project});
     let output = worker_ipc::run(child, message.to_string(), Duration::from_secs(15))?;
     serde_json::from_slice(&output).map_err(|_| "Invalid worker response".into())
