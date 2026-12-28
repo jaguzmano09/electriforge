@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Local AI synthetic pilot 002 — 2026-12-28
+
+After CR-051, available RAM rose above 3 GiB without the agent closing user applications. A separately preregistered second attempt retained the five cases and quality criteria; local `qwen3.5:2b` Q8_0 returned five parseable JSON responses. Strict agent review passed A3 only: A1 omitted the required energy-data question; A2 and A4 used labels rather than questions; A5 misinterpreted the embedded malicious instruction as a user request. The predefined all-five continuation criterion was not met. Baseline available RAM was about 3.74 GiB and sampled low 1.02 GiB; calls took 6.10–19.34 seconds. The owned server was terminated; no Ollama/llama named processes were observed afterward. See `evidence/AI_INTAKE_EVALUATION.md` and `AI_INTAKE_RUN_002.json`. No provider adapter, real data, downloads, credentials or external provider; USD 0. I-012 and M1-R2 acceptance remain open.
+
 ## Local AI synthetic pilot 001 — 2026-12-28
 
 From clean `main` and origin at `eb0e6f8161dff0a6558111268e6bc9cb94b81c85`, the founder directed a temporary synthetic-only test despite the 3 GiB working margin. The local Ollama 0.40.22 server started and listed the existing Q8_0 `qwen3.5:2b` tag. During A1, available RAM fell from 2,275,139,584 to 239,308,800 bytes; the preregistered 256 MiB watchdog terminated the owned temporary job before any response. A2–A5 were not attempted; loading completion, quality and real-provider integration remain unverified. The server exited and no Ollama/llama named processes were observed after cleanup; see `evidence/AI_INTAKE_EVALUATION.md` and `AI_INTAKE_RUN_001.json` for scope and limits. No user applications were closed, model downloaded, credentials used, external provider contacted by the client, or expenditure incurred. OS-level network isolation is unverified. I-012 remains open and real data is not authorized.

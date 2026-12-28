@@ -14,6 +14,8 @@ CR-050 identifies an already installed local Ollama/model candidate and records 
 
 CR-051: the founder subsequently directed a single synthetic-only attempt below the conservative 3 GiB margin. During A1 the 256 MiB watchdog terminated the temporary job before a response; A2–A5 were not run. Preserve the raw evidence, distinguish this resource stop from a model-quality result, and reassess memory before a new attempt. No real provider is connected to the desktop. I-012 remains open.
 
+CR-052: a separately preregistered second attempt after available RAM rose above 3 GiB returned five parseable local-model outputs; strict review passed only A3, with A5 misinterpreting injected text. The fixed all-five quality gate was not met. Preserve both runs and do not present this candidate as accepted or integrated. See `docs/project-management/evidence/AI_INTAKE_EVALUATION.md`.
+
 **Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
 
 ## Distinguish agent roles

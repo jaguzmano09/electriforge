@@ -188,7 +188,10 @@ def main() -> None:
     process = None
     sampler = None
     try:
-        samples.append({"seconds": 0, "available_bytes": memory()})
+        baseline = memory()
+        samples.append({"seconds": 0, "available_bytes": baseline})
+        if baseline < 3 * 1024 * 1024 * 1024:
+            raise RuntimeError("Pilot 002 requires 3 GiB available physical memory at startup")
         process = subprocess.Popen(
             [str(OLLAMA), "serve"],
             env=env,
@@ -295,7 +298,8 @@ def main() -> None:
             result["server_exit_code"] = process.returncode
         kernel.CloseHandle(job)
         result["finished_utc"] = datetime.now(UTC).isoformat()
-        output = LOCAL / "ai-intake-observations.json"
+        timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        output = LOCAL / f"ai-intake-observations-{timestamp}-{os.getpid()}.json"
         output.write_text(json.dumps(result, ensure_ascii=True, indent=2), encoding="utf-8")
         print(f"Evidence saved: {output}", flush=True)
 
