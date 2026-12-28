@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Job-list investigation and desktop timeout — 2026-12-28
+
+Starting `main` and origin were clean at `de01f10ac1ab4732f57830dc96efc732cf31efdb`. CR-048 used only the existing toolchain: on Windows 10 x64 an isolated `CreateProcessW` job-list probe established membership in two nested jobs and failed on a closed job handle; the stable Rust 1.100.1 attribute API compile failed with E0658. The existing launcher was retained because a raw Win32 replacement requires reviewed pipe, handle, environment and quoting semantics. A normal Tauri UI displayed a forced synthetic worker timeout and preserved saved data; killing the worker displayed the existing worker-failure message, not a broken-pipe-specific message. Four Rust tests, 14 Python tests, Ruff, mypy and diff checks passed. I-012 remains partially mitigated and open; prior normal/forced-close and native-selector evidence is unchanged. M1-R2 acceptance, real-data suitability, comprehensive isolation and offline operation remain unverified. USD 0.
+
 ## Windows worker lifetime mitigation — 2026-12-26
 
 Starting `main` and remote `d810eb87969256548c9d6c6b656926cb14d8a5fb` were clean. CR-047 adds a Windows Job Object around the suspended Python worker. On Windows 10 x64, observed direct and grandchild Python processes exited within one second of normal and forced desktop closure during a synthetic locked SQLite operation; saved project fields remained intact. Four Rust supervisor tests, 14 Python tests, native selector/recovery, lock-error and unexpected-worker-exit UI probes, Ruff, mypy and diff checks passed. I-012 remains open and partially mitigated: the launch-crash window and comprehensive isolation are unverified. Timeout and broken-pipe messages were tested at supervisor level only. See `desktop/README.md` and raw evidence. M1-R2 remains unaccepted; no real data, new downloaded tool, service or expenditure.

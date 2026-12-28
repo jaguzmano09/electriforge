@@ -6,7 +6,7 @@ The version-1 Python request handler and line-oriented worker are experimental a
 
 `desktop/` contains a separate experimental Windows Tauri project window (CR-036). Its folder dialog and project actions still require end-to-end verification; the fixed local worker/interpreter paths and reduced environment do not establish trusted binaries, race-safe paths, network isolation or process-tree containment. Use synthetic folders only and preserve the comparison prototype.
 
-P0 issue I-012 remains open but partially mitigated: a Windows Job Object terminated observed Python direct and grandchild processes after normal and forced desktop closure while synthetic SQLite was locked. Launch-crash, nested-job and adversarial limitations remain; do not authorize real project data or claim complete isolation. See CR-046, CR-047 and `desktop/README.md`.
+P0 issue I-012 remains open but partially mitigated: a Windows Job Object terminated observed Python direct and grandchild processes after normal and forced desktop closure while synthetic SQLite was locked. CR-048 demonstrates a standalone job-list nested-job case, but the Rust stable `Command` API cannot use this attribute; the existing launcher and its launch-crash gap remain. Do not authorize real project data or claim complete isolation. See CR-046–CR-048 and `desktop/README.md`.
 
 **Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
 
