@@ -16,6 +16,8 @@ CR-051: the founder subsequently directed a single synthetic-only attempt below 
 
 CR-052: a separately preregistered second attempt after available RAM rose above 3 GiB returned five parseable local-model outputs; strict review passed only A3, with A5 misinterpreting injected text. The fixed all-five quality gate was not met. Preserve both runs and do not present this candidate as accepted or integrated. See `docs/project-management/evidence/AI_INTAKE_EVALUATION.md`.
 
+CR-053 adds asynchronous synthetic worker supervision with cancellation and bounded timeout; user actions and explicitly supplied project data remain distinct, and document ingestion and real-model activation remain unavailable. UI doubles and real supervisor cancellation are separate evidence. Future retests use the preregistered `docs/project-management/evidence/AI_INTAKE_HOLDOUT.md` and must retain the original A1–A5 results. I-012 remains open.
+
 **Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
 
 ## Distinguish agent roles

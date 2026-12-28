@@ -1,6 +1,7 @@
 //! Worker supervision and Windows job lifetime; not a security sandbox.
 use std::io::{Read, Write};
 use std::process::{Child, Command};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 #[path = "windows_job.rs"]
@@ -21,7 +22,16 @@ impl Drop for WorkerGuard {
     }
 }
 
+#[cfg(test)]
 pub fn run(mut child: WorkerGuard, message: String, timeout: Duration) -> Result<Vec<u8>, String> {
+    run_cancellable_inner(&mut child, message, timeout, &AtomicBool::new(false))
+}
+
+pub fn run_cancellable(mut child: WorkerGuard, message: String, timeout: Duration, cancelled: &AtomicBool) -> Result<Vec<u8>, String> {
+    run_cancellable_inner(&mut child, message, timeout, cancelled)
+}
+
+fn run_cancellable_inner(child: &mut WorkerGuard, message: String, timeout: Duration, cancelled: &AtomicBool) -> Result<Vec<u8>, String> {
     if message.len() > 65535 { return Err("Project request is too large".into()); }
     let stdout = child.0.stdout.take().ok_or("Worker stdout unavailable")?;
     let reader = std::thread::spawn(move || {
@@ -32,6 +42,7 @@ pub fn run(mut child: WorkerGuard, message: String, timeout: Duration) -> Result
     let writer = std::thread::spawn(move || writeln!(stdin, "{message}"));
     let deadline = Instant::now() + timeout;
     loop {
+        if cancelled.load(Ordering::Acquire) { return Err("Assistant request cancelled".into()); }
         if child.0.try_wait().map_err(|e| e.to_string())?.is_some() { break; }
         if Instant::now() >= deadline { return Err("Project worker timed out".into()); }
         std::thread::sleep(Duration::from_millis(25));
@@ -41,6 +52,7 @@ pub fn run(mut child: WorkerGuard, message: String, timeout: Duration) -> Result
     drop(child.1.take());
     let written = writer.join().map_err(|_| "Worker input writer failed")?;
     let output = reader.join().map_err(|_| "Worker output reader failed")?.map_err(|e| e.to_string())?;
+    if cancelled.load(Ordering::Acquire) { return Err("Assistant request cancelled".into()); }
     if !status.success() { return Err("Project worker failed".into()); }
     written.map_err(|_| "Project worker input pipe failed")?;
     if output.len() > 131072 { return Err("Worker response is too large".into()); }
@@ -104,6 +116,21 @@ mod tests {
         }
         let error = run(child, "x".repeat(65000), Duration::from_secs(3)).unwrap_err();
         assert_eq!(error, "Project worker input pipe failed");
+    }
+
+    #[test]
+    fn cancellation_stops_a_slow_worker() {
+        let cancelled = std::sync::Arc::new(AtomicBool::new(false));
+        let signal = cancelled.clone();
+        let setter = std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(200));
+            signal.store(true, Ordering::Release);
+        });
+        let start = Instant::now();
+        let error = run_cancellable(python("import time; time.sleep(30)"), "{}".into(), Duration::from_secs(5), &cancelled).unwrap_err();
+        setter.join().unwrap();
+        assert_eq!(error, "Assistant request cancelled");
+        assert!(start.elapsed() < Duration::from_secs(3));
     }
 
 }

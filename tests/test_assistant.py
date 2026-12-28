@@ -81,3 +81,14 @@ def test_proposal_is_read_only_and_project_isolation(tmp_path: Path) -> None:
                 "folder": str(first),
             }
         )
+    with pytest.raises(ValueError, match="Invalid assistant request"):
+        handle_request(
+            {
+                "version": 1,
+                "operation": "synthetic_propose",
+                "context": "text",
+                "document": "untrusted",
+            }
+        )
+    with pytest.raises(ValueError, match="Invalid operation"):
+        handle_request({"version": 1, "operation": "network", "folder": str(first)})

@@ -8,7 +8,8 @@
 <p>Disabled by default. This is a deterministic test fixture, not an AI model. Only the text below is sent to it; project files are not read.</p>
 <label><input type="checkbox" id="assistant-enable"> Enable synthetic demonstration for this session</label>
 <div id="assistant-controls" hidden><label>Context to send <textarea id="assistant-context" maxlength="4000"></textarea></label>
-<button id="assistant-propose">Generate synthetic proposal</button><p id="assistant-status" role="status" aria-live="polite"></p>
+<label>Timeout in seconds (1–120) <input id="assistant-timeout" type="number" min="1" max="120" value="30"></label>
+<button id="assistant-propose">Generate synthetic proposal</button><button id="assistant-cancel" disabled>Cancel request</button><p id="assistant-status" role="status" aria-live="polite"></p>
 <div id="assistant-review" hidden><h3>Proposed objective — not saved</h3><p id="assistant-objective"></p><h3>Questions about missing information</h3><ul id="assistant-missing"></ul>
 <button id="assistant-apply">Apply to form</button><button id="assistant-reject">Reject proposal</button><p>Applying changes the form only. Select Save changes to persist it.</p></div></div></section>
 </main><script src="app.js"></script></body></html>

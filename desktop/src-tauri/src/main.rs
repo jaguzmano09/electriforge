@@ -1,6 +1,7 @@
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 use tauri::{Manager, State};
 
@@ -8,6 +9,29 @@ mod worker_ipc;
 
 #[derive(Default)]
 struct Selected(Mutex<Option<PathBuf>>);
+
+#[derive(Default)]
+struct AssistantState(Mutex<Option<(u64, Arc<AtomicBool>, bool)>>);
+
+#[tauri::command]
+fn begin_assistant(id: u64, state: State<'_, AssistantState>) -> Result<(), String> {
+    let mut active = state.0.lock().map_err(|_| "Assistant state unavailable")?;
+    if active.is_some() { return Err("An assistant request is already running".into()); }
+    *active = Some((id, Arc::new(AtomicBool::new(false)), false));
+    Ok(())
+}
+
+#[tauri::command]
+fn cancel_assistant(id: u64, state: State<'_, AssistantState>) -> Result<(), String> {
+    let mut active = state.0.lock().map_err(|_| "Assistant state unavailable")?;
+    if let Some((active_id, flag, started)) = active.as_ref() {
+        if *active_id == id {
+            flag.store(true, Ordering::Release);
+            if !*started { active.take(); }
+        }
+    }
+    Ok(())
+}
 
 // Explicitly enabled test builds only; never ship this capability.
 #[cfg(feature = "desktop-test-hooks")]
@@ -48,16 +72,32 @@ async fn project_request(operation: String, project: serde_json::Value, selected
     if !["create", "open", "save", "recover"].contains(&operation.as_str()) { return Err("Unsupported operation".into()); }
     let folder = selected.0.lock().map_err(|_| "Selection lock failed")?.clone().ok_or("Select a folder first")?;
     let message = serde_json::json!({"version":1,"operation":operation,"folder":folder.to_string_lossy(),"project":project});
-    execute_worker(message)
+    execute_worker(message, Duration::from_secs(15), &AtomicBool::new(false))
 }
 
 #[tauri::command]
-async fn synthetic_proposal(context: String) -> Result<serde_json::Value, String> {
-    if context.len() > 16000 { return Err("Assistant context is too large".into()); }
-    execute_worker(serde_json::json!({"version":1,"operation":"synthetic_propose","context":context}))
+async fn synthetic_proposal(context: String, id: u64, timeout_seconds: u64, state: State<'_, AssistantState>) -> Result<serde_json::Value, String> {
+    if context.len() > 16000 { cancel_assistant(id, state)?; return Err("Assistant context is too large".into()); }
+    if !(1..=120).contains(&timeout_seconds) { cancel_assistant(id, state)?; return Err("Timeout must be between 1 and 120 seconds".into()); }
+    let flag = {
+        let mut active = state.0.lock().map_err(|_| "Assistant state unavailable")?;
+        match active.as_mut() {
+            Some((active_id, flag, started)) if *active_id == id && !*started => { *started = true; flag.clone() },
+            _ => return Err("Assistant request cancelled".into()),
+        }
+    };
+    let worker_flag = flag.clone();
+    let message = serde_json::json!({"version":1,"operation":"synthetic_propose","context":context});
+    let result = tauri::async_runtime::spawn_blocking(move || execute_worker(message, Duration::from_secs(timeout_seconds), &worker_flag))
+        .await.unwrap_or_else(|_| Err("Assistant worker failed".to_string()));
+    let mut active = state.0.lock().map_err(|_| "Assistant state unavailable")?;
+    if active.as_ref().map(|entry| entry.0) == Some(id) { active.take(); }
+    if flag.load(Ordering::Acquire) { return Err("Assistant request cancelled".into()); }
+    result
 }
 
-fn execute_worker(message: serde_json::Value) -> Result<serde_json::Value, String> {
+fn execute_worker(message: serde_json::Value, timeout: Duration, cancelled: &AtomicBool) -> Result<serde_json::Value, String> {
+    if cancelled.load(Ordering::Acquire) { return Err("Assistant request cancelled".into()); }
     let repo = PathBuf::from(env!("CARGO_MANIFEST_DIR")).parent().and_then(Path::parent).ok_or("Repository unavailable")?.to_path_buf();
     let worker = repo.join("desktop/worker.py").canonicalize().map_err(|_| "Worker unavailable")?;
     let expected = repo.join("desktop").canonicalize().map_err(|_| "Desktop folder unavailable")?;
@@ -69,15 +109,15 @@ fn execute_worker(message: serde_json::Value) -> Result<serde_json::Value, Strin
     command.arg("-I").arg(worker).current_dir(&repo).env_clear().env("SystemRoot", system)
         .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
     let child = worker_ipc::launch(&mut command)?;
-    let output = worker_ipc::run(child, message.to_string(), Duration::from_secs(15))?;
+    let output = worker_ipc::run_cancellable(child, message.to_string(), timeout, cancelled)?;
     serde_json::from_slice(&output).map_err(|_| "Invalid worker response".into())
 }
 
 fn main() {
-    let builder = tauri::Builder::default().setup(|app| { app.manage(Selected::default()); Ok(()) });
+    let builder = tauri::Builder::default().setup(|app| { app.manage(Selected::default()); app.manage(AssistantState::default()); Ok(()) });
     #[cfg(feature = "desktop-test-hooks")]
-    let builder = builder.invoke_handler(tauri::generate_handler![choose_folder, project_request, synthetic_proposal, test_select_folder]);
+    let builder = builder.invoke_handler(tauri::generate_handler![choose_folder, project_request, synthetic_proposal, begin_assistant, cancel_assistant, test_select_folder]);
     #[cfg(not(feature = "desktop-test-hooks"))]
-    let builder = builder.invoke_handler(tauri::generate_handler![choose_folder, project_request, synthetic_proposal]);
+    let builder = builder.invoke_handler(tauri::generate_handler![choose_folder, project_request, synthetic_proposal, begin_assistant, cancel_assistant]);
     builder.run(tauri::generate_context!()).expect("Desktop workspace failed");
 }
