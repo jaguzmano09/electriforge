@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Local AI synthetic pilot 001 — 2026-12-28
+
+From clean `main` and origin at `eb0e6f8161dff0a6558111268e6bc9cb94b81c85`, the founder directed a temporary synthetic-only test despite the 3 GiB working margin. The local Ollama 0.40.22 server started and listed the existing Q8_0 `qwen3.5:2b` tag. During A1, available RAM fell from 2,275,139,584 to 239,308,800 bytes; the preregistered 256 MiB watchdog terminated the owned temporary job before any response. A2–A5 were not attempted; loading completion, quality and real-provider integration remain unverified. The server exited and no Ollama/llama named processes were observed after cleanup; see `evidence/AI_INTAKE_EVALUATION.md` and `AI_INTAKE_RUN_001.json` for scope and limits. No user applications were closed, model downloaded, credentials used, external provider contacted by the client, or expenditure incurred. OS-level network isolation is unverified. I-012 remains open and real data is not authorized.
+
 ## Real-provider readiness — 2026-12-28
 
 Starting clean `main` and origin at `1cb81608324bc3e8c6fb24dda10c5e55e7362d6c`, CR-050 records read-only hardware/tool inspection, a comparison of local and representative external options, and five preregistered synthetic intake cases. The founder authorized a temporary local-only test using the already installed Ollama and model, but the measured available physical RAM was approximately 1.0–1.2 GiB, below the preregistered conservative 3 GiB startup guard. The model and server were not started; no quality, latency, provider failure or real-provider integration is claimed. Sixteen Python tests, four Rust tests, the existing synthetic Tauri proposal probe, Ruff, mypy and diff checks passed. No credential was read, no model downloaded, no external provider used and no money spent. I-012 remains open; M1-R2 remains unaccepted and real data is not authorized. See `evidence/AI_INTAKE_EVALUATION.md`.

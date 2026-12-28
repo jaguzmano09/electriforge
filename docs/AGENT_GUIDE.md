@@ -12,6 +12,8 @@ CR-049 adds an explicitly enabled deterministic synthetic intake fixture, not an
 
 CR-050 identifies an already installed local Ollama/model candidate and records founder authorization for a temporary synthetic-only test. The prerecorded evaluation and 3 GiB available-RAM startup guard are in `docs/project-management/evidence/AI_INTAKE_EVALUATION.md`; the guard did not pass during this session. Do not infer provider quality or operational readiness, transmit real data, use credentials or activate remote services from this authorization.
 
+CR-051: the founder subsequently directed a single synthetic-only attempt below the conservative 3 GiB margin. During A1 the 256 MiB watchdog terminated the temporary job before a response; A2–A5 were not run. Preserve the raw evidence, distinguish this resource stop from a model-quality result, and reassess memory before a new attempt. No real provider is connected to the desktop. I-012 remains open.
+
 **Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
 
 ## Distinguish agent roles
