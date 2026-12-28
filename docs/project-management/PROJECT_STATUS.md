@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Real-provider readiness — 2026-12-28
+
+Starting clean `main` and origin at `1cb81608324bc3e8c6fb24dda10c5e55e7362d6c`, CR-050 records read-only hardware/tool inspection, a comparison of local and representative external options, and five preregistered synthetic intake cases. The founder authorized a temporary local-only test using the already installed Ollama and model, but the measured available physical RAM was approximately 1.0–1.2 GiB, below the preregistered conservative 3 GiB startup guard. The model and server were not started; no quality, latency, provider failure or real-provider integration is claimed. Sixteen Python tests, four Rust tests, the existing synthetic Tauri proposal probe, Ruff, mypy and diff checks passed. No credential was read, no model downloaded, no external provider used and no money spent. I-012 remains open; M1-R2 remains unaccepted and real data is not authorized. See `evidence/AI_INTAKE_EVALUATION.md`.
+
 ## Supervised synthetic project intake — 2026-12-28
 
 Starting clean `main` and origin at `a9caa6e48725a4b03ea4d16bcd9e9d11922edb7e`, CR-049 adds an opt-in deterministic synthetic provider behind an application contract and a normal Tauri proposal-review interface. Only user-entered context is provided; proposals are not saved until explicit apply-to-form and separate save. Windows x64 normal desktop automation verified default-off, review, rejection, disable/cancel, no automatic persistence, explicit save, invalid input and two-project isolation; native selector/restart and SQLite lock-error regressions passed. Sixteen Python tests, four Rust tests, Ruff, mypy and diff checks passed. Invalid provider outputs/failures were tested at contract level. No model, provider service, download or expenditure; I-012 remains open, M1-R2 remains unaccepted, and real data is not authorized.

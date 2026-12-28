@@ -10,6 +10,8 @@ P0 issue I-012 remains open but partially mitigated: a Windows Job Object termin
 
 CR-049 adds an explicitly enabled deterministic synthetic intake fixture, not an AI model. It receives only user-entered context, returns an unpersisted proposal, and requires separate apply-to-form and save actions. Clear pending proposals on context/project changes; keep the browser assistant disabled and do not activate real providers without their separate review. See `desktop/README.md`.
 
+CR-050 identifies an already installed local Ollama/model candidate and records founder authorization for a temporary synthetic-only test. The prerecorded evaluation and 3 GiB available-RAM startup guard are in `docs/project-management/evidence/AI_INTAKE_EVALUATION.md`; the guard did not pass during this session. Do not infer provider quality or operational readiness, transmit real data, use credentials or activate remote services from this authorization.
+
 **Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
 
 ## Distinguish agent roles
