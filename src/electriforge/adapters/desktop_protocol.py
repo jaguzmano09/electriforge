@@ -10,6 +10,7 @@ from electriforge.adapters.project_folder import (
     recover_interrupted_creation,
     save_in_folder,
 )
+from electriforge.application.assistant import SyntheticAssistant, request_proposal
 from electriforge.domain.workspace import Project
 
 
@@ -17,6 +18,13 @@ def handle_request(request: Any) -> dict[str, object]:
     if not isinstance(request, dict) or request.get("version") != 1:
         raise ValueError("Unsupported request version.")
     operation = request.get("operation")
+    if operation == "synthetic_propose":
+        if set(request) != {"version", "operation", "context"} or not isinstance(
+            request["context"], str
+        ):
+            raise ValueError("Invalid assistant request.")
+        proposal = request_proposal(SyntheticAssistant(), request["context"])
+        return {"version": 1, "source": "synthetic", "proposal": asdict(proposal)}
     folder = request.get("folder")
     if (
         not isinstance(operation, str)

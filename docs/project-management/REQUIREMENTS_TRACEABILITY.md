@@ -28,6 +28,8 @@ CR-046 adds direct supervisor unit tests for timeout, exited-worker pipe and non
 
 CR-047 partially mitigates I-012 under DT-010/DI-009: a Windows kill-on-close job, assigned before worker execution, passed observed blocked-SQLite normal/forced-close process checks and supervisor failure tests. Launch-crash and broader isolation risks remain open; no real-data authorization follows.
 
+CR-049 advances DT-007 and DI-003/DI-009 through an opt-in, provider-independent synthetic proposal contract and explicit review/apply/save workflow. No AI provider is activated; proposal validation and project isolation are verified only to the extent recorded in `desktop/README.md` and `PROJECT_STATUS.md`.
+
 > **EF-AB-002 traceability amendment:** Current [65-decision register](../DECISIONS.md), [requirements](../REQUIREMENTS.md), [desktop baseline](../architecture/DESKTOP_BASELINE.md), [project formulation](PROJECT_FORMULATION.md), and [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) take precedence over historical M1-R1 mappings where inconsistent.
 
 | Decision family / requirements | Current work package | Required evidence |

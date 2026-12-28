@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Supervised synthetic project intake — 2026-12-28
+
+Starting clean `main` and origin at `a9caa6e48725a4b03ea4d16bcd9e9d11922edb7e`, CR-049 adds an opt-in deterministic synthetic provider behind an application contract and a normal Tauri proposal-review interface. Only user-entered context is provided; proposals are not saved until explicit apply-to-form and separate save. Windows x64 normal desktop automation verified default-off, review, rejection, disable/cancel, no automatic persistence, explicit save, invalid input and two-project isolation; native selector/restart and SQLite lock-error regressions passed. Sixteen Python tests, four Rust tests, Ruff, mypy and diff checks passed. Invalid provider outputs/failures were tested at contract level. No model, provider service, download or expenditure; I-012 remains open, M1-R2 remains unaccepted, and real data is not authorized.
+
 ## Job-list investigation and desktop timeout — 2026-12-28
 
 Starting `main` and origin were clean at `de01f10ac1ab4732f57830dc96efc732cf31efdb`. CR-048 used only the existing toolchain: on Windows 10 x64 an isolated `CreateProcessW` job-list probe established membership in two nested jobs and failed on a closed job handle; the stable Rust 1.100.1 attribute API compile failed with E0658. The existing launcher was retained because a raw Win32 replacement requires reviewed pipe, handle, environment and quoting semantics. A normal Tauri UI displayed a forced synthetic worker timeout and preserved saved data; killing the worker displayed the existing worker-failure message, not a broken-pipe-specific message. Four Rust tests, 14 Python tests, Ruff, mypy and diff checks passed. I-012 remains partially mitigated and open; prior normal/forced-close and native-selector evidence is unchanged. M1-R2 acceptance, real-data suitability, comprehensive isolation and offline operation remain unverified. USD 0.

@@ -8,6 +8,8 @@ The version-1 Python request handler and line-oriented worker are experimental a
 
 P0 issue I-012 remains open but partially mitigated: a Windows Job Object terminated observed Python direct and grandchild processes after normal and forced desktop closure while synthetic SQLite was locked. CR-048 demonstrates a standalone job-list nested-job case, but the Rust stable `Command` API cannot use this attribute; the existing launcher and its launch-crash gap remain. Do not authorize real project data or claim complete isolation. See CR-046–CR-048 and `desktop/README.md`.
 
+CR-049 adds an explicitly enabled deterministic synthetic intake fixture, not an AI model. It receives only user-entered context, returns an unpersisted proposal, and requires separate apply-to-form and save actions. Clear pending proposals on context/project changes; keep the browser assistant disabled and do not activate real providers without their separate review. See `desktop/README.md`.
+
 **Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
 
 ## Distinguish agent roles

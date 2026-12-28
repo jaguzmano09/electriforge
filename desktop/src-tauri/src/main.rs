@@ -47,6 +47,17 @@ async fn choose_folder(selected: State<'_, Selected>) -> Result<Option<String>, 
 async fn project_request(operation: String, project: serde_json::Value, selected: State<'_, Selected>) -> Result<serde_json::Value, String> {
     if !["create", "open", "save", "recover"].contains(&operation.as_str()) { return Err("Unsupported operation".into()); }
     let folder = selected.0.lock().map_err(|_| "Selection lock failed")?.clone().ok_or("Select a folder first")?;
+    let message = serde_json::json!({"version":1,"operation":operation,"folder":folder.to_string_lossy(),"project":project});
+    execute_worker(message)
+}
+
+#[tauri::command]
+async fn synthetic_proposal(context: String) -> Result<serde_json::Value, String> {
+    if context.len() > 16000 { return Err("Assistant context is too large".into()); }
+    execute_worker(serde_json::json!({"version":1,"operation":"synthetic_propose","context":context}))
+}
+
+fn execute_worker(message: serde_json::Value) -> Result<serde_json::Value, String> {
     let repo = PathBuf::from(env!("CARGO_MANIFEST_DIR")).parent().and_then(Path::parent).ok_or("Repository unavailable")?.to_path_buf();
     let worker = repo.join("desktop/worker.py").canonicalize().map_err(|_| "Worker unavailable")?;
     let expected = repo.join("desktop").canonicalize().map_err(|_| "Desktop folder unavailable")?;
@@ -58,7 +69,6 @@ async fn project_request(operation: String, project: serde_json::Value, selected
     command.arg("-I").arg(worker).current_dir(&repo).env_clear().env("SystemRoot", system)
         .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
     let child = worker_ipc::launch(&mut command)?;
-    let message = serde_json::json!({"version":1,"operation":operation,"folder":folder.to_string_lossy(),"project":project});
     let output = worker_ipc::run(child, message.to_string(), Duration::from_secs(15))?;
     serde_json::from_slice(&output).map_err(|_| "Invalid worker response".into())
 }
@@ -66,8 +76,8 @@ async fn project_request(operation: String, project: serde_json::Value, selected
 fn main() {
     let builder = tauri::Builder::default().setup(|app| { app.manage(Selected::default()); Ok(()) });
     #[cfg(feature = "desktop-test-hooks")]
-    let builder = builder.invoke_handler(tauri::generate_handler![choose_folder, project_request, test_select_folder]);
+    let builder = builder.invoke_handler(tauri::generate_handler![choose_folder, project_request, synthetic_proposal, test_select_folder]);
     #[cfg(not(feature = "desktop-test-hooks"))]
-    let builder = builder.invoke_handler(tauri::generate_handler![choose_folder, project_request]);
+    let builder = builder.invoke_handler(tauri::generate_handler![choose_folder, project_request, synthetic_proposal]);
     builder.run(tauri::generate_context!()).expect("Desktop workspace failed");
 }
