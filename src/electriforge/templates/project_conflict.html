@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Review project conflict{% endblock %}
+{% block content %}
+<h1>El proyecto cambió</h1><p>Compara tu borrador con la versión guardada. Nada se ha sobrescrito. Si decides guardar el borrador, revisa primero los cambios; se volverá a comprobar la revisión.</p>
+<h2>Versión guardada (revisión {{ saved.revision }})</h2>
+<dl><dt>Nombre</dt><dd>{{ saved.title }}</dd><dt>Objetivo</dt><dd>{{ saved.objective }}</dd><dt>Alcance</dt><dd>{{ saved.scope }}</dd><dt>Exclusiones</dt><dd>{{ saved.exclusions }}</dd></dl>
+<h2>Tu borrador</h2><form action="{{ url_for('update_project', project_id=project_id) }}" method="post" class="form-stack">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="revision" value="{{ saved.revision }}">
+<label for="title">Nombre</label><input id="title" name="title" value="{{ draft.title }}" required>
+<label for="objective">Objetivo</label><textarea id="objective" name="objective">{{ draft.objective }}</textarea>
+<label for="scope">Alcance</label><textarea id="scope" name="scope">{{ draft.scope }}</textarea>
+<label for="exclusions">Exclusiones</label><textarea id="exclusions" name="exclusions">{{ draft.exclusions }}</textarea>
+<button type="submit">Guardar borrador revisado</button></form><a href="{{ url_for('project_detail', project_id=project_id) }}">Descartar borrador y ver proyecto</a>
+{% endblock %}

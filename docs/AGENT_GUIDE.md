@@ -22,6 +22,8 @@ CR-054 adds desktop activities, assumptions and pending-information lines in a s
 
 CR-055 supersedes CR-054's unversioned-worker limitation: worker, browser definition updates, project service and folder helper now require revision-aware writes. The desktop can explicitly preview browser-only workspaces read only, retaining duplicates and conflicts without automatic migration. Requirements, decisions and risks are stored separately with user-entered status/description. Historical browser and desktop records remain distinct; use the backup and recovery guidance in `desktop/README.md`. I-012 and request-start recovery remain open; see `docs/project-management/evidence/M1_R2_COMPATIBILITY_001.md`.
 
+CR-056 mitigates the abandoned unstarted assistant slot using a five-second expiry checked on the next request; it does not resolve I-012. Browser revision conflicts now show a transient draft against saved fields, and a synthetic-only closed-project backup/restore CLI verifies SQLite and attachment integrity without overwriting destinations. No power-loss, concurrent-writer or real-data guarantee follows. See `docs/project-management/evidence/M1_R2_RECOVERY_001.md`.
+
 **Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
 
 ## Distinguish agent roles

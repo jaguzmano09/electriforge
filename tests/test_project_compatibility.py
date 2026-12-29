@@ -109,10 +109,14 @@ def test_legacy_visibility_backup_and_browser_conflicts(tmp_path: Path) -> None:
         )
     rejected = client.post(
         f"/projects/{project_id}/update",
-        data={"csrf_token": csrf, "revision": "1", **project},
+        data={"csrf_token": csrf, "revision": "1", **project, "objective": "Draft <untrusted>"},
         follow_redirects=True,
     )
+    assert rejected.status_code == 409
     assert "proyecto cambió" in rejected.text
+    assert 'name="objective">Draft &lt;untrusted&gt;</textarea>' in rejected.text
+    assert "<dd>Initial</dd>" in rejected.text
+    assert "Versión guardada" in rejected.text
     assert (
         handle_request({"version": 1, "operation": "open", "folder": str(folder)})["project"]
         == project

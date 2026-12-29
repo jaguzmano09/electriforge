@@ -132,7 +132,7 @@ def create_app(data_dir: Path | None = None, testing: bool = False) -> Flask:
             abort(404)
 
     @app.post("/projects/<project_id>/update")
-    def update_project(project_id: str) -> Response:
+    def update_project(project_id: str) -> Response | tuple[str, int]:
         record = Project(
             request.form.get("title", "").strip(),
             request.form.get("objective", "").strip(),
@@ -142,8 +142,15 @@ def create_app(data_dir: Path | None = None, testing: bool = False) -> Flask:
         try:
             revision = int(request.form.get("revision", ""))
             if not store.update_project_if_revision(project_id, record, revision):
-                flash("El proyecto cambió; actualiza la página y revisa antes de guardar.", "error")
-                return redirect(url_for("project_detail", project_id=project_id))
+                with store.connect() as db:
+                    saved = db.execute(
+                        "SELECT * FROM projects WHERE id=?", (project_id,)
+                    ).fetchone()
+                if saved is None:
+                    abort(404)
+                return render_template(
+                    "project_conflict.html", project_id=project_id, saved=saved, draft=record
+                ), 409
         except ValueError:
             flash("Revisión inválida o datos incorrectos; actualiza la página y revisa.", "error")
             return redirect(url_for("project_detail", project_id=project_id))

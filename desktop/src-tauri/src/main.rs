@@ -2,7 +2,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::{Arc, Mutex};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use tauri::{Manager, State};
 
 mod worker_ipc;
@@ -11,20 +11,27 @@ mod worker_ipc;
 struct Selected(Mutex<Option<PathBuf>>);
 
 #[derive(Default)]
-struct AssistantState(Mutex<Option<(u64, Arc<AtomicBool>, bool)>>);
+struct AssistantState(Mutex<Option<(u64, Arc<AtomicBool>, bool, Instant)>>);
+
+fn expire_unstarted(active: &mut Option<(u64, Arc<AtomicBool>, bool, Instant)>) {
+    if active.as_ref().is_some_and(|entry| !entry.2 && entry.3.elapsed() >= Duration::from_secs(5)) {
+        if let Some((_, flag, _, _)) = active.take() { flag.store(true, Ordering::Release); }
+    }
+}
 
 #[tauri::command]
 fn begin_assistant(id: u64, state: State<'_, AssistantState>) -> Result<(), String> {
     let mut active = state.0.lock().map_err(|_| "Assistant state unavailable")?;
+    expire_unstarted(&mut active);
     if active.is_some() { return Err("An assistant request is already running".into()); }
-    *active = Some((id, Arc::new(AtomicBool::new(false)), false));
+    *active = Some((id, Arc::new(AtomicBool::new(false)), false, Instant::now()));
     Ok(())
 }
 
 #[tauri::command]
 fn cancel_assistant(id: u64, state: State<'_, AssistantState>) -> Result<(), String> {
     let mut active = state.0.lock().map_err(|_| "Assistant state unavailable")?;
-    if let Some((active_id, flag, started)) = active.as_ref() {
+    if let Some((active_id, flag, started, _)) = active.as_ref() {
         if *active_id == id {
             flag.store(true, Ordering::Release);
             if !*started { active.take(); }
@@ -89,8 +96,9 @@ async fn synthetic_proposal(context: String, id: u64, timeout_seconds: u64, proj
     if !(1..=120).contains(&timeout_seconds) { cancel_assistant(id, state)?; return Err("Timeout must be between 1 and 120 seconds".into()); }
     let flag = {
         let mut active = state.0.lock().map_err(|_| "Assistant state unavailable")?;
+        expire_unstarted(&mut active);
         match active.as_mut() {
-            Some((active_id, flag, started)) if *active_id == id && !*started => { *started = true; flag.clone() },
+            Some((active_id, flag, started, _)) if *active_id == id && !*started => { *started = true; flag.clone() },
             _ => return Err("Assistant request cancelled".into()),
         }
     };
@@ -136,4 +144,23 @@ fn main() {
     #[cfg(not(feature = "desktop-test-hooks"))]
     let builder = builder.invoke_handler(tauri::generate_handler![choose_folder, project_request, synthetic_proposal, begin_assistant, cancel_assistant]);
     builder.run(tauri::generate_context!()).expect("Desktop workspace failed");
+}
+
+#[cfg(test)]
+mod slot_tests {
+    use super::*;
+
+    #[test]
+    fn only_expired_unstarted_slots_are_released() {
+        let flag = Arc::new(AtomicBool::new(false));
+        let mut slot = Some((42, flag.clone(), false, Instant::now() - Duration::from_secs(6)));
+        expire_unstarted(&mut slot);
+        assert!(slot.is_none());
+        assert!(flag.load(Ordering::Acquire));
+        let mut running = Some((43, Arc::new(AtomicBool::new(false)), true, Instant::now() - Duration::from_secs(6)));
+        expire_unstarted(&mut running);
+        assert!(running.is_some());
+        let restarted = AssistantState::default();
+        assert!(restarted.0.lock().unwrap().is_none());
+    }
 }
