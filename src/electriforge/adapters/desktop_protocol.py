@@ -116,14 +116,17 @@ def handle_request(request: Any) -> dict[str, object]:
                 raise ValueError("Project revision required; reopen before saving.")
             records = request.get("management")
             register = request.get("register")
-            if records is None and register is None:
+            wbs = request.get("wbs")
+            if records is None and register is None and wbs is None:
                 if not WorkspaceStore(path).update_project_if_revision(
                     project_id, project, revision
                 ):
                     raise ValueError("Project changed; reopen and review before saving.")
             else:
-                if not isinstance(records, dict) or (
-                    register is not None and not isinstance(register, dict)
+                if (
+                    not isinstance(records, dict)
+                    or (register is not None and not isinstance(register, dict))
+                    or (wbs is not None and not isinstance(wbs, dict))
                 ):
                     raise ValueError("Invalid management records or register.")
                 WorkspaceStore(path).save_desktop_snapshot(
@@ -132,6 +135,7 @@ def handle_request(request: Any) -> dict[str, object]:
                     cast(dict[str, list[str]], records),
                     revision,
                     cast(dict[str, list[dict[str, str]]] | None, register),
+                    cast(dict[str, object] | None, wbs),
                 )
     elif operation == "recover":
         project_id, project = recover_interrupted_creation(path)

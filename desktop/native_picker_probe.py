@@ -199,9 +199,19 @@ def main() -> None:
                         page.locator("#requirements").fill(f"open | Requirement {index}")
                         page.locator("#decisions").fill(f"in_progress | Decision {index}")
                         page.locator("#risks").fill(f"closed | Risk {index}")
+                        page.locator("#wbs-packages").fill(
+                            f"1 | | Project {index}\n1.1 | 1 | Deliverable {index}"
+                        )
+                        page.locator("#wbs-links").fill(f"Edited activity {index} | 1.1")
                         page.locator("#save").click()
                         expect(page.locator("#status")).to_have_text(
                             "Project save completed.", timeout=20000
+                        )
+                        page.locator("#wbs-packages").fill("1 | 1.1 | Root\n1.1 | 1 | Child")
+                        page.locator("#save").click()
+                        expect(page.locator("#status")).to_contain_text("cycle", timeout=20000)
+                        page.locator("#wbs-packages").fill(
+                            f"1 | | Project {index}\n1.1 | 1 | Deliverable {index}"
                         )
                         page.locator("#risks").fill("invalid_status | Unsafe")
                         page.locator("#save").click()
@@ -224,8 +234,16 @@ def main() -> None:
                             "requirements": f"open | Requirement {index}",
                             "decisions": f"in_progress | Decision {index}",
                             "risks": f"closed | Risk {index}",
+                            "wbs-packages": f"1 |  | Project {index}\n1.1 | 1 | Deliverable {index}",
+                            "wbs-links": f"Edited activity {index} | 1.1",
                         }.items():
                             expect(page.locator(f"#{field}")).to_have_value(value)
+                        expect(page.locator("#wbs-view")).to_contain_text(
+                            f"1.1: Deliverable {index}"
+                        )
+                        expect(page.locator("#wbs-view")).to_contain_text(
+                            f"Activity: Edited activity {index}"
+                        )
                 if run == 1:
                     select_native(page, proc.pid, browser_folder)
                     page.locator("#inspect-browser").click()

@@ -38,6 +38,8 @@ CR-055 advances DT-005/DT-006, DI-005 and DI-009 with read-only historical brows
 
 CR-056 advances DT-005/DT-010 and DI-005/DI-009 with transient browser conflict review, synthetic closed-project backup/restore verification and abandoned unstarted-request expiry. See `evidence/M1_R2_RECOVERY_001.md`; power-loss durability, complete isolation and real-data readiness remain unverified.
 
+CR-057 advances DT-005/DT-006 and DI-005 with a bounded project-local WBS hierarchy, activity links and optimistic revision checks. It does not implement a complete WBS dictionary, schedule, resource or budget system. See `evidence/M1_R2_WBS_001.md`.
+
 > **EF-AB-002 traceability amendment:** Current [65-decision register](../DECISIONS.md), [requirements](../REQUIREMENTS.md), [desktop baseline](../architecture/DESKTOP_BASELINE.md), [project formulation](PROJECT_FORMULATION.md), and [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) take precedence over historical M1-R1 mappings where inconsistent.
 
 | Decision family / requirements | Current work package | Required evidence |

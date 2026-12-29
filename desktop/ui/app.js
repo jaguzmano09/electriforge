@@ -32,12 +32,13 @@ document.getElementById("assistant-enable").addEventListener("change", (event) =
   if (!event.target.checked) document.getElementById("assistant-context").value = "";
   assistantStatus.textContent = "";
 });
-for (const name of [...names, ...managementNames, ...registerNames, "assistant-context", "assistant-timeout"]) {
+for (const name of [...names, ...managementNames, ...registerNames, "wbs-packages", "wbs-links", "assistant-context", "assistant-timeout"]) {
   document.getElementById(name).addEventListener("input", clearProposal);
 }
 document.getElementById("choose").addEventListener("click", async () => {
   projectReady = false; projectId = null; projectRevision = null; folderGeneration++; clearProposal(); document.getElementById("assistant-context").value = ""; assistantStatus.textContent = "";
-  for (const name of [...managementNames, ...registerNames]) { document.getElementById(name).value = ""; document.getElementById(name).disabled = true; }
+  for (const name of [...managementNames, ...registerNames, "wbs-packages", "wbs-links"]) { document.getElementById(name).value = ""; document.getElementById(name).disabled = true; }
+  document.getElementById("wbs-view").textContent = "No packages.";
   document.getElementById("legacy-records").textContent = "Open a project to review historical activities and inputs.";
   try { const folder = await invoke("choose_folder"); document.getElementById("folder").textContent = folder || "No folder selected."; for (const name of names) document.getElementById(name).value = ""; status.textContent = ""; }
   catch (error) { status.textContent = String(error); }
@@ -61,14 +62,23 @@ for (const operation of ["create", "open", "save", "recover"]) {
     const project = Object.fromEntries(names.map(name => [name, document.getElementById(name).value]));
     const management = Object.fromEntries(managementNames.map(name => [name, document.getElementById(name).value.split(/\r?\n/).map(item => item.trim()).filter(Boolean)]));
     const register = Object.fromEntries(registerNames.map(name => [name, document.getElementById(name).value.split(/\r?\n/).map(item => item.trim()).filter(Boolean).map(item => { const split = item.indexOf("|"); return {status: split < 0 ? "" : item.slice(0, split).trim(), description: split < 0 ? item : item.slice(split + 1).trim()}; })]));
+    const lines = name => document.getElementById(name).value.split(/\r?\n/).map(item => item.trim()).filter(Boolean);
+    const wbs = {packages: lines("wbs-packages").map(line => { const parts = line.split("|"); return {code: (parts[0] || "").trim(), parent: (parts[1] || "").trim(), title: parts.length === 3 ? parts[2].trim() : ""}; }), links: lines("wbs-links").map(line => { const parts = line.split("|"); return {activity: (parts[0] || "").trim(), package: parts.length === 2 ? parts[1].trim() : ""}; })};
     status.textContent = "Working...";
     try {
-      const result = await invoke("project_request", {operation, project, management, register, expectedRevision: projectRevision, expectedProjectId: projectId});
+      const result = await invoke("project_request", {operation, project, management, register, wbs, expectedRevision: projectRevision, expectedProjectId: projectId});
       if (currentFolder !== folderGeneration) return;
       if (!result.ok) { status.textContent = result.error; return; }
       for (const name of names) document.getElementById(name).value = result.result.project[name];
       for (const name of managementNames) { document.getElementById(name).value = result.result.management[name].join("\n"); document.getElementById(name).disabled = false; }
       for (const name of registerNames) { document.getElementById(name).value = result.result.register[name].map(item => `${item.status} | ${item.description}`).join("\n"); document.getElementById(name).disabled = false; }
+      const structure = result.result.wbs;
+      document.getElementById("wbs-packages").value = structure.packages.map(item => `${item.code} | ${item.parent} | ${item.title}`).join("\n");
+      document.getElementById("wbs-links").value = structure.links.map(item => `${item.activity} | ${item.package}`).join("\n");
+      document.getElementById("wbs-packages").disabled = false; document.getElementById("wbs-links").disabled = false;
+      const tree = []; const seen = new Set();
+      function visit(parent, depth) { if (depth > 100) return; for (const item of structure.packages.filter(entry => entry.parent === parent && !seen.has(entry.code))) { seen.add(item.code); tree.push(`${"  ".repeat(depth)}${item.code}: ${item.title}`); for (const link of structure.links.filter(entry => entry.package === item.code)) tree.push(`${"  ".repeat(depth + 1)}Activity: ${link.activity}`); visit(item.code, depth + 1); } }
+      visit("", 0); document.getElementById("wbs-view").textContent = tree.join("\n") || "No packages.";
       document.getElementById("legacy-records").textContent = JSON.stringify(result.result.legacy, null, 2);
       projectId = result.result.project_id; projectRevision = result.result.revision;
       projectReady = true;

@@ -18,7 +18,7 @@ const cancelled = [];
 let folder = "synthetic-one";
 const invoke = async (command, args) => {
   if (command === "choose_folder") return folder;
-  if (command === "project_request") return {ok: true, result: {project: args.project, project_id: folder, revision: 1, management: {activities: [], assumptions: [], pending: []}, register: {requirements: [], decisions: [], risks: []}, legacy: {activities: [], inputs: [], attachments: []}}};
+  if (command === "project_request") return {ok: true, result: {project: args.project, project_id: folder, revision: 1, management: {activities: [], assumptions: [], pending: []}, register: {requirements: [], decisions: [], risks: []}, wbs: {packages: [], links: []}, legacy: {activities: [], inputs: [], attachments: []}}};
   if (command === "begin_assistant") return;
   if (command === "cancel_assistant") { cancelled.push(args.id); return; }
   if (command === "synthetic_proposal") return new Promise((resolve, reject) => waits.push({resolve, reject, args}));

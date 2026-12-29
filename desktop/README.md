@@ -1,5 +1,11 @@
 # Experimental Tauri project window
 
+## Experimental work breakdown structure (CR-057)
+
+For a synthetic folder project, create or open it, enter desktop activities, and add packages using one `code | parent code | title` per line (blank parent for a root). Link a uniquely named desktop activity using `activity | package code`. Save commits the hierarchy, links and other project fields together under the current project revision. The saved hierarchy appears below the editor. A missing parent, cycle, duplicate code or ambiguous/missing linked activity is rejected. If an activity is renamed or duplicated, update or remove its link in the same save. Historical browser activities are separate and are not linked automatically.
+
+This is a bounded hierarchy rather than the WBS dictionary, schedule, budget or reporting capabilities. See [methods and limitations](../docs/project-management/evidence/M1_R2_WBS_001.md). I-012, backup limitations and the real-data restriction remain open.
+
 ## Synthetic backup and request recovery (CR-056)
 
 For a closed synthetic project, use `uv run --locked python -m electriforge.adapters.project_backup backup PROJECT_FOLDER NEW_BACKUP.zip` and restore to a new folder with the same command using `restore NEW_BACKUP.zip NEW_RESTORE_FOLDER`. Never run while writers are active. See [methods, checks and limitations](../docs/project-management/evidence/M1_R2_RECOVERY_001.md). This is not verified for real projects or power loss.

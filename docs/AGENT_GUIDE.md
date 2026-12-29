@@ -24,6 +24,8 @@ CR-055 supersedes CR-054's unversioned-worker limitation: worker, browser defini
 
 CR-056 mitigates the abandoned unstarted assistant slot using a five-second expiry checked on the next request; it does not resolve I-012. Browser revision conflicts now show a transient draft against saved fields, and a synthetic-only closed-project backup/restore CLI verifies SQLite and attachment integrity without overwriting destinations. No power-loss, concurrent-writer or real-data guarantee follows. See `docs/project-management/evidence/M1_R2_RECOVERY_001.md`.
 
+CR-057 adds a project-local, revision-checked WBS document with package codes, parent references and links to uniquely named desktop activities. Existing browser activities remain separate. Renaming or duplicating a linked activity without updating its link is rejected, including for older clients. This is not an immutable history or complete WBS dictionary; see `docs/project-management/evidence/M1_R2_WBS_001.md`. I-012 and backup/real-data limitations remain open.
+
 **Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
 
 ## Distinguish agent roles

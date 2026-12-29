@@ -1,10 +1,12 @@
 """SQLite persistence and project-scoped local artifact storage."""
 
 import hashlib
+import json
 import sqlite3
 from pathlib import Path
 from uuid import uuid4
 
+from electriforge.domain.wbs import validate_wbs
 from electriforge.domain.workspace import Project
 
 
@@ -104,6 +106,10 @@ class WorkspaceStore:
                     position INTEGER NOT NULL, status TEXT NOT NULL CHECK(status IN ('open','in_progress','closed')),
                     description TEXT NOT NULL, PRIMARY KEY(project_id, kind, position)
                 );
+                CREATE TABLE IF NOT EXISTS desktop_wbs (
+                    project_id TEXT PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
+                    document TEXT NOT NULL
+                );
                 """
             )
 
@@ -136,6 +142,9 @@ class WorkspaceStore:
                 "SELECT id,filename,size,sha256,created_at FROM attachments WHERE project_id=? ORDER BY created_at,id",
                 (project_id,),
             ).fetchall()
+            wbs_row = db.execute(
+                "SELECT document FROM desktop_wbs WHERE project_id=?", (project_id,)
+            ).fetchone()
         management: dict[str, list[str]] = {"activities": [], "assumptions": [], "pending": []}
         for item in items:
             management[item["kind"]].append(item["content"])
@@ -153,6 +162,7 @@ class WorkspaceStore:
             "revision": row["revision"],
             "management": management,
             "register": register,
+            "wbs": json.loads(wbs_row["document"]) if wbs_row else {"packages": [], "links": []},
             "legacy": {
                 "activities": [dict(item) for item in activities],
                 "inputs": [dict(item) for item in inputs],
@@ -167,6 +177,7 @@ class WorkspaceStore:
         management: dict[str, list[str]],
         revision: int,
         register: dict[str, list[dict[str, str]]] | None = None,
+        wbs: dict[str, object] | None = None,
     ) -> None:
         project.validate()
         if type(revision) is not int or revision < 1:
@@ -217,7 +228,15 @@ class WorkspaceStore:
                         raise ValueError(
                             "Invalid project register entry; use a valid status and description."
                         )
+        if wbs is not None:
+            validate_wbs(wbs, management["activities"])
         with self.connect() as db:
+            if wbs is None:
+                existing = db.execute(
+                    "SELECT document FROM desktop_wbs WHERE project_id=?", (project_id,)
+                ).fetchone()
+                if existing:
+                    validate_wbs(json.loads(existing["document"]), management["activities"])
             changed = db.execute(
                 "UPDATE projects SET title=?,objective=?,scope=?,exclusions=?,revision=revision+1,"
                 "updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND revision=?",
@@ -248,6 +267,11 @@ class WorkspaceStore:
                             for index, item in enumerate(register_entries)
                         ),
                     )
+            if wbs is not None:
+                db.execute(
+                    "INSERT INTO desktop_wbs(project_id,document) VALUES(?,?) ON CONFLICT(project_id) DO UPDATE SET document=excluded.document",
+                    (project_id, json.dumps(wbs)),
+                )
 
     def project_dir(self, project_id: str) -> Path:
         return self.files_root / project_id

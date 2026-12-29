@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Experimental desktop WBS — 2026-12-29
+
+From clean `main` and origin at `96f28ca3b53581c277b02b6d0765e11aa81bc0fe`, CR-057 adds a bounded project-local package hierarchy and links to uniquely named desktop activities, saved under the existing revision transaction. Windows x64 normal Tauri automation verified two-project creation, cycle rejection, normal close/restart and independent WBS recovery; assistant and historical browser-preview regressions passed. Twenty-four Python tests, six Rust tests, Node UI doubles, Ruff, mypy and diff checks passed. Text-based links require coordinated edits when activities change; the browser's historical activities remain separate. I-012, backup limitations, real-data restrictions and M1-R2 acceptance remain open; USD 0. See `evidence/M1_R2_WBS_001.md`.
+
 ## Synthetic integrity and recovery — 2026-12-29
 
 From clean `main` and origin at `d35915dcafd6e96371ddfe3e402e6746da5dd085`, CR-056 adds browser conflict comparison retaining the submitted draft, synthetic-only non-overwriting backup/restore with database and attachment checks, and five-second abandoned unstarted assistant registration expiry. On Windows x64, 23 pytest tests, six Rust tests, Node UI doubles, the normal Tauri assistant and slot-recovery probes, Ruff, mypy and diff checks passed. The first restore test exposed an open-SQLite-handle Windows rename failure; it was corrected and rerun. The slot probe simulates abandonment rather than destroying a webview. Backups require closed writers and are not verified for power loss, concurrent changes or real data. Historical browser preview is unchanged; I-012 remains open and M1-R2 unaccepted. USD 0. See `evidence/M1_R2_RECOVERY_001.md`.
