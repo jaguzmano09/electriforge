@@ -2,7 +2,10 @@
 const invoke = window.__TAURI__.core.invoke;
 const status = document.getElementById("status");
 const names = ["title", "objective", "scope", "exclusions"];
+const managementNames = ["activities", "assumptions", "pending"];
 let projectReady = false;
+let projectId = null;
+let projectRevision = null;
 let generation = 0;
 let folderGeneration = 0;
 let pending = null;
@@ -28,11 +31,12 @@ document.getElementById("assistant-enable").addEventListener("change", (event) =
   if (!event.target.checked) document.getElementById("assistant-context").value = "";
   assistantStatus.textContent = "";
 });
-for (const name of [...names, "assistant-context", "assistant-timeout"]) {
+for (const name of [...names, ...managementNames, "assistant-context", "assistant-timeout"]) {
   document.getElementById(name).addEventListener("input", clearProposal);
 }
 document.getElementById("choose").addEventListener("click", async () => {
-  projectReady = false; folderGeneration++; clearProposal(); document.getElementById("assistant-context").value = ""; assistantStatus.textContent = "";
+  projectReady = false; projectId = null; projectRevision = null; folderGeneration++; clearProposal(); document.getElementById("assistant-context").value = ""; assistantStatus.textContent = "";
+  for (const name of managementNames) { document.getElementById(name).value = ""; document.getElementById(name).disabled = true; }
   try { const folder = await invoke("choose_folder"); document.getElementById("folder").textContent = folder || "No folder selected."; for (const name of names) document.getElementById(name).value = ""; status.textContent = ""; }
   catch (error) { status.textContent = String(error); }
 });
@@ -42,12 +46,15 @@ for (const operation of ["create", "open", "save", "recover"]) {
     const currentFolder = folderGeneration;
     if (operation !== "save") projectReady = false;
     const project = Object.fromEntries(names.map(name => [name, document.getElementById(name).value]));
+    const management = Object.fromEntries(managementNames.map(name => [name, document.getElementById(name).value.split(/\r?\n/).map(item => item.trim()).filter(Boolean)]));
     status.textContent = "Working...";
     try {
-      const result = await invoke("project_request", {operation, project});
+      const result = await invoke("project_request", {operation, project, management, expectedRevision: projectRevision, expectedProjectId: projectId});
       if (currentFolder !== folderGeneration) return;
       if (!result.ok) { status.textContent = result.error; return; }
       for (const name of names) document.getElementById(name).value = result.result.project[name];
+      for (const name of managementNames) { document.getElementById(name).value = result.result.management[name].join("\n"); document.getElementById(name).disabled = false; }
+      projectId = result.result.project_id; projectRevision = result.result.revision;
       projectReady = true;
       status.textContent = "Project " + operation + " completed.";
     } catch (error) { if (currentFolder === folderGeneration) status.textContent = String(error); }
@@ -69,19 +76,19 @@ document.getElementById("assistant-propose").addEventListener("click", async () 
   try {
     await invoke("begin_assistant", {id});
     if (current !== generation || activeAssistant !== id) { await invoke("cancel_assistant", {id}); return; }
-    const result = await invoke("synthetic_proposal", {context, id, timeoutSeconds});
+    const result = await invoke("synthetic_proposal", {context, id, timeoutSeconds, projectId, revision: projectRevision});
     if (current !== generation || !document.getElementById("assistant-enable").checked) return;
     if (!result.ok) throw new Error(result.error);
     const response = result.result;
     const proposal = response.proposal;
-    if (response.version !== 1 || response.source !== "synthetic" || !proposal ||
+    if (response.version !== 1 || response.source !== "synthetic" || response.project_id !== projectId || response.revision !== projectRevision || !proposal ||
         typeof proposal.objective !== "string" || !proposal.objective.trim() || proposal.objective.length > 5000 ||
         !Array.isArray(proposal.missing_inputs) || proposal.missing_inputs.length > 20 ||
         proposal.missing_inputs.some(item => typeof item !== "string" || !item.trim() || item.length > 500)) {
       throw new Error("Invalid synthetic proposal response.");
     }
-    pending = proposal.objective;
-    document.getElementById("assistant-objective").textContent = pending;
+    pending = {objective: proposal.objective, projectId, revision: projectRevision};
+    document.getElementById("assistant-objective").textContent = pending.objective;
     const list = document.getElementById("assistant-missing");
     for (const item of proposal.missing_inputs) { const li = document.createElement("li"); li.textContent = item; list.appendChild(li); }
     document.getElementById("assistant-review").hidden = false;
@@ -89,7 +96,7 @@ document.getElementById("assistant-propose").addEventListener("click", async () 
   } catch (error) {
     if (current === generation) {
       const message = String(error);
-      assistantStatus.textContent = message.includes("timed out") ? "Assistant request timed out; nothing was saved." : "Unable to generate a valid synthetic proposal.";
+      assistantStatus.textContent = message.includes("timed out") ? "Assistant request timed out; nothing was saved." : message.includes("Project changed") ? "Project changed; reopen it and request a new proposal." : "Unable to generate a valid synthetic proposal.";
     }
   } finally {
     if (activeAssistant === id) { activeAssistant = null; document.getElementById("assistant-cancel").disabled = true; }
@@ -98,11 +105,19 @@ document.getElementById("assistant-propose").addEventListener("click", async () 
 document.getElementById("assistant-cancel").addEventListener("click", () => {
   clearProposal(); assistantStatus.textContent = "Assistant request cancelled; nothing was saved.";
 });
-document.getElementById("assistant-apply").addEventListener("click", () => {
+document.getElementById("assistant-apply").addEventListener("click", async () => {
   if (pending === null || !projectReady) return;
-  document.getElementById("objective").value = pending;
-  clearProposal();
-  assistantStatus.textContent = "Proposal applied to form only; save to persist.";
+  const proposal = pending; const current = generation;
+  try {
+    const result = await invoke("project_request", {operation: "check_revision", project: {}});
+    if (current !== generation || pending !== proposal) return;
+    if (!result.ok || result.result.project_id !== proposal.projectId || result.result.revision !== proposal.revision) {
+      clearProposal(); assistantStatus.textContent = "Project changed; reopen it and request a new proposal."; return;
+    }
+    document.getElementById("objective").value = proposal.objective;
+    clearProposal();
+    assistantStatus.textContent = "Proposal applied to form only; save to persist.";
+  } catch (_) { clearProposal(); assistantStatus.textContent = "Could not verify project revision; proposal not applied."; }
 });
 document.getElementById("assistant-reject").addEventListener("click", () => {
   clearProposal(); assistantStatus.textContent = "Proposal rejected; project unchanged.";

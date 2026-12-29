@@ -89,8 +89,86 @@ class WorkspaceStore:
                     filename TEXT NOT NULL, storage_name TEXT NOT NULL, size INTEGER NOT NULL,
                     sha256 TEXT NOT NULL, created_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS desktop_management (
+                    project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+                    kind TEXT NOT NULL CHECK(kind IN ('activities','assumptions','pending')),
+                    position INTEGER NOT NULL, content TEXT NOT NULL,
+                    PRIMARY KEY(project_id, kind, position)
+                );
                 """
             )
+
+    def desktop_snapshot(self, project_id: str) -> dict[str, object]:
+        with self.connect() as db:
+            db.execute("BEGIN")
+            row = db.execute(
+                "SELECT title,objective,scope,exclusions,revision FROM projects WHERE id=?",
+                (project_id,),
+            ).fetchone()
+            if row is None:
+                raise LookupError("Project not found.")
+            items = db.execute(
+                "SELECT kind,content FROM desktop_management WHERE project_id=? ORDER BY kind,position",
+                (project_id,),
+            ).fetchall()
+        management: dict[str, list[str]] = {"activities": [], "assumptions": [], "pending": []}
+        for item in items:
+            management[item["kind"]].append(item["content"])
+        return {
+            "project": {key: row[key] for key in ("title", "objective", "scope", "exclusions")},
+            "revision": row["revision"],
+            "management": management,
+        }
+
+    def save_desktop_snapshot(
+        self, project_id: str, project: Project, management: dict[str, list[str]], revision: int
+    ) -> None:
+        project.validate()
+        if type(revision) is not int or revision < 1:
+            raise ValueError("Invalid project revision.")
+        if not isinstance(management, dict) or set(management) != {
+            "activities",
+            "assumptions",
+            "pending",
+        }:
+            raise ValueError("Invalid management records.")
+        for entries in management.values():
+            if (
+                not isinstance(entries, list)
+                or len(entries) > 100
+                or any(
+                    not isinstance(item, str)
+                    or not item.strip()
+                    or len(item) > 500
+                    or "\n" in item
+                    or "\r" in item
+                    for item in entries
+                )
+            ):
+                raise ValueError(
+                    "Each management record must contain 1–500 characters; maximum 100 per category."
+                )
+        with self.connect() as db:
+            changed = db.execute(
+                "UPDATE projects SET title=?,objective=?,scope=?,exclusions=?,revision=revision+1,"
+                "updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND revision=?",
+                (
+                    project.title,
+                    project.objective,
+                    project.scope,
+                    project.exclusions,
+                    project_id,
+                    revision,
+                ),
+            ).rowcount
+            if changed != 1:
+                raise ValueError("Project changed; reopen and review before saving.")
+            db.execute("DELETE FROM desktop_management WHERE project_id=?", (project_id,))
+            for kind, entries in management.items():
+                db.executemany(
+                    "INSERT INTO desktop_management(project_id,kind,position,content) VALUES(?,?,?,?)",
+                    ((project_id, kind, index, item) for index, item in enumerate(entries)),
+                )
 
     def project_dir(self, project_id: str) -> Path:
         return self.files_root / project_id

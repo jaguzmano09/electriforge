@@ -63,8 +63,16 @@ def test_proposal_is_read_only_and_project_isolation(tmp_path: Path) -> None:
         handle_request(
             {"version": 1, "operation": "create", "folder": str(folder), "project": original}
         )
+    snapshot = handle_request({"version": 1, "operation": "open", "folder": str(first)})
     result = handle_request(
-        {"version": 1, "operation": "synthetic_propose", "context": "explicit synthetic context"}
+        {
+            "version": 1,
+            "operation": "synthetic_propose",
+            "context": "explicit synthetic context",
+            "folder": str(first),
+            "project_id": snapshot["project_id"],
+            "revision": snapshot["revision"],
+        }
     )
     assert result["source"] == "synthetic"
     for folder in (first, second):

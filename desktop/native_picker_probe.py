@@ -130,6 +130,24 @@ def main() -> None:
                         expect(page.locator("#status")).to_have_text(
                             "Project create completed.", timeout=20000
                         )
+                        for field, value in {
+                            "activities": f"Collect data {index}\nReview results {index}",
+                            "assumptions": f"Assumption {index}",
+                            "pending": f"Pending item {index}",
+                        }.items():
+                            page.locator(f"#{field}").fill(value)
+                        page.locator("#save").click()
+                        expect(page.locator("#status")).to_have_text(
+                            "Project save completed.", timeout=20000
+                        )
+                        page.locator("#activities").fill("x" * 501)
+                        page.locator("#save").click()
+                        expect(page.locator("#status")).to_contain_text(
+                            "management record", timeout=20000
+                        )
+                        page.locator("#activities").fill(f"Edited activity {index}")
+                        page.locator("#assumptions").fill(f"Edited assumption {index}")
+                        page.locator("#pending").fill(f"Edited pending item {index}")
                         page.locator("#save").click()
                         expect(page.locator("#status")).to_have_text(
                             "Project save completed.", timeout=20000
@@ -144,6 +162,9 @@ def main() -> None:
                             "objective": f"Objective {index}",
                             "scope": "Synthetic scope",
                             "exclusions": "Synthetic exclusions",
+                            "activities": f"Edited activity {index}",
+                            "assumptions": f"Edited assumption {index}",
+                            "pending": f"Edited pending item {index}",
                         }.items():
                             expect(page.locator(f"#{field}")).to_have_value(value)
                 if run == 1:

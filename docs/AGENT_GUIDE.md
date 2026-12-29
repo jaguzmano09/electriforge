@@ -18,6 +18,8 @@ CR-052: a separately preregistered second attempt after available RAM rose above
 
 CR-053 adds asynchronous synthetic worker supervision with cancellation and bounded timeout; user actions and explicitly supplied project data remain distinct, and document ingestion and real-model activation remain unavailable. UI doubles and real supervisor cancellation are separate evidence. Future retests use the preregistered `docs/project-management/evidence/AI_INTAKE_HOLDOUT.md` and must retain the original A1–A5 results. I-012 remains open.
 
+CR-054 adds desktop activities, assumptions and pending-information lines in a separate `desktop_management` SQLite table. Desktop saves compare project ID and revision in one transaction; synthetic proposals carry the project revision and are rechecked before application. The legacy direct worker save remains unversioned for compatibility, and the browser's existing records are not merged with desktop records. This is not immutable history or a complete revision-bound approval/security boundary. See `docs/project-management/evidence/M1_R2_MANAGEMENT_001.md`; I-012 and request-start recovery remain open.
+
 **Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
 
 ## Distinguish agent roles

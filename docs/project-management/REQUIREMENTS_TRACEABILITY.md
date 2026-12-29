@@ -32,6 +32,8 @@ CR-049 advances DT-007 and DI-003/DI-009 through an opt-in, provider-independent
 
 CR-053 extends DT-007/DT-010 and DI-003/DI-009 with application-controlled synthetic request cancellation, bounded timeouts, stale-response rejection and explicit instruction/data/document boundaries. Separate UI-double and real worker-supervisor tests are recorded in `desktop/README.md`; no complete sandbox or real-provider approval is claimed.
 
+CR-054 advances DT-005/DT-006 and DI-005/DI-009 with desktop project-management lines, transactional revision-checked saves and a project-ID/revision recheck for synthetic proposals. The concurrency token is not historical versioning or durable approval; browser records remain separate. See `evidence/M1_R2_MANAGEMENT_001.md`.
+
 > **EF-AB-002 traceability amendment:** Current [65-decision register](../DECISIONS.md), [requirements](../REQUIREMENTS.md), [desktop baseline](../architecture/DESKTOP_BASELINE.md), [project formulation](PROJECT_FORMULATION.md), and [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) take precedence over historical M1-R1 mappings where inconsistent.
 
 | Decision family / requirements | Current work package | Required evidence |

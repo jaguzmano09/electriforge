@@ -12,7 +12,7 @@ from pathlib import Path
 from native_picker_probe import select_native
 from playwright.sync_api import expect, sync_playwright
 
-from electriforge.adapters.project_folder import open_in_folder
+from electriforge.adapters.project_folder import open_in_folder, save_in_folder
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / ".desktop-eval-local"
@@ -81,6 +81,9 @@ def main() -> None:
             page.locator("#assistant-propose").click()
             expect(page.locator("#assistant-review")).to_be_visible(timeout=20000)
             page.locator("#assistant-apply").click()
+            expect(page.locator("#assistant-status")).to_contain_text(
+                "applied to form", timeout=20000
+            )
             proposed = page.locator("#objective").input_value()
             assert "Synthetic warehouse context" in proposed
             assert open_in_folder(first)[1].objective == "Original objective"
@@ -88,6 +91,21 @@ def main() -> None:
             expect(page.locator("#status")).to_have_text("Project save completed.", timeout=20000)
             assert open_in_folder(first)[1].objective == proposed
             assert open_in_folder(second)[1].objective == "Original objective"
+            page.locator("#assistant-context").fill("Proposal before external revision")
+            page.locator("#assistant-propose").click()
+            expect(page.locator("#assistant-review")).to_be_visible(timeout=20000)
+            saved_project = open_in_folder(first)[1]
+            save_in_folder(first, saved_project)
+            page.locator("#assistant-apply").click()
+            expect(page.locator("#assistant-status")).to_contain_text(
+                "Project changed", timeout=20000
+            )
+            assert open_in_folder(first)[1].objective == proposed
+            page.locator("#save").click()
+            expect(page.locator("#status")).to_contain_text("Project changed", timeout=20000)
+            assert open_in_folder(first)[1].objective == proposed
+            page.locator("#open").click()
+            expect(page.locator("#status")).to_have_text("Project open completed.", timeout=20000)
             page.locator("#assistant-context").fill(" ")
             page.locator("#assistant-propose").click()
             expect(page.locator("#assistant-status")).to_contain_text(

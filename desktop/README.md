@@ -1,5 +1,11 @@
 # Experimental Tauri project window
 
+## Experimental project-management records (CR-054)
+
+Create or open a project, then enter activities, assumptions and pending information as one item per line. Save stores the fields and records in one revision-checked SQLite transaction; reopen after restart to recover them. The desktop stores these records separately from the historical browser workspace's activity and input tables, so they are not yet shared between interfaces. Individual lines have no durable identity or history. The project revision is a concurrency token, not a complete version history.
+
+The synthetic proposal is bound to the selected project ID and revision. The desktop checks the current revision before applying to the form and uses an atomic revision comparison when saving. A project change after the check but before form application is still possible; a stale desktop save is rejected when changes go through revision-aware writers. The direct legacy worker save remains compatible without revision enforcement. See [the observed evidence and limitations](../docs/project-management/evidence/M1_R2_MANAGEMENT_001.md). I-012 and request-start recovery remain open; synthetic projects only.
+
 ## Optional synthetic intake demonstration (CR-049)
 
 ### Boundaries and lifecycle (CR-053)

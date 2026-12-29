@@ -18,7 +18,7 @@ const cancelled = [];
 let folder = "synthetic-one";
 const invoke = async (command, args) => {
   if (command === "choose_folder") return folder;
-  if (command === "project_request") return {ok: true, result: {project: args.project}};
+  if (command === "project_request") return {ok: true, result: {project: args.project, project_id: folder, revision: 1, management: {activities: [], assumptions: [], pending: []}}};
   if (command === "begin_assistant") return;
   if (command === "cancel_assistant") { cancelled.push(args.id); return; }
   if (command === "synthetic_proposal") return new Promise((resolve, reject) => waits.push({resolve, reject, args}));
@@ -27,7 +27,7 @@ const invoke = async (command, args) => {
 const document = {getElementById: get, createElement: () => new Element()};
 vm.runInNewContext(fs.readFileSync("desktop/ui/app.js", "utf8"), {window: {__TAURI__: {core: {invoke}}}, document, Error, Number, String});
 const tick = () => new Promise(resolve => setImmediate(resolve));
-const reply = objective => ({ok: true, result: {version: 1, source: "synthetic", proposal: {objective, missing_inputs: ["Which input?"]}}});
+const reply = objective => ({ok: true, result: {version: 1, source: "synthetic", project_id: "synthetic-one", revision: 1, proposal: {objective, missing_inputs: ["Which input?"]}}});
 
 (async () => {
   await get("choose").fire("click");
@@ -53,7 +53,7 @@ const reply = objective => ({ok: true, result: {version: 1, source: "synthetic",
   assert.ok(cancelled.includes(waits[0].args.id));
 
   const malformed = get("assistant-propose").fire("click"); await tick();
-  waits[1].resolve({ok: true, result: {version: 1, source: "synthetic", proposal: {objective: 9, missing_inputs: []}}});
+  waits[1].resolve({ok: true, result: {version: 1, source: "synthetic", project_id: "synthetic-one", revision: 1, proposal: {objective: 9, missing_inputs: []}}});
   await malformed;
   assert.match(get("assistant-status").textContent, /Unable to generate/);
   assert.equal(get("assistant-review").hidden, true);
@@ -72,9 +72,15 @@ const reply = objective => ({ok: true, result: {version: 1, source: "synthetic",
   waits[4].resolve(reply("old context")); await changedContext;
   assert.equal(get("assistant-review").hidden, true);
 
+  const changedAssumption = get("assistant-propose").fire("click"); await tick();
+  get("assumptions").value = "New assumption";
+  get("assumptions").fire("input");
+  waits[5].resolve(reply("old project state")); await changedAssumption;
+  assert.equal(get("assistant-review").hidden, true);
+
   const stale = get("assistant-propose").fire("click"); await tick();
   folder = "synthetic-two"; await get("choose").fire("click");
-  waits[5].resolve(reply("wrong project")); await stale;
+  waits[6].resolve(reply("wrong project")); await stale;
   assert.equal(get("assistant-review").hidden, true);
   assert.equal(get("objective").value, "");
   assert.equal(get("assistant-context").value, "");

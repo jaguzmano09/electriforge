@@ -68,15 +68,22 @@ async fn choose_folder(selected: State<'_, Selected>) -> Result<Option<String>, 
 }
 
 #[tauri::command]
-async fn project_request(operation: String, project: serde_json::Value, selected: State<'_, Selected>) -> Result<serde_json::Value, String> {
-    if !["create", "open", "save", "recover"].contains(&operation.as_str()) { return Err("Unsupported operation".into()); }
+async fn project_request(operation: String, project: serde_json::Value, management: Option<serde_json::Value>, expected_revision: Option<u64>, expected_project_id: Option<String>, selected: State<'_, Selected>) -> Result<serde_json::Value, String> {
+    if !["create", "open", "save", "recover", "check_revision"].contains(&operation.as_str()) { return Err("Unsupported operation".into()); }
     let folder = selected.0.lock().map_err(|_| "Selection lock failed")?.clone().ok_or("Select a folder first")?;
-    let message = serde_json::json!({"version":1,"operation":operation,"folder":folder.to_string_lossy(),"project":project});
+    let mut message = serde_json::json!({"version":1,"operation":operation,"folder":folder.to_string_lossy(),"project":project});
+    if operation == "save" {
+        if let (Some(records), Some(revision), Some(project_id)) = (management, expected_revision, expected_project_id) {
+            message["management"] = records;
+            message["expected_revision"] = revision.into();
+            message["expected_project_id"] = project_id.into();
+        } else { return Err("Open the current project before saving".into()); }
+    }
     execute_worker(message, Duration::from_secs(15), &AtomicBool::new(false))
 }
 
 #[tauri::command]
-async fn synthetic_proposal(context: String, id: u64, timeout_seconds: u64, state: State<'_, AssistantState>) -> Result<serde_json::Value, String> {
+async fn synthetic_proposal(context: String, id: u64, timeout_seconds: u64, project_id: String, revision: u64, selected: State<'_, Selected>, state: State<'_, AssistantState>) -> Result<serde_json::Value, String> {
     if context.len() > 16000 { cancel_assistant(id, state)?; return Err("Assistant context is too large".into()); }
     if !(1..=120).contains(&timeout_seconds) { cancel_assistant(id, state)?; return Err("Timeout must be between 1 and 120 seconds".into()); }
     let flag = {
@@ -86,8 +93,16 @@ async fn synthetic_proposal(context: String, id: u64, timeout_seconds: u64, stat
             _ => return Err("Assistant request cancelled".into()),
         }
     };
+    let folder = match selected.0.lock().map_err(|_| "Selection lock failed")?.clone() {
+        Some(folder) => folder,
+        None => {
+            let mut active = state.0.lock().map_err(|_| "Assistant state unavailable")?;
+            if active.as_ref().map(|entry| entry.0) == Some(id) { active.take(); }
+            return Err("Select a folder first".into());
+        }
+    };
     let worker_flag = flag.clone();
-    let message = serde_json::json!({"version":1,"operation":"synthetic_propose","context":context});
+    let message = serde_json::json!({"version":1,"operation":"synthetic_propose","context":context,"folder":folder.to_string_lossy(),"project_id":project_id,"revision":revision});
     let result = tauri::async_runtime::spawn_blocking(move || execute_worker(message, Duration::from_secs(timeout_seconds), &worker_flag))
         .await.unwrap_or_else(|_| Err("Assistant worker failed".to_string()));
     let mut active = state.0.lock().map_err(|_| "Assistant state unavailable")?;
