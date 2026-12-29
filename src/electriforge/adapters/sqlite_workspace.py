@@ -48,18 +48,21 @@ class WorkspaceStore:
             return None
         return Project(row["title"], row["objective"], row["scope"], row["exclusions"])
 
-    def update_project(self, project_id: str, project: Project, timestamp: str) -> bool:
+    def update_project_if_revision(self, project_id: str, project: Project, revision: int) -> bool:
+        project.validate()
+        if type(revision) is not int or revision < 1:
+            raise ValueError("Invalid project revision.")
         with self.connect() as db:
             changed = db.execute(
-                "UPDATE projects SET title=?, objective=?, scope=?, exclusions=?, updated_at=?, "
-                "revision=revision+1 WHERE id=?",
+                "UPDATE projects SET title=?,objective=?,scope=?,exclusions=?,revision=revision+1,"
+                "updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND revision=?",
                 (
                     project.title,
                     project.objective,
                     project.scope,
                     project.exclusions,
-                    timestamp,
                     project_id,
+                    revision,
                 ),
             ).rowcount
         return changed == 1
@@ -95,6 +98,12 @@ class WorkspaceStore:
                     position INTEGER NOT NULL, content TEXT NOT NULL,
                     PRIMARY KEY(project_id, kind, position)
                 );
+                CREATE TABLE IF NOT EXISTS desktop_register (
+                    project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+                    kind TEXT NOT NULL CHECK(kind IN ('requirements','decisions','risks')),
+                    position INTEGER NOT NULL, status TEXT NOT NULL CHECK(status IN ('open','in_progress','closed')),
+                    description TEXT NOT NULL, PRIMARY KEY(project_id, kind, position)
+                );
                 """
             )
 
@@ -111,17 +120,53 @@ class WorkspaceStore:
                 "SELECT kind,content FROM desktop_management WHERE project_id=? ORDER BY kind,position",
                 (project_id,),
             ).fetchall()
+            registers = db.execute(
+                "SELECT kind,status,description FROM desktop_register WHERE project_id=? ORDER BY kind,position",
+                (project_id,),
+            ).fetchall()
+            activities = db.execute(
+                "SELECT id,position,title,details FROM activities WHERE project_id=? ORDER BY position,id",
+                (project_id,),
+            ).fetchall()
+            inputs = db.execute(
+                "SELECT id,name,value,unit,source,state FROM inputs WHERE project_id=? ORDER BY rowid",
+                (project_id,),
+            ).fetchall()
+            attachments = db.execute(
+                "SELECT id,filename,size,sha256,created_at FROM attachments WHERE project_id=? ORDER BY created_at,id",
+                (project_id,),
+            ).fetchall()
         management: dict[str, list[str]] = {"activities": [], "assumptions": [], "pending": []}
         for item in items:
             management[item["kind"]].append(item["content"])
+        register: dict[str, list[dict[str, str]]] = {
+            "requirements": [],
+            "decisions": [],
+            "risks": [],
+        }
+        for item in registers:
+            register[item["kind"]].append(
+                {"status": item["status"], "description": item["description"]}
+            )
         return {
             "project": {key: row[key] for key in ("title", "objective", "scope", "exclusions")},
             "revision": row["revision"],
             "management": management,
+            "register": register,
+            "legacy": {
+                "activities": [dict(item) for item in activities],
+                "inputs": [dict(item) for item in inputs],
+                "attachments": [dict(item) for item in attachments],
+            },
         }
 
     def save_desktop_snapshot(
-        self, project_id: str, project: Project, management: dict[str, list[str]], revision: int
+        self,
+        project_id: str,
+        project: Project,
+        management: dict[str, list[str]],
+        revision: int,
+        register: dict[str, list[dict[str, str]]] | None = None,
     ) -> None:
         project.validate()
         if type(revision) is not int or revision < 1:
@@ -148,6 +193,30 @@ class WorkspaceStore:
                 raise ValueError(
                     "Each management record must contain 1–500 characters; maximum 100 per category."
                 )
+        if register is not None:
+            if not isinstance(register, dict) or set(register) != {
+                "requirements",
+                "decisions",
+                "risks",
+            }:
+                raise ValueError("Invalid project register.")
+            for register_entries in register.values():
+                if not isinstance(register_entries, list) or len(register_entries) > 100:
+                    raise ValueError("Invalid project register entries.")
+                for item in register_entries:
+                    if (
+                        not isinstance(item, dict)
+                        or set(item) != {"status", "description"}
+                        or item["status"] not in ("open", "in_progress", "closed")
+                        or not isinstance(item["description"], str)
+                        or not item["description"].strip()
+                        or len(item["description"]) > 500
+                        or "\n" in item["description"]
+                        or "\r" in item["description"]
+                    ):
+                        raise ValueError(
+                            "Invalid project register entry; use a valid status and description."
+                        )
         with self.connect() as db:
             changed = db.execute(
                 "UPDATE projects SET title=?,objective=?,scope=?,exclusions=?,revision=revision+1,"
@@ -169,6 +238,16 @@ class WorkspaceStore:
                     "INSERT INTO desktop_management(project_id,kind,position,content) VALUES(?,?,?,?)",
                     ((project_id, kind, index, item) for index, item in enumerate(entries)),
                 )
+            if register is not None:
+                db.execute("DELETE FROM desktop_register WHERE project_id=?", (project_id,))
+                for kind, register_entries in register.items():
+                    db.executemany(
+                        "INSERT INTO desktop_register(project_id,kind,position,status,description) VALUES(?,?,?,?,?)",
+                        (
+                            (project_id, kind, index, item["status"], item["description"])
+                            for index, item in enumerate(register_entries)
+                        ),
+                    )
 
     def project_dir(self, project_id: str) -> Path:
         return self.files_root / project_id

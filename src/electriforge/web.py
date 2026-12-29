@@ -140,9 +140,12 @@ def create_app(data_dir: Path | None = None, testing: bool = False) -> Flask:
             request.form.get("exclusions", "").strip(),
         )
         try:
-            ProjectService(store).save(project_id, record)
-        except ValueError as error:
-            flash(str(error), "error")
+            revision = int(request.form.get("revision", ""))
+            if not store.update_project_if_revision(project_id, record, revision):
+                flash("El proyecto cambió; actualiza la página y revisa antes de guardar.", "error")
+                return redirect(url_for("project_detail", project_id=project_id))
+        except ValueError:
+            flash("Revisión inválida o datos incorrectos; actualiza la página y revisa.", "error")
             return redirect(url_for("project_detail", project_id=project_id))
         except LookupError:
             abort(404)

@@ -12,6 +12,7 @@ from electriforge.adapters.project_folder import (
     recover_interrupted_creation,
     save_in_folder,
 )
+from electriforge.adapters.sqlite_workspace import WorkspaceStore
 from electriforge.domain.workspace import Project
 
 
@@ -22,7 +23,9 @@ def test_folder_reopen_and_isolation(tmp_path: Path) -> None:
     a = create_in_folder(first, Project("One", "Initial", "Scope", ""))
     b = create_in_folder(second, Project("Two", "Other", "Scope", ""))
     assert a != b
-    save_in_folder(first, Project("One", "Updated", "New scope", "Excluded"))
+    revision = WorkspaceStore(first).desktop_snapshot(a)["revision"]
+    assert isinstance(revision, int)
+    save_in_folder(first, Project("One", "Updated", "New scope", "Excluded"), revision)
     assert open_in_folder(first)[1].objective == "Updated"
     assert open_in_folder(second)[1].objective == "Other"
     with pytest.raises(FileExistsError):

@@ -16,10 +16,24 @@ def test_project_requests_and_isolation(tmp_path: Path) -> None:
     first.mkdir()
     second.mkdir()
     data = {"title": "Synthetic", "objective": "Initial", "scope": "Test", "exclusions": "None"}
+    created = {}
     for path in (first, second):
-        handle_request({"version": 1, "operation": "create", "folder": str(path), "project": data})
+        created[path] = handle_request(
+            {"version": 1, "operation": "create", "folder": str(path), "project": data}
+        )
     updated = {**data, "objective": "Changed"}
-    handle_request({"version": 1, "operation": "save", "folder": str(first), "project": updated})
+    handle_request(
+        {
+            "version": 1,
+            "operation": "save",
+            "folder": str(first),
+            "project": updated,
+            "expected_revision": created[first]["revision"],
+            "expected_project_id": created[first]["project_id"],
+        }
+    )
+    with pytest.raises(ValueError, match="reopen"):
+        handle_request({"version": 1, "operation": "save", "folder": str(first), "project": data})
     assert (
         handle_request({"version": 1, "operation": "open", "folder": str(first)})["project"]
         == updated

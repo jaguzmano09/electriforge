@@ -12,7 +12,9 @@ class ProjectRepository(Protocol):
 
     def get_project(self, project_id: str) -> Project | None: ...
 
-    def update_project(self, project_id: str, project: Project, timestamp: str) -> bool: ...
+    def update_project_if_revision(
+        self, project_id: str, project: Project, revision: int
+    ) -> bool: ...
 
 
 class ProjectService:
@@ -31,7 +33,9 @@ class ProjectService:
             raise LookupError("Project not found.")
         return project
 
-    def save(self, project_id: str, project: Project) -> None:
+    def save(self, project_id: str, project: Project, revision: int) -> None:
         project.validate()
-        if not self.repository.update_project(project_id, project, datetime.now(UTC).isoformat()):
-            raise LookupError("Project not found.")
+        if not self.repository.update_project_if_revision(project_id, project, revision):
+            if self.repository.get_project(project_id) is None:
+                raise LookupError("Project not found.")
+            raise ValueError("Project changed; reopen and review before saving.")

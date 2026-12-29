@@ -18,7 +18,9 @@ def test_creation_validates_before_persisting() -> None:
         def get_project(self, project_id: str) -> Project | None:
             return next((item[1] for item in self.records if item[0] == project_id), None)
 
-        def update_project(self, project_id: str, project: Project, timestamp: str) -> bool:
+        def update_project_if_revision(
+            self, project_id: str, project: Project, revision: int
+        ) -> bool:
             return False
 
     repository = Repository()
@@ -39,13 +41,15 @@ def test_persistence_isolation_and_failed_validation(tmp_path: object) -> None:
     first_root = tmp_path / "first"
     first = ProjectService(WorkspaceStore(first_root))
     project_id = first.create(Project("Synthetic", "Initial", "Scope", ""))
-    first.save(project_id, Project("Synthetic", "Updated", "New scope", ""))
+    first.save(project_id, Project("Synthetic", "Updated", "New scope", ""), 1)
     with pytest.raises(ValueError):
-        first.save(project_id, Project("", "Invalid", "", ""))
+        first.save(project_id, Project("", "Invalid", "", ""), 2)
     reopened = ProjectService(WorkspaceStore(first_root))
     assert reopened.open(project_id).objective == "Updated"
     second = ProjectService(WorkspaceStore(tmp_path / "second"))
     with pytest.raises(LookupError):
         second.open(project_id)
     with pytest.raises(LookupError):
-        second.save(project_id, Project("Other", "", "", ""))
+        second.save(project_id, Project("Other", "", "", ""), 1)
+    with pytest.raises(ValueError, match="Project changed"):
+        first.save(project_id, Project("Synthetic", "Stale", "", ""), 1)

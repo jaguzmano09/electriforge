@@ -8,6 +8,7 @@
     <section class="panel" aria-labelledby="definition-heading"><div class="panel-heading"><div><p class="eyebrow">DEFINICIÓN DEL PROYECTO</p><h2 id="definition-heading">Propósito y límites</h2></div></div>
       <form action="{{ url_for('update_project', project_id=project.id) }}" method="post" class="form-stack">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="revision" value="{{ project.revision }}">
         <label for="title">Nombre del proyecto</label><input id="title" name="title" required maxlength="180" value="{{ project.title }}">
         <label for="objective">Objetivo</label><textarea id="objective" name="objective" rows="3">{{ project.objective }}</textarea>
         <label for="scope">Alcance</label><textarea id="scope" name="scope" rows="3">{{ project.scope }}</textarea>

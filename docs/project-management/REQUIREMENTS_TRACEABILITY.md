@@ -34,6 +34,8 @@ CR-053 extends DT-007/DT-010 and DI-003/DI-009 with application-controlled synth
 
 CR-054 advances DT-005/DT-006 and DI-005/DI-009 with desktop project-management lines, transactional revision-checked saves and a project-ID/revision recheck for synthetic proposals. The concurrency token is not historical versioning or durable approval; browser records remain separate. See `evidence/M1_R2_MANAGEMENT_001.md`.
 
+CR-055 advances DT-005/DT-006, DI-005 and DI-009 with read-only historical browser-workspace access, additive requirement/decision/risk tracking, revision-required worker/browser definition writes and cross-interface stale checks. No automatic migration, immutable history, complete backup guarantee or real-data authorization is claimed. See `evidence/M1_R2_COMPATIBILITY_001.md`.
+
 > **EF-AB-002 traceability amendment:** Current [65-decision register](../DECISIONS.md), [requirements](../REQUIREMENTS.md), [desktop baseline](../architecture/DESKTOP_BASELINE.md), [project formulation](PROJECT_FORMULATION.md), and [M1-R2 plan](milestones/M1_R2_IMPLEMENTATION_PLAN.md) take precedence over historical M1-R1 mappings where inconsistent.
 
 | Decision family / requirements | Current work package | Required evidence |

@@ -3,6 +3,7 @@ const invoke = window.__TAURI__.core.invoke;
 const status = document.getElementById("status");
 const names = ["title", "objective", "scope", "exclusions"];
 const managementNames = ["activities", "assumptions", "pending"];
+const registerNames = ["requirements", "decisions", "risks"];
 let projectReady = false;
 let projectId = null;
 let projectRevision = null;
@@ -31,14 +32,26 @@ document.getElementById("assistant-enable").addEventListener("change", (event) =
   if (!event.target.checked) document.getElementById("assistant-context").value = "";
   assistantStatus.textContent = "";
 });
-for (const name of [...names, ...managementNames, "assistant-context", "assistant-timeout"]) {
+for (const name of [...names, ...managementNames, ...registerNames, "assistant-context", "assistant-timeout"]) {
   document.getElementById(name).addEventListener("input", clearProposal);
 }
 document.getElementById("choose").addEventListener("click", async () => {
   projectReady = false; projectId = null; projectRevision = null; folderGeneration++; clearProposal(); document.getElementById("assistant-context").value = ""; assistantStatus.textContent = "";
-  for (const name of managementNames) { document.getElementById(name).value = ""; document.getElementById(name).disabled = true; }
+  for (const name of [...managementNames, ...registerNames]) { document.getElementById(name).value = ""; document.getElementById(name).disabled = true; }
+  document.getElementById("legacy-records").textContent = "Open a project to review historical activities and inputs.";
   try { const folder = await invoke("choose_folder"); document.getElementById("folder").textContent = folder || "No folder selected."; for (const name of names) document.getElementById(name).value = ""; status.textContent = ""; }
   catch (error) { status.textContent = String(error); }
+});
+document.getElementById("inspect-browser").addEventListener("click", async () => {
+  clearProposal(); const currentFolder = folderGeneration;
+  status.textContent = "Inspecting historical workspace...";
+  try {
+    const result = await invoke("project_request", {operation: "inspect_browser", project: {}});
+    if (currentFolder !== folderGeneration) return;
+    if (!result.ok) { status.textContent = result.error; return; }
+    document.getElementById("legacy-records").textContent = JSON.stringify(result.result, null, 2);
+    status.textContent = "Historical workspace displayed read only; no records were merged.";
+  } catch (error) { if (currentFolder === folderGeneration) status.textContent = String(error); }
 });
 for (const operation of ["create", "open", "save", "recover"]) {
   document.getElementById(operation).addEventListener("click", async () => {
@@ -47,13 +60,16 @@ for (const operation of ["create", "open", "save", "recover"]) {
     if (operation !== "save") projectReady = false;
     const project = Object.fromEntries(names.map(name => [name, document.getElementById(name).value]));
     const management = Object.fromEntries(managementNames.map(name => [name, document.getElementById(name).value.split(/\r?\n/).map(item => item.trim()).filter(Boolean)]));
+    const register = Object.fromEntries(registerNames.map(name => [name, document.getElementById(name).value.split(/\r?\n/).map(item => item.trim()).filter(Boolean).map(item => { const split = item.indexOf("|"); return {status: split < 0 ? "" : item.slice(0, split).trim(), description: split < 0 ? item : item.slice(split + 1).trim()}; })]));
     status.textContent = "Working...";
     try {
-      const result = await invoke("project_request", {operation, project, management, expectedRevision: projectRevision, expectedProjectId: projectId});
+      const result = await invoke("project_request", {operation, project, management, register, expectedRevision: projectRevision, expectedProjectId: projectId});
       if (currentFolder !== folderGeneration) return;
       if (!result.ok) { status.textContent = result.error; return; }
       for (const name of names) document.getElementById(name).value = result.result.project[name];
       for (const name of managementNames) { document.getElementById(name).value = result.result.management[name].join("\n"); document.getElementById(name).disabled = false; }
+      for (const name of registerNames) { document.getElementById(name).value = result.result.register[name].map(item => `${item.status} | ${item.description}`).join("\n"); document.getElementById(name).disabled = false; }
+      document.getElementById("legacy-records").textContent = JSON.stringify(result.result.legacy, null, 2);
       projectId = result.result.project_id; projectRevision = result.result.revision;
       projectReady = true;
       status.textContent = "Project " + operation + " completed.";

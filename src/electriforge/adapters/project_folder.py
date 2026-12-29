@@ -76,9 +76,12 @@ def open_in_folder(folder: Path) -> tuple[str, Project]:
     return project_id, ProjectService(WorkspaceStore(root)).open(project_id)
 
 
-def save_in_folder(folder: Path, project: Project) -> None:
+def save_in_folder(folder: Path, project: Project, expected_revision: int) -> None:
     project_id, _ = open_in_folder(folder)
-    ProjectService(WorkspaceStore(_folder(folder))).save(project_id, project)
+    if not WorkspaceStore(_folder(folder)).update_project_if_revision(
+        project_id, project, expected_revision
+    ):
+        raise ValueError("Project changed; reopen and review before saving.")
 
 
 def recover_interrupted_creation(folder: Path) -> tuple[str, Project]:

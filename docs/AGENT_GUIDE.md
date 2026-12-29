@@ -20,6 +20,8 @@ CR-053 adds asynchronous synthetic worker supervision with cancellation and boun
 
 CR-054 adds desktop activities, assumptions and pending-information lines in a separate `desktop_management` SQLite table. Desktop saves compare project ID and revision in one transaction; synthetic proposals carry the project revision and are rechecked before application. The legacy direct worker save remains unversioned for compatibility, and the browser's existing records are not merged with desktop records. This is not immutable history or a complete revision-bound approval/security boundary. See `docs/project-management/evidence/M1_R2_MANAGEMENT_001.md`; I-012 and request-start recovery remain open.
 
+CR-055 supersedes CR-054's unversioned-worker limitation: worker, browser definition updates, project service and folder helper now require revision-aware writes. The desktop can explicitly preview browser-only workspaces read only, retaining duplicates and conflicts without automatic migration. Requirements, decisions and risks are stored separately with user-entered status/description. Historical browser and desktop records remain distinct; use the backup and recovery guidance in `desktop/README.md`. I-012 and request-start recovery remain open; see `docs/project-management/evidence/M1_R2_COMPATIBILITY_001.md`.
+
 **Canonical architecture:** EF-AB-002. This guide complements, never overrides, [AGENTS.md](../AGENTS.md), the [decision register](DECISIONS.md), [requirements](REQUIREMENTS.md), [desktop baseline](architecture/DESKTOP_BASELINE.md), and [M1-R2 plan](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md).
 
 ## Distinguish agent roles

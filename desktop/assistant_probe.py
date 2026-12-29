@@ -1,5 +1,6 @@
 """Observe the opt-in synthetic proposal workflow in the normal Tauri build."""
 
+import json
 import os
 import socket
 import subprocess
@@ -12,7 +13,8 @@ from pathlib import Path
 from native_picker_probe import select_native
 from playwright.sync_api import expect, sync_playwright
 
-from electriforge.adapters.project_folder import open_in_folder, save_in_folder
+from electriforge.adapters.project_folder import open_in_folder
+from electriforge.web import create_app
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / ".desktop-eval-local"
@@ -94,8 +96,18 @@ def main() -> None:
             page.locator("#assistant-context").fill("Proposal before external revision")
             page.locator("#assistant-propose").click()
             expect(page.locator("#assistant-review")).to_be_visible(timeout=20000)
-            saved_project = open_in_folder(first)[1]
-            save_in_folder(first, saved_project)
+            project_id = json.loads((first / ".electriforge-project.json").read_text())[
+                "project_id"
+            ]
+            client = create_app(first, testing=True).test_client()
+            client.get("/")
+            with client.session_transaction() as session:
+                csrf = session["csrf_token"]
+            response = client.post(
+                f"/projects/{project_id}/activities",
+                data={"csrf_token": csrf, "title": "Synthetic browser change"},
+            )
+            assert response.status_code == 302
             page.locator("#assistant-apply").click()
             expect(page.locator("#assistant-status")).to_contain_text(
                 "Project changed", timeout=20000

@@ -1,6 +1,7 @@
 """Windows-only native folder dialog probe using disposable synthetic projects."""
 
 import ctypes
+import json
 import os
 import socket
 import subprocess
@@ -12,6 +13,8 @@ from ctypes import wintypes
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+
+from electriforge.web import create_app
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / ".desktop-eval-local"
@@ -91,6 +94,20 @@ def main() -> None:
     (failure_folder / ".electriforge-project.json.tmp").mkdir()
     large_folder = base / "large-response"
     large_folder.mkdir()
+    browser_folder = base / "browser-only"
+    browser_client = create_app(browser_folder, testing=True).test_client()
+    browser_client.get("/")
+    with browser_client.session_transaction() as session:
+        browser_csrf = session["csrf_token"]
+    created = browser_client.post(
+        "/projects", data={"csrf_token": browser_csrf, "title": "Synthetic browser workspace"}
+    )
+    browser_id = created.headers["Location"].rsplit("/", 1)[-1]
+    for details in ("Browser-only first", "Browser-only conflict"):
+        browser_client.post(
+            f"/projects/{browser_id}/activities",
+            data={"csrf_token": browser_csrf, "title": "Same title", "details": details},
+        )
     env = os.environ.copy()
     executable = LOCAL / "tauri-target/release/electriforge-workspace-experiment.exe"
     with sync_playwright() as playwright:
@@ -130,6 +147,37 @@ def main() -> None:
                         expect(page.locator("#status")).to_have_text(
                             "Project create completed.", timeout=20000
                         )
+                        if index == 0:
+                            project_id = json.loads(
+                                (folder / ".electriforge-project.json").read_text()
+                            )["project_id"]
+                            client = create_app(folder, testing=True).test_client()
+                            client.get("/")
+                            with client.session_transaction() as session:
+                                csrf = session["csrf_token"]
+                            for details in (
+                                "First synthetic detail",
+                                "Conflicting synthetic detail",
+                            ):
+                                response = client.post(
+                                    f"/projects/{project_id}/activities",
+                                    data={
+                                        "csrf_token": csrf,
+                                        "title": "Duplicate",
+                                        "details": details,
+                                    },
+                                )
+                                assert response.status_code == 302
+                            page.locator("#open").click()
+                            expect(page.locator("#status")).to_have_text(
+                                "Project open completed.", timeout=20000
+                            )
+                            expect(page.locator("#legacy-records")).to_contain_text(
+                                "First synthetic detail"
+                            )
+                            expect(page.locator("#legacy-records")).to_contain_text(
+                                "Conflicting synthetic detail"
+                            )
                         for field, value in {
                             "activities": f"Collect data {index}\nReview results {index}",
                             "assumptions": f"Assumption {index}",
@@ -148,9 +196,17 @@ def main() -> None:
                         page.locator("#activities").fill(f"Edited activity {index}")
                         page.locator("#assumptions").fill(f"Edited assumption {index}")
                         page.locator("#pending").fill(f"Edited pending item {index}")
+                        page.locator("#requirements").fill(f"open | Requirement {index}")
+                        page.locator("#decisions").fill(f"in_progress | Decision {index}")
+                        page.locator("#risks").fill(f"closed | Risk {index}")
                         page.locator("#save").click()
                         expect(page.locator("#status")).to_have_text(
                             "Project save completed.", timeout=20000
+                        )
+                        page.locator("#risks").fill("invalid_status | Unsafe")
+                        page.locator("#save").click()
+                        expect(page.locator("#status")).to_contain_text(
+                            "Invalid project register", timeout=20000
                         )
                     else:
                         page.locator("#open").click()
@@ -165,9 +221,20 @@ def main() -> None:
                             "activities": f"Edited activity {index}",
                             "assumptions": f"Edited assumption {index}",
                             "pending": f"Edited pending item {index}",
+                            "requirements": f"open | Requirement {index}",
+                            "decisions": f"in_progress | Decision {index}",
+                            "risks": f"closed | Risk {index}",
                         }.items():
                             expect(page.locator(f"#{field}")).to_have_value(value)
                 if run == 1:
+                    select_native(page, proc.pid, browser_folder)
+                    page.locator("#inspect-browser").click()
+                    expect(page.locator("#status")).to_contain_text(
+                        "displayed read only", timeout=20000
+                    )
+                    expect(page.locator("#legacy-records")).to_contain_text("Browser-only first")
+                    expect(page.locator("#legacy-records")).to_contain_text("Browser-only conflict")
+                    assert not (browser_folder / ".electriforge-project.json").exists()
                     select_native(page, proc.pid, failure_folder)
                     page.locator("#title").fill("Synthetic write failure")
                     page.locator("#create").click()

@@ -44,6 +44,7 @@ def test_project_inputs_attachments_persist_and_are_isolated(app: Flask, tmp_pat
         f"/projects/{first}/update",
         data={
             "csrf_token": csrf,
+            "revision": "1",
             "title": "Taller Horizonte — cubierta piloto",
             "objective": "Organizar datos antes de evaluar opciones.",
             "scope": "Inventario inicial de información.",
