@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Synthetic PV balance integration — 2026-12-30
+
+CR-063 connects supplied synthetic AC energy intervals to the versioned project worker, adds a project-scoped SQLite record with source, boundary, assumptions, inputs, outputs, method and revisions, and prepares desktop controls. Linux CPython 3.12.16: seven isolated unittest cases and Python compileall passed; Node v24.24.0 PV and assistant UI-double tests and JavaScript syntax check passed. Full locked repository checks, Ruff, mypy, Rust compilation and native Windows Tauri verification were not available and remain pending. The UI has not been independently verified in Windows. No AI provider, real data, expenditure or milestone acceptance; I-012 and recovery limits remain open. See [evidence](evidence/PV_PROJECT_INTEGRATION_001.md).
+
 ## Bounded synthetic PV AC balance — 2026-12-30
 
 The founder authorized a narrow scientific increment using supplied synthetic AC demand and generation. An experimental Python calculation and predefined analytical cases have been added; this is not connected to the desktop or persistent project state. Linux CPython 3.12.16 isolated standard-library unittest execution passed four tests and compileall passed. Full locked pytest/Ruff/mypy, Windows and desktop tests remain pending. See [specification](evidence/PV_BALANCE_SPEC_001.md) and [evaluation](evidence/PV_BALANCE_EVALUATION_001.md). M1-R2 is unaccepted; general M2/M3 remain gated. No real project data, model, provider, service or expenditure. I-012 and backup/filesystem restrictions remain open.

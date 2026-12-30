@@ -1,5 +1,7 @@
 # Requirements Traceability
 
+> **Bounded synthetic PV increment:** DT-003, DT-004, DT-005 and DI-007 trace to the synthetic AC energy balance, versioned project request and project-scoped record. Python boundary and UI doubles were checked on Linux; native Windows Tauri integration, full suite, independent engineering review and real-data readiness remain unverified. See [evidence](evidence/PV_PROJECT_INTEGRATION_001.md). This does not accept M1-R2 or broadly authorize M2/M3.
+
 **M1-R2 continuation:** Founder selected experimental Tauri on 2026-12-20. DT-005/DI-005 project state and DT-009 application boundaries map to `application/projects.py`, the SQLite adapter, and CR-031. The desktop project-folder workflow and its tests remain pending; M1-R2 acceptance and G1 security/package/offline/accessibility evidence are not implied.
 
 CR-032 extends the same contract with project open and save; synthetic SQLite tests cover store reopening and project isolation. The native folder workflow, process controls and end-to-end desktop acceptance remain pending. These project records provide a future anchor for Logical Framework, WBS, schedule, budget, risk and reporting records; none is implemented by this change.

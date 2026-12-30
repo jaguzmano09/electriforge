@@ -1,5 +1,9 @@
 # Experimental Tauri project window
 
+## Synthetic AC PV balance (experimental)
+
+The desktop adds a synthetic-only AC interval energy balance. Open a synthetic folder project, save other pending edits, enter the source description, meter boundary, and 1–50 consecutive UTC intervals as `start | end | demand kWh | generation kWh`. **Calculate and save** records the inputs, assumptions, results, project revisions and time in a new SQLite record; **Review latest saved balance** shows the newest record. The feature uses supplied energy and does not model PV output, storage or export limits. Other records are stored but not yet browsable. A later project revision triggers a conservative review warning. This change has not been compiled or tested in native Windows Tauri; see [evidence](../docs/project-management/evidence/PV_PROJECT_INTEGRATION_001.md). No real project data is authorized.
+
 ## Experimental work breakdown structure (CR-057)
 
 For a synthetic folder project, create or open it, enter desktop activities, and add packages using one `code | parent code | title` per line (blank parent for a root). Link a uniquely named desktop activity using `activity | package code`. Save commits the hierarchy, links and other project fields together under the current project revision. The saved hierarchy appears below the editor. A missing parent, cycle, duplicate code or ambiguous/missing linked activity is rejected. If an activity is renamed or duplicated, update or remove its link in the same save. Historical browser activities are separate and are not linked automatically.

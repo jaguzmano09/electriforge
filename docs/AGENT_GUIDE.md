@@ -66,3 +66,7 @@ CR-060 stores optional duration estimates and predecessor links using stable pro
 ## Experimental critical-path handoff
 
 CR-061 adds a read-only, revision-bound calculation of a synthetic project critical subgraph under explicitly defined continuous elapsed-time assumptions. Preserve missing durations as unknown and distinguish 24-hour elapsed days from working days. The calculation does not schedule dates or allocate resources. See `project-management/evidence/M1_R2_CRITICAL_PATH_SPEC_001.md` and `M1_R2_CRITICAL_PATH_EVALUATION_001.md`. I-012 and synthetic-only, backup and filesystem limits remain open.
+
+## Synthetic PV project integration
+
+The bounded synthetic AC energy balance can be saved through the version-1 project worker using explicit source, AC boundary and UTC kWh interval inputs. The SQLite record contains original inputs, assumptions, method and project revisions. Native Windows compilation and desktop verification remain pending; see `project-management/evidence/PV_PROJECT_INTEGRATION_001.md`. The desktop UI displays only the latest stored record; this is not immutable history, engineering validation, a PV production model or authorization for real data. I-012 remains open.

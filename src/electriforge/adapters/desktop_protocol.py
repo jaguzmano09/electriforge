@@ -11,6 +11,7 @@ from electriforge.adapters.project_folder import (
     open_in_folder,
     recover_interrupted_creation,
 )
+from electriforge.adapters.pv_project_store import latest_pv_record, save_pv_record
 from electriforge.adapters.sqlite_workspace import WorkspaceStore
 from electriforge.application.assistant import SyntheticAssistant, request_proposal
 from electriforge.application.critical_path import calculate_critical_path
@@ -100,6 +101,8 @@ def handle_request(request: Any) -> dict[str, object]:
             "inspect_browser",
             "migrate_activity_ids",
             "critical_path",
+            "synthetic_pv_run",
+            "synthetic_pv_latest",
         }
         or not isinstance(folder, str)
     ):
@@ -107,6 +110,22 @@ def handle_request(request: Any) -> dict[str, object]:
     path = Path(folder)
     if operation == "inspect_browser":
         return inspect_browser_workspace(path)
+    if operation in {"synthetic_pv_run", "synthetic_pv_latest"}:
+        project_id, _ = open_in_folder(path)
+        revision = request.get("expected_revision")
+        if request.get("expected_project_id") != project_id or type(revision) is not int:
+            raise ValueError("Project identity and revision are required.")
+        database = WorkspaceStore(path).database
+        if operation == "synthetic_pv_run":
+            record = save_pv_record(database, project_id, revision, request.get("pv_data"))
+            return {
+                "version": 1,
+                "project_id": project_id,
+                "revision": revision + 1,
+                "record": record,
+            }
+        record = latest_pv_record(database, project_id, revision)
+        return {"version": 1, "project_id": project_id, "revision": revision, "record": record}
     if operation == "critical_path":
         project_id, _ = open_in_folder(path)
         snapshot = WorkspaceStore(path).desktop_snapshot(project_id)

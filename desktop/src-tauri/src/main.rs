@@ -76,7 +76,7 @@ async fn choose_folder(selected: State<'_, Selected>) -> Result<Option<String>, 
 
 #[tauri::command]
 async fn project_request(operation: String, project: serde_json::Value, management: Option<serde_json::Value>, register: Option<serde_json::Value>, wbs: Option<serde_json::Value>, activity_records: Option<serde_json::Value>, wbs_ids: Option<serde_json::Value>, wbs_dictionary: Option<serde_json::Value>, activity_dependencies: Option<serde_json::Value>, expected_revision: Option<u64>, expected_project_id: Option<String>, selected: State<'_, Selected>) -> Result<serde_json::Value, String> {
-    if !["create", "open", "save", "recover", "check_revision", "inspect_browser", "migrate_activity_ids", "critical_path"].contains(&operation.as_str()) { return Err("Unsupported operation".into()); }
+    if !["create", "open", "save", "recover", "check_revision", "inspect_browser", "migrate_activity_ids", "critical_path", "synthetic_pv_run", "synthetic_pv_latest"].contains(&operation.as_str()) { return Err("Unsupported operation".into()); }
     let folder = selected.0.lock().map_err(|_| "Selection lock failed")?.clone().ok_or("Select a folder first")?;
     let mut message = serde_json::json!({"version":1,"operation":operation,"folder":folder.to_string_lossy(),"project":project});
     if operation == "save" {
@@ -92,10 +92,13 @@ async fn project_request(operation: String, project: serde_json::Value, manageme
             if let Some(dependencies) = activity_dependencies { message["activity_dependencies"] = dependencies; }
         } else { return Err("Open the current project before saving".into()); }
     }
-    if operation == "migrate_activity_ids" || operation == "critical_path" {
+    if ["migrate_activity_ids", "critical_path", "synthetic_pv_run", "synthetic_pv_latest"].contains(&operation.as_str()) {
         if let (Some(revision), Some(project_id)) = (expected_revision, expected_project_id) {
             message["expected_revision"] = revision.into(); message["expected_project_id"] = project_id.into();
         } else { return Err("Open the current project before migration".into()); }
+    }
+    if operation == "synthetic_pv_run" {
+        message["pv_data"] = message["project"].clone();
     }
     execute_worker(message, Duration::from_secs(15), &AtomicBool::new(false))
 }

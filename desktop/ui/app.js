@@ -15,6 +15,7 @@ let pending = null;
 let activeAssistant = null;
 let nextAssistantId = 0;
 let activityLabels = new Map();
+let pvInputGeneration = 0;
 const assistantStatus = document.getElementById("assistant-status");
 function clearProposal() {
   generation++;
@@ -37,13 +38,16 @@ document.getElementById("assistant-enable").addEventListener("change", (event) =
   assistantStatus.textContent = "";
 });
 for (const name of [...names, ...managementNames, ...registerNames, "wbs-packages", "wbs-links", "wbs-dictionary", "activity-durations", "activity-edges", "assistant-context", "assistant-timeout"]) {
-  document.getElementById(name).addEventListener("input", () => { clearProposal(); if (!["assistant-context", "assistant-timeout"].includes(name)) dirty = true; });
+  document.getElementById(name).addEventListener("input", () => { clearProposal(); if (!["assistant-context", "assistant-timeout"].includes(name)) { dirty = true; document.getElementById("pv-output").textContent = "Project has unsaved changes; review the saved balance after saving or reopening."; } });
 }
+for (const name of ["pv-source", "pv-boundary", "pv-intervals"]) document.getElementById(name).addEventListener("input", () => { pvInputGeneration++; document.getElementById("pv-output").textContent = "Inputs changed; previously saved results remain unchanged."; });
 document.getElementById("choose").addEventListener("click", async () => {
   projectReady = false; projectId = null; projectRevision = null; stableActivities = false; dirty = false; document.getElementById("migrate-activities").disabled = true; document.getElementById("critical-path").disabled = true; folderGeneration++; clearProposal(); document.getElementById("assistant-context").value = ""; assistantStatus.textContent = "";
   for (const name of [...managementNames, ...registerNames, "wbs-packages", "wbs-links", "wbs-dictionary", "activity-durations", "activity-edges"]) { document.getElementById(name).value = ""; document.getElementById(name).disabled = true; }
   document.getElementById("wbs-view").textContent = "No packages.";
   document.getElementById("dependency-order").textContent = "No activities.";
+  for (const name of ["pv-source", "pv-boundary", "pv-intervals"]) document.getElementById(name).value = "";
+  document.getElementById("pv-output").textContent = "No balance selected.";
   document.getElementById("legacy-records").textContent = "Open a project to review historical activities and inputs.";
   try { const folder = await invoke("choose_folder"); document.getElementById("folder").textContent = folder || "No folder selected."; for (const name of names) document.getElementById(name).value = ""; status.textContent = ""; }
   catch (error) { status.textContent = String(error); }
@@ -134,6 +138,42 @@ document.getElementById("critical-path").addEventListener("click", async () => {
     output.textContent = `Experimental saved revision ${revision}; elapsed minutes, 24-hour days; no dates or resource leveling.\nProject duration: ${result.project_duration} min\nCritical path count: ${result.critical_path_count}\nCritical edges:\n${edges.join("\n") || "(none)"}\nActivities:\n${details.join("\n")}`;
   } catch (error) { if (current === generation && folder === folderGeneration) output.textContent = String(error); }
 });
+for (const operation of ["synthetic_pv_run", "synthetic_pv_latest"]) {
+  document.getElementById(operation === "synthetic_pv_run" ? "pv-run" : "pv-latest").addEventListener("click", async () => {
+    const output = document.getElementById("pv-output");
+    if (!projectReady) { output.textContent = "Open a synthetic project first."; return; }
+    if (dirty) { output.textContent = "Save or reopen project changes first."; return; }
+    const folder = folderGeneration, revision = projectRevision, selected = projectId;
+    const context = generation, inputGeneration = pvInputGeneration;
+    let pvData = null;
+    if (operation === "synthetic_pv_run") {
+      const lines = document.getElementById("pv-intervals").value.split(/\r?\n/).filter(line => line.trim());
+      if (lines.some(line => line.split("|").length !== 4)) { output.textContent = "Each interval needs four pipe-separated fields."; return; }
+      const intervals = lines.map(line => {
+        const parts = line.split("|").map(part => part.trim());
+        return {start: parts[0], end: parts[1], demand_kwh: parts[2], generation_kwh: parts[3]};
+      });
+      pvData = {source: document.getElementById("pv-source").value, boundary: document.getElementById("pv-boundary").value, intervals};
+    }
+    output.textContent = "Working on synthetic balance...";
+    try {
+      const reply = await invoke("project_request", {operation, project: pvData || {}, expectedProjectId: selected, expectedRevision: revision});
+      if (folder !== folderGeneration || selected !== projectId) return;
+      if (!reply.ok) { output.textContent = reply.error; return; }
+      if (reply.result.project_id !== selected) { output.textContent = "Project changed; reopen."; return; }
+      if (context !== generation || revision !== projectRevision) {
+        output.textContent = "Project or form changed; reopen before continuing. A balance may have been saved.";
+        return;
+      }
+      if (operation === "synthetic_pv_run") { projectRevision = reply.result.revision; clearProposal(); }
+      const record = reply.result.record;
+      if (!record) { output.textContent = "No synthetic balance saved for this project."; return; }
+      const stale = record.recorded_project_revision !== reply.result.revision;
+      const inputsChanged = inputGeneration !== pvInputGeneration;
+      output.textContent = (stale ? "Project changed since this balance was saved. Review its inputs and recalculate.\n" : "") + (inputsChanged ? "Inputs changed during the request; the saved record uses the inputs listed below.\n" : "") + JSON.stringify(record, null, 2);
+    } catch (error) { if (folder === folderGeneration) output.textContent = String(error); }
+  });
+}
 document.getElementById("assistant-propose").addEventListener("click", async () => {
   clearProposal();
   if (!projectReady) { assistantStatus.textContent = "Create or open a project first."; return; }
