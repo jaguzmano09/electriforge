@@ -131,3 +131,7 @@ For a synthetic project, define package codes and titles in the existing WBS edi
 ## Experimental activity dependencies
 
 For a synthetic project, migrate activities to stable IDs and save any new activities first. Enter duration lines as `activity ID | estimate | unit`, using `min`, `h`, or `day`; leave both estimate and unit empty for unknown. Enter dependency lines as `predecessor ID | successor ID`, save, and review the displayed valid ordering. Self-links, missing IDs and cycles are rejected. This is not a schedule or critical path. See `../docs/project-management/evidence/M1_R2_ACTIVITY_DEPENDENCIES_001.md` for compatibility and limits.
+
+## Experimental critical path
+
+For a synthetic project, save all activity durations and dependencies first, then select **Calculate experimental critical path**. Missing durations are listed instead of treated as zero. Results use finish-to-start links, no lag, continuous elapsed minutes and 24-hour days; the output shows one critical subgraph and its exact path count, activity times and float. Calculation reads the saved revision and does not save changes. It does not create calendar dates, working schedules or resource assignments. Reopen and recalculate after changes in another interface. See `../docs/project-management/evidence/M1_R2_CRITICAL_PATH_SPEC_001.md` and `../docs/project-management/evidence/M1_R2_CRITICAL_PATH_EVALUATION_001.md` for assumptions and limitations.

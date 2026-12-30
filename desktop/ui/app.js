@@ -14,9 +14,11 @@ let folderGeneration = 0;
 let pending = null;
 let activeAssistant = null;
 let nextAssistantId = 0;
+let activityLabels = new Map();
 const assistantStatus = document.getElementById("assistant-status");
 function clearProposal() {
   generation++;
+  document.getElementById("critical-path-result").textContent = "Not calculated.";
   if (activeAssistant !== null) {
     const id = activeAssistant; activeAssistant = null;
     void invoke("cancel_assistant", {id}).catch(() => {});
@@ -38,7 +40,7 @@ for (const name of [...names, ...managementNames, ...registerNames, "wbs-package
   document.getElementById(name).addEventListener("input", () => { clearProposal(); if (!["assistant-context", "assistant-timeout"].includes(name)) dirty = true; });
 }
 document.getElementById("choose").addEventListener("click", async () => {
-  projectReady = false; projectId = null; projectRevision = null; stableActivities = false; dirty = false; document.getElementById("migrate-activities").disabled = true; folderGeneration++; clearProposal(); document.getElementById("assistant-context").value = ""; assistantStatus.textContent = "";
+  projectReady = false; projectId = null; projectRevision = null; stableActivities = false; dirty = false; document.getElementById("migrate-activities").disabled = true; document.getElementById("critical-path").disabled = true; folderGeneration++; clearProposal(); document.getElementById("assistant-context").value = ""; assistantStatus.textContent = "";
   for (const name of [...managementNames, ...registerNames, "wbs-packages", "wbs-links", "wbs-dictionary", "activity-durations", "activity-edges"]) { document.getElementById(name).value = ""; document.getElementById(name).disabled = true; }
   document.getElementById("wbs-view").textContent = "No packages.";
   document.getElementById("dependency-order").textContent = "No activities.";
@@ -92,6 +94,8 @@ for (const operation of ["create", "open", "save", "recover", "migrate_activity_
       document.getElementById("activity-edges").value = deps.edges.map(item => `${item.predecessor} | ${item.successor}`).join("\n");
       document.getElementById("activity-durations").disabled = !stableActivities; document.getElementById("activity-edges").disabled = !stableActivities;
       const activityNames = new Map((result.result.activity_records || []).map(item => [item.id, item.title]));
+      activityLabels = activityNames;
+      document.getElementById("critical-path").disabled = !stableActivities;
       document.getElementById("dependency-order").textContent = (result.result.dependency_order || []).map(id => `${id} | ${activityNames.get(id) || id}`).join("\n") || "No activities.";
       const structure = stableActivities ? result.result.wbs_ids : result.result.wbs;
       document.getElementById("wbs-packages").value = structure.packages.map(item => `${item.code} | ${item.parent} | ${item.title}`).join("\n");
@@ -110,6 +114,26 @@ for (const operation of ["create", "open", "save", "recover", "migrate_activity_
     } catch (error) { if (currentFolder === folderGeneration) status.textContent = String(error); }
   });
 }
+document.getElementById("critical-path").addEventListener("click", async () => {
+  const output = document.getElementById("critical-path-result");
+  if (!projectReady || !stableActivities) { output.textContent = "Open a project with stable activity IDs first."; return; }
+  if (dirty) { output.textContent = "Save or reopen the project before calculating."; return; }
+  const current = generation, folder = folderGeneration, revision = projectRevision, selected = projectId;
+  output.textContent = "Calculating saved revision...";
+  try {
+    const reply = await invoke("project_request", {operation: "critical_path", project: {}, expectedProjectId: selected, expectedRevision: revision});
+    if (current !== generation || folder !== folderGeneration || revision !== projectRevision) return;
+    if (!reply.ok) { output.textContent = reply.error; return; }
+    const result = reply.result;
+    if (result.project_id !== selected || result.revision !== revision) { output.textContent = "Project changed; reopen before calculating."; return; }
+    const label = id => `${id} | ${activityLabels.get(id) || id}`;
+    if (result.status === "incomplete") { output.textContent = "Missing duration estimates (unknown, not zero):\n" + result.missing_activity_ids.map(label).join("\n"); return; }
+    if (result.status !== "complete") { output.textContent = "Invalid calculation response."; return; }
+    const details = result.activities.map(item => `${label(item.id)}: ES ${item.earliest_start}, EF ${item.earliest_finish}, LS ${item.latest_start}, LF ${item.latest_finish}, float ${item.total_float} min${item.critical ? " [critical]" : ""}`);
+    const edges = result.critical_edges.map(item => `${item.predecessor} -> ${item.successor}`);
+    output.textContent = `Experimental saved revision ${revision}; elapsed minutes, 24-hour days; no dates or resource leveling.\nProject duration: ${result.project_duration} min\nCritical path count: ${result.critical_path_count}\nCritical edges:\n${edges.join("\n") || "(none)"}\nActivities:\n${details.join("\n")}`;
+  } catch (error) { if (current === generation && folder === folderGeneration) output.textContent = String(error); }
+});
 document.getElementById("assistant-propose").addEventListener("click", async () => {
   clearProposal();
   if (!projectReady) { assistantStatus.textContent = "Create or open a project first."; return; }

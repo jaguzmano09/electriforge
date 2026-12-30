@@ -295,6 +295,27 @@ def main() -> None:
                         )
                         order = page.locator("#dependency-order").inner_text()
                         assert order.index(second_id) < order.index(activity_id)
+                        page.locator("#critical-path").click()
+                        expect(page.locator("#critical-path-result")).to_contain_text(
+                            f"{activity_id} | Renamed activity {index}", timeout=20000
+                        )
+                        expect(page.locator("#critical-path-result")).to_contain_text(
+                            "Missing duration"
+                        )
+                        page.locator("#activity-durations").fill(
+                            f"{activity_id} | 2 | min\n{second_id} | 1.5 | h"
+                        )
+                        page.locator("#save").click()
+                        expect(page.locator("#status")).to_have_text(
+                            "Project save completed.", timeout=20000
+                        )
+                        page.locator("#critical-path").click()
+                        expect(page.locator("#critical-path-result")).to_contain_text(
+                            "Project duration: 92 min", timeout=20000
+                        )
+                        expect(page.locator("#critical-path-result")).to_contain_text(
+                            "Critical path count: 1"
+                        )
                         page.locator("#activity-edges").fill(
                             f"{second_id} | {activity_id}\n{activity_id} | {second_id}"
                         )
@@ -314,7 +335,7 @@ def main() -> None:
                         )
                         first, second = saved_ids[index]
                         expect(page.locator("#activity-durations")).to_have_value(
-                            f"{first} |  | \n{second} | 1.5 | h"
+                            f"{first} | 2 | min\n{second} | 1.5 | h"
                         )
                         expect(page.locator("#activity-edges")).to_have_value(f"{second} | {first}")
                         order = page.locator("#dependency-order").inner_text()

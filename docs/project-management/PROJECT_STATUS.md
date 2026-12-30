@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Experimental critical-path calculation — 2026-12-30
+
+CR-061 adds a founder-authorized, synthetic-only, deterministic elapsed-time critical-path calculation over stable activities and finish-to-start links. Unknown durations block calculation; no dates, calendars or resources are inferred. Windows x64 verification passed 40 Python tests, six Rust tests, preregistered hand-derived cases, 1,024 enumerated small graph cases, and normal Tauri/assistant regressions. See `evidence/M1_R2_CRITICAL_PATH_SPEC_001.md` and `evidence/M1_R2_CRITICAL_PATH_EVALUATION_001.md`. I-012, backup/filesystem limits, real-data restrictions and M1-R2 acceptance remain open. USD 0.
+
 ## Experimental activity dependencies — 2026-12-30
 
 CR-060 adds optional unit-bearing duration estimates and predecessor links using stable activity IDs, with a reviewable topological order and revision-checked persistence. Unknown durations remain null; cycles and missing IDs are rejected. Windows x64 synthetic tests passed: 30 Python tests, six Rust tests, normal Tauri two-project restart and cycle rejection, assistant regressions, Ruff and mypy. See `evidence/M1_R2_ACTIVITY_DEPENDENCIES_001.md`. No schedule or critical path is calculated. I-012, backup/filesystem limits, real-data restrictions and M1-R2 acceptance remain open. USD 0.

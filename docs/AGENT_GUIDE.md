@@ -62,3 +62,7 @@ CR-059 adds an optional per-package dictionary, saved transactionally with the p
 ## Desktop activity dependency handoff
 
 CR-060 stores optional duration estimates and predecessor links using stable project-local activity IDs with revision checks. Preserve unknown values, older-client compatibility and graph validation. The displayed dependency order is not a schedule. See `project-management/evidence/M1_R2_ACTIVITY_DEPENDENCIES_001.md`. I-012 and synthetic-only, backup and filesystem limits remain open.
+
+## Experimental critical-path handoff
+
+CR-061 adds a read-only, revision-bound calculation of a synthetic project critical subgraph under explicitly defined continuous elapsed-time assumptions. Preserve missing durations as unknown and distinguish 24-hour elapsed days from working days. The calculation does not schedule dates or allocate resources. See `project-management/evidence/M1_R2_CRITICAL_PATH_SPEC_001.md` and `M1_R2_CRITICAL_PATH_EVALUATION_001.md`. I-012 and synthetic-only, backup and filesystem limits remain open.

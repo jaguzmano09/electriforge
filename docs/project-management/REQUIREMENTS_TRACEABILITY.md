@@ -85,3 +85,5 @@ CR-058 extends DT-005/DI-005 revision-checked project records and DI-012 project
 CR-059 extends DT-005/DI-005 and DI-012 project-management records with a revision-checked, optional WBS dictionary. Package hierarchy and activity identity remain authoritative; schedule, resources, budget and reporting remain future work. See `evidence/M1_R2_WBS_DICTIONARY_001.md` for tests and limitations.
 
 CR-060 extends DT-005/DI-005 and DI-012 project-management records with revision-checked activity estimates and predecessor relationships. Validation and synthetic evidence are in `evidence/M1_R2_ACTIVITY_DEPENDENCIES_001.md`; a topological order is not a schedule or critical path.
+
+CR-061 extends DT-005/DI-005 and DI-012 with a founder-authorized synthetic critical-path experiment over CR-060 dependencies. Hand-derived acceptance cases and implementation evidence are in `evidence/M1_R2_CRITICAL_PATH_SPEC_001.md` and `evidence/M1_R2_CRITICAL_PATH_EVALUATION_001.md`; no calendar scheduling, real-data readiness or M2–M7 authorization is implied.

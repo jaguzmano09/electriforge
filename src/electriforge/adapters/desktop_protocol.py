@@ -13,6 +13,7 @@ from electriforge.adapters.project_folder import (
 )
 from electriforge.adapters.sqlite_workspace import WorkspaceStore
 from electriforge.application.assistant import SyntheticAssistant, request_proposal
+from electriforge.application.critical_path import calculate_critical_path
 from electriforge.domain.workspace import Project
 
 
@@ -98,6 +99,7 @@ def handle_request(request: Any) -> dict[str, object]:
             "check_revision",
             "inspect_browser",
             "migrate_activity_ids",
+            "critical_path",
         }
         or not isinstance(folder, str)
     ):
@@ -105,6 +107,23 @@ def handle_request(request: Any) -> dict[str, object]:
     path = Path(folder)
     if operation == "inspect_browser":
         return inspect_browser_workspace(path)
+    if operation == "critical_path":
+        project_id, _ = open_in_folder(path)
+        snapshot = WorkspaceStore(path).desktop_snapshot(project_id)
+        if (
+            request.get("expected_project_id") != project_id
+            or type(request.get("expected_revision")) is not int
+            or request["expected_revision"] != snapshot["revision"]
+        ):
+            raise ValueError("Project changed; reopen before calculating.")
+        records = snapshot["activity_records"]
+        if not isinstance(records, list):
+            raise ValueError("Migrate activities to stable IDs before calculating.")
+        result = calculate_critical_path(
+            [item["id"] for item in records],
+            cast(dict[str, Any], snapshot["activity_dependencies"]),
+        )
+        return {"version": 1, "project_id": project_id, "revision": snapshot["revision"], **result}
     if operation == "migrate_activity_ids":
         project_id, _ = open_in_folder(path)
         if (
