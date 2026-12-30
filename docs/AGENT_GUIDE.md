@@ -50,3 +50,7 @@ Knowledge remains scoped: general science, reviewed specialization knowledge, pr
 ## Codex kickoff
 
 Start M1-R2.1 review, then the equal Tauri/Electron experiment (M1-R2.2). Respect gate G1: no framework is preselected. After founder selection, implement the native shell and Python application boundary progressively, preserving the historical browser regression. The detailed work order is [M1-R2](project-management/milestones/M1_R2_IMPLEMENTATION_PLAN.md). Keep English repository records and report to Javier in Spanish.
+
+## Desktop activity identity handoff
+
+CR-058 adds explicit, revision-checked migration of uniquely resolvable desktop activity/WBS links to project-local IDs; see `project-management/evidence/M1_R2_ACTIVITY_IDENTITY_001.md`. Preserve ambiguous legacy data for review, historical browser records separately, and reject stale saves. Project revision is not immutable history. I-012, backup/filesystem limitations and synthetic-only restrictions remain open.

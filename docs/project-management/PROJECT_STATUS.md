@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Stable desktop activity identity — 2026-12-30
+
+CR-058 adds explicit revision-checked migration of unambiguous desktop activity/WBS links to project-local IDs, rename-safe links, and preservation of ambiguous records for review. On Windows x64, 26 Python tests, six Rust tests, the normal Tauri native-dialog/two-project/reopen/migration probe, the assistant probe, Node doubles, Ruff and mypy passed; see `evidence/M1_R2_ACTIVITY_IDENTITY_001.md` for methods and limits. Historical browser records remain separate. I-012, backup and filesystem limits, real-data restrictions and M1-R2 acceptance remain open. USD 0.
+
 ## Experimental desktop WBS — 2026-12-29
 
 From clean `main` and origin at `96f28ca3b53581c277b02b6d0765e11aa81bc0fe`, CR-057 adds a bounded project-local package hierarchy and links to uniquely named desktop activities, saved under the existing revision transaction. Windows x64 normal Tauri automation verified two-project creation, cycle rejection, normal close/restart and independent WBS recovery; assistant and historical browser-preview regressions passed. Twenty-four Python tests, six Rust tests, Node UI doubles, Ruff, mypy and diff checks passed. Text-based links require coordinated edits when activities change; the browser's historical activities remain separate. I-012, backup limitations, real-data restrictions and M1-R2 acceptance remain open; USD 0. See `evidence/M1_R2_WBS_001.md`.

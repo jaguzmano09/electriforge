@@ -90,13 +90,34 @@ def handle_request(request: Any) -> dict[str, object]:
     if (
         not isinstance(operation, str)
         or operation
-        not in {"create", "open", "save", "recover", "check_revision", "inspect_browser"}
+        not in {
+            "create",
+            "open",
+            "save",
+            "recover",
+            "check_revision",
+            "inspect_browser",
+            "migrate_activity_ids",
+        }
         or not isinstance(folder, str)
     ):
         raise ValueError("Invalid operation or folder.")
     path = Path(folder)
     if operation == "inspect_browser":
         return inspect_browser_workspace(path)
+    if operation == "migrate_activity_ids":
+        project_id, _ = open_in_folder(path)
+        if (
+            request.get("expected_project_id") != project_id
+            or type(request.get("expected_revision")) is not int
+        ):
+            raise ValueError("Project identity and revision required for migration.")
+        WorkspaceStore(path).migrate_activity_ids(project_id, request["expected_revision"])
+        return {
+            "version": 1,
+            "project_id": project_id,
+            **WorkspaceStore(path).desktop_snapshot(project_id),
+        }
     if operation in {"create", "save"}:
         data = request.get("project")
         names = ("title", "objective", "scope", "exclusions")
@@ -117,7 +138,15 @@ def handle_request(request: Any) -> dict[str, object]:
             records = request.get("management")
             register = request.get("register")
             wbs = request.get("wbs")
-            if records is None and register is None and wbs is None:
+            activity_records = request.get("activity_records")
+            wbs_ids = request.get("wbs_ids")
+            if (
+                records is None
+                and register is None
+                and wbs is None
+                and activity_records is None
+                and wbs_ids is None
+            ):
                 if not WorkspaceStore(path).update_project_if_revision(
                     project_id, project, revision
                 ):
@@ -127,6 +156,8 @@ def handle_request(request: Any) -> dict[str, object]:
                     not isinstance(records, dict)
                     or (register is not None and not isinstance(register, dict))
                     or (wbs is not None and not isinstance(wbs, dict))
+                    or (activity_records is not None and not isinstance(activity_records, list))
+                    or (wbs_ids is not None and not isinstance(wbs_ids, dict))
                 ):
                     raise ValueError("Invalid management records or register.")
                 WorkspaceStore(path).save_desktop_snapshot(
@@ -136,6 +167,8 @@ def handle_request(request: Any) -> dict[str, object]:
                     revision,
                     cast(dict[str, list[dict[str, str]]] | None, register),
                     cast(dict[str, object] | None, wbs),
+                    cast(list[dict[str, str]] | None, activity_records),
+                    cast(dict[str, object] | None, wbs_ids),
                 )
     elif operation == "recover":
         project_id, project = recover_interrupted_creation(path)

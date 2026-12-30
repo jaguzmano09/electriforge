@@ -60,3 +60,8 @@ def validate_wbs(value: Any, activities: list[str]) -> None:
                 "WBS link requires one uniquely named activity and an existing package."
             )
         linked.add(activity)
+
+
+def validate_stable_wbs(value: Any, ids: list[str]) -> None:
+    """Reuse hierarchy rules with activity IDs as unambiguous link keys."""
+    validate_wbs(value, ids)

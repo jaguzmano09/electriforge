@@ -75,18 +75,25 @@ async fn choose_folder(selected: State<'_, Selected>) -> Result<Option<String>, 
 }
 
 #[tauri::command]
-async fn project_request(operation: String, project: serde_json::Value, management: Option<serde_json::Value>, register: Option<serde_json::Value>, wbs: Option<serde_json::Value>, expected_revision: Option<u64>, expected_project_id: Option<String>, selected: State<'_, Selected>) -> Result<serde_json::Value, String> {
-    if !["create", "open", "save", "recover", "check_revision", "inspect_browser"].contains(&operation.as_str()) { return Err("Unsupported operation".into()); }
+async fn project_request(operation: String, project: serde_json::Value, management: Option<serde_json::Value>, register: Option<serde_json::Value>, wbs: Option<serde_json::Value>, activity_records: Option<serde_json::Value>, wbs_ids: Option<serde_json::Value>, expected_revision: Option<u64>, expected_project_id: Option<String>, selected: State<'_, Selected>) -> Result<serde_json::Value, String> {
+    if !["create", "open", "save", "recover", "check_revision", "inspect_browser", "migrate_activity_ids"].contains(&operation.as_str()) { return Err("Unsupported operation".into()); }
     let folder = selected.0.lock().map_err(|_| "Selection lock failed")?.clone().ok_or("Select a folder first")?;
     let mut message = serde_json::json!({"version":1,"operation":operation,"folder":folder.to_string_lossy(),"project":project});
     if operation == "save" {
-        if let (Some(records), Some(revision), Some(project_id)) = (management, expected_revision, expected_project_id) {
+        if let (Some(records), Some(revision), Some(project_id)) = (management, expected_revision, expected_project_id.clone()) {
             message["management"] = records;
             message["expected_revision"] = revision.into();
             message["expected_project_id"] = project_id.into();
             if let Some(register) = register { message["register"] = register; }
             if let Some(wbs) = wbs { message["wbs"] = wbs; }
+            if let Some(records) = activity_records { message["activity_records"] = records; }
+            if let Some(links) = wbs_ids { message["wbs_ids"] = links; }
         } else { return Err("Open the current project before saving".into()); }
+    }
+    if operation == "migrate_activity_ids" {
+        if let (Some(revision), Some(project_id)) = (expected_revision, expected_project_id) {
+            message["expected_revision"] = revision.into(); message["expected_project_id"] = project_id.into();
+        } else { return Err("Open the current project before migration".into()); }
     }
     execute_worker(message, Duration::from_secs(15), &AtomicBool::new(false))
 }

@@ -244,6 +244,31 @@ def main() -> None:
                         expect(page.locator("#wbs-view")).to_contain_text(
                             f"Activity: Edited activity {index}"
                         )
+                        page.locator("#migrate-activities").click()
+                        expect(page.locator("#status")).to_have_text(
+                            "Project migrate_activity_ids completed.", timeout=20000
+                        )
+                        activity_id = page.locator("#activities").input_value().split(" | ")[0]
+                        assert len(activity_id) == 32
+                        expect(page.locator("#wbs-links")).to_have_value(f"{activity_id} | 1.1")
+                        page.locator("#activities").fill(
+                            f"{activity_id} | Renamed activity {index}\nnew | Added activity {index}"
+                        )
+                        page.locator("#save").click()
+                        expect(page.locator("#status")).to_have_text(
+                            "Project save completed.", timeout=20000
+                        )
+                        page.locator("#open").click()
+                        expect(page.locator("#status")).to_have_text(
+                            "Project open completed.", timeout=20000
+                        )
+                        activity_lines = page.locator("#activities").input_value().splitlines()
+                        assert activity_lines[0] == f"{activity_id} | Renamed activity {index}"
+                        assert len(activity_lines[1].split(" | ")[0]) == 32
+                        assert activity_lines[1].endswith(f" | Added activity {index}")
+                        expect(page.locator("#wbs-view")).to_contain_text(
+                            f"Activity: Renamed activity {index}"
+                        )
                 if run == 1:
                     select_native(page, proc.pid, browser_folder)
                     page.locator("#inspect-browser").click()

@@ -4,9 +4,10 @@ import hashlib
 import json
 import sqlite3
 from pathlib import Path
+from typing import Any, cast
 from uuid import uuid4
 
-from electriforge.domain.wbs import validate_wbs
+from electriforge.domain.wbs import validate_stable_wbs, validate_wbs
 from electriforge.domain.workspace import Project
 
 
@@ -110,6 +111,15 @@ class WorkspaceStore:
                     project_id TEXT PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
                     document TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS desktop_activity_identity (
+                    project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+                    position INTEGER NOT NULL, activity_id TEXT NOT NULL, content TEXT NOT NULL,
+                    PRIMARY KEY(project_id,position), UNIQUE(project_id,activity_id)
+                );
+                CREATE TABLE IF NOT EXISTS desktop_wbs_identity (
+                    project_id TEXT PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
+                    document TEXT NOT NULL, legacy_document TEXT NOT NULL
+                );
                 """
             )
 
@@ -145,6 +155,13 @@ class WorkspaceStore:
             wbs_row = db.execute(
                 "SELECT document FROM desktop_wbs WHERE project_id=?", (project_id,)
             ).fetchone()
+            stable = db.execute(
+                "SELECT document FROM desktop_wbs_identity WHERE project_id=?", (project_id,)
+            ).fetchone()
+            identities = db.execute(
+                "SELECT activity_id,content FROM desktop_activity_identity WHERE project_id=? ORDER BY position",
+                (project_id,),
+            ).fetchall()
         management: dict[str, list[str]] = {"activities": [], "assumptions": [], "pending": []}
         for item in items:
             management[item["kind"]].append(item["content"])
@@ -163,12 +180,71 @@ class WorkspaceStore:
             "management": management,
             "register": register,
             "wbs": json.loads(wbs_row["document"]) if wbs_row else {"packages": [], "links": []},
+            "activity_records": [
+                {"id": item["activity_id"], "title": item["content"]} for item in identities
+            ]
+            if stable
+            else None,
+            "wbs_ids": json.loads(stable["document"]) if stable else None,
             "legacy": {
                 "activities": [dict(item) for item in activities],
                 "inputs": [dict(item) for item in inputs],
                 "attachments": [dict(item) for item in attachments],
             },
         }
+
+    def migrate_activity_ids(self, project_id: str, revision: int) -> None:
+        """Explicitly migrate unambiguous legacy links; preserve the original WBS."""
+        if type(revision) is not int or revision < 1:
+            raise ValueError("Invalid project revision.")
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            current = db.execute(
+                "SELECT revision FROM projects WHERE id=?", (project_id,)
+            ).fetchone()
+            if current is None or current["revision"] != revision:
+                raise ValueError("Project changed; reopen before migration.")
+            if db.execute(
+                "SELECT 1 FROM desktop_wbs_identity WHERE project_id=?", (project_id,)
+            ).fetchone():
+                raise ValueError("Activity IDs are already migrated.")
+            rows = db.execute(
+                "SELECT content FROM desktop_management WHERE project_id=? AND kind='activities' ORDER BY position",
+                (project_id,),
+            ).fetchall()
+            activities = [row["content"] for row in rows]
+            old = db.execute(
+                "SELECT document FROM desktop_wbs WHERE project_id=?", (project_id,)
+            ).fetchone()
+            try:
+                legacy = json.loads(old["document"]) if old else {"packages": [], "links": []}
+                validate_wbs(legacy, activities)
+            except (ValueError, TypeError, KeyError) as error:
+                raise ValueError(
+                    "Legacy WBS conflict; preserve and review the activities and links before migration."
+                ) from error
+            records = [{"id": uuid4().hex, "title": title} for title in activities]
+            by_title = {item["title"]: item["id"] for item in records}
+            stable = {
+                "packages": legacy["packages"],
+                "links": [
+                    {"activity": by_title[item["activity"]], "package": item["package"]}
+                    for item in legacy["links"]
+                ],
+            }
+            validate_stable_wbs(stable, [item["id"] for item in records])
+            db.executemany(
+                "INSERT INTO desktop_activity_identity(project_id,position,activity_id,content) VALUES(?,?,?,?)",
+                ((project_id, i, item["id"], item["title"]) for i, item in enumerate(records)),
+            )
+            db.execute(
+                "INSERT INTO desktop_wbs_identity(project_id,document,legacy_document) VALUES(?,?,?)",
+                (project_id, json.dumps(stable), json.dumps(legacy)),
+            )
+            db.execute(
+                "UPDATE projects SET revision=revision+1,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?",
+                (project_id,),
+            )
 
     def save_desktop_snapshot(
         self,
@@ -178,6 +254,8 @@ class WorkspaceStore:
         revision: int,
         register: dict[str, list[dict[str, str]]] | None = None,
         wbs: dict[str, object] | None = None,
+        activity_records: list[dict[str, str]] | None = None,
+        wbs_ids: dict[str, object] | None = None,
     ) -> None:
         project.validate()
         if type(revision) is not int or revision < 1:
@@ -228,10 +306,55 @@ class WorkspaceStore:
                         raise ValueError(
                             "Invalid project register entry; use a valid status and description."
                         )
-        if wbs is not None:
+        if (activity_records is None) != (wbs_ids is None):
+            raise ValueError("Activity IDs and WBS links must be supplied together.")
+        if activity_records is not None:
+            if not isinstance(activity_records, list) or len(activity_records) > 100:
+                raise ValueError("Invalid activity records.")
+            ids = []
+            for item in activity_records:
+                if (
+                    not isinstance(item, dict)
+                    or set(item) != {"id", "title"}
+                    or not isinstance(item["id"], str)
+                    or len(item["id"]) != 32
+                    or any(c not in "0123456789abcdef" for c in item["id"])
+                    or not isinstance(item["title"], str)
+                    or not item["title"].strip()
+                    or len(item["title"]) > 500
+                    or any(c in item["title"] for c in "|\r\n")
+                ):
+                    raise ValueError("Invalid activity identity or title.")
+                ids.append(item["id"])
+            if (
+                len(ids) != len(set(ids))
+                or [item["title"] for item in activity_records] != management["activities"]
+            ):
+                raise ValueError("Duplicate activity IDs or mismatched activity records.")
+            validate_stable_wbs(wbs_ids, ids)
+        elif wbs is not None:
             validate_wbs(wbs, management["activities"])
         with self.connect() as db:
-            if wbs is None:
+            stable = db.execute(
+                "SELECT document FROM desktop_wbs_identity WHERE project_id=?", (project_id,)
+            ).fetchone()
+            if stable and activity_records is None:
+                old = db.execute(
+                    "SELECT content FROM desktop_activity_identity WHERE project_id=? ORDER BY position",
+                    (project_id,),
+                ).fetchall()
+                legacy = db.execute(
+                    "SELECT document FROM desktop_wbs WHERE project_id=?", (project_id,)
+                ).fetchone()
+                if [item["content"] for item in old] != management["activities"] or (
+                    wbs is not None and (not legacy or json.loads(legacy["document"]) != wbs)
+                ):
+                    raise ValueError(
+                        "This project uses activity IDs; reopen with the current desktop before changing activities or WBS."
+                    )
+            if not stable and activity_records is not None:
+                raise ValueError("Migrate activity IDs before saving identity-based records.")
+            if not stable and wbs is None:
                 existing = db.execute(
                     "SELECT document FROM desktop_wbs WHERE project_id=?", (project_id,)
                 ).fetchone()
@@ -271,6 +394,35 @@ class WorkspaceStore:
                 db.execute(
                     "INSERT INTO desktop_wbs(project_id,document) VALUES(?,?) ON CONFLICT(project_id) DO UPDATE SET document=excluded.document",
                     (project_id, json.dumps(wbs)),
+                )
+            if activity_records is not None:
+                db.execute(
+                    "DELETE FROM desktop_activity_identity WHERE project_id=?", (project_id,)
+                )
+                db.executemany(
+                    "INSERT INTO desktop_activity_identity(project_id,position,activity_id,content) VALUES(?,?,?,?)",
+                    (
+                        (project_id, i, item["id"], item["title"])
+                        for i, item in enumerate(activity_records)
+                    ),
+                )
+                db.execute(
+                    "UPDATE desktop_wbs_identity SET document=? WHERE project_id=?",
+                    (json.dumps(wbs_ids), project_id),
+                )
+                by_id = {item["id"]: item["title"] for item in activity_records}
+                assert wbs_ids is not None
+                stable_links = cast(list[dict[str, Any]], wbs_ids["links"])
+                projected = {
+                    "packages": wbs_ids["packages"],
+                    "links": [
+                        {"activity": by_id[item["activity"]], "package": item["package"]}
+                        for item in stable_links
+                    ],
+                }
+                db.execute(
+                    "INSERT INTO desktop_wbs(project_id,document) VALUES(?,?) ON CONFLICT(project_id) DO UPDATE SET document=excluded.document",
+                    (project_id, json.dumps(projected)),
                 )
 
     def project_dir(self, project_id: str) -> Path:

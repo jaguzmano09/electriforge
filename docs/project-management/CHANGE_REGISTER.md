@@ -71,3 +71,5 @@ This register tracks proposed or approved changes to the ElectriForge project ba
 3. Identify dependencies and acceptance evidence; assess whether founder approval is required.
 4. Do not implement a consequential change before approval. Update `DECISIONS.md` if it changes a decision; update requirements/roadmap/WBS and status if it changes scope.
 5. Preserve rejected/deferred requests and link the resulting change, review and evidence. Do not rewrite prior history.
+
+| CR-058 | 2026-12-30 | Add stable project-local activity IDs and explicit migration of uniquely resolvable desktop WBS links | Preserve links through renaming; reject ambiguous migration, linked deletions, incompatible old-client changes and stale saves without overwriting project records. Keep original WBS projection and browser records. | Founder scoped M1-R2 authorization | Implemented and verified with synthetic projects; methods, exact commands and limitations in `evidence/M1_R2_ACTIVITY_IDENTITY_001.md`. I-012, backup/filesystem and real-data limitations remain open. USD 0; no milestone acceptance. |

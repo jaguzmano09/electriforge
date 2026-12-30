@@ -7,6 +7,8 @@ const registerNames = ["requirements", "decisions", "risks"];
 let projectReady = false;
 let projectId = null;
 let projectRevision = null;
+let stableActivities = false;
+let dirty = false;
 let generation = 0;
 let folderGeneration = 0;
 let pending = null;
@@ -33,10 +35,10 @@ document.getElementById("assistant-enable").addEventListener("change", (event) =
   assistantStatus.textContent = "";
 });
 for (const name of [...names, ...managementNames, ...registerNames, "wbs-packages", "wbs-links", "assistant-context", "assistant-timeout"]) {
-  document.getElementById(name).addEventListener("input", clearProposal);
+  document.getElementById(name).addEventListener("input", () => { clearProposal(); if (!["assistant-context", "assistant-timeout"].includes(name)) dirty = true; });
 }
 document.getElementById("choose").addEventListener("click", async () => {
-  projectReady = false; projectId = null; projectRevision = null; folderGeneration++; clearProposal(); document.getElementById("assistant-context").value = ""; assistantStatus.textContent = "";
+  projectReady = false; projectId = null; projectRevision = null; stableActivities = false; dirty = false; document.getElementById("migrate-activities").disabled = true; folderGeneration++; clearProposal(); document.getElementById("assistant-context").value = ""; assistantStatus.textContent = "";
   for (const name of [...managementNames, ...registerNames, "wbs-packages", "wbs-links"]) { document.getElementById(name).value = ""; document.getElementById(name).disabled = true; }
   document.getElementById("wbs-view").textContent = "No packages.";
   document.getElementById("legacy-records").textContent = "Open a project to review historical activities and inputs.";
@@ -54,34 +56,45 @@ document.getElementById("inspect-browser").addEventListener("click", async () =>
     status.textContent = "Historical workspace displayed read only; no records were merged.";
   } catch (error) { if (currentFolder === folderGeneration) status.textContent = String(error); }
 });
-for (const operation of ["create", "open", "save", "recover"]) {
-  document.getElementById(operation).addEventListener("click", async () => {
+for (const operation of ["create", "open", "save", "recover", "migrate_activity_ids"]) {
+  document.getElementById(operation === "migrate_activity_ids" ? "migrate-activities" : operation).addEventListener("click", async () => {
+    if (operation === "migrate_activity_ids" && dirty) { status.textContent = "Save or reopen the project before migration."; return; }
     clearProposal();
     const currentFolder = folderGeneration;
     if (operation !== "save") projectReady = false;
     const project = Object.fromEntries(names.map(name => [name, document.getElementById(name).value]));
     const management = Object.fromEntries(managementNames.map(name => [name, document.getElementById(name).value.split(/\r?\n/).map(item => item.trim()).filter(Boolean)]));
+    let activityRecords = null;
+    if (stableActivities && operation === "save") {
+      activityRecords = management.activities.map(line => { const split = line.indexOf("|"); const id = split < 0 ? "" : line.slice(0, split).trim(); return {id: id === "new" ? window.crypto.randomUUID().replaceAll("-", "") : id, title: split < 0 ? "" : line.slice(split + 1).trim()}; });
+      management.activities = activityRecords.map(item => item.title);
+    }
     const register = Object.fromEntries(registerNames.map(name => [name, document.getElementById(name).value.split(/\r?\n/).map(item => item.trim()).filter(Boolean).map(item => { const split = item.indexOf("|"); return {status: split < 0 ? "" : item.slice(0, split).trim(), description: split < 0 ? item : item.slice(split + 1).trim()}; })]));
     const lines = name => document.getElementById(name).value.split(/\r?\n/).map(item => item.trim()).filter(Boolean);
     const wbs = {packages: lines("wbs-packages").map(line => { const parts = line.split("|"); return {code: (parts[0] || "").trim(), parent: (parts[1] || "").trim(), title: parts.length === 3 ? parts[2].trim() : ""}; }), links: lines("wbs-links").map(line => { const parts = line.split("|"); return {activity: (parts[0] || "").trim(), package: parts.length === 2 ? parts[1].trim() : ""}; })};
     status.textContent = "Working...";
     try {
-      const result = await invoke("project_request", {operation, project, management, register, wbs, expectedRevision: projectRevision, expectedProjectId: projectId});
+      const result = await invoke("project_request", {operation, project, management, register, wbs: stableActivities ? null : wbs, activityRecords, wbsIds: stableActivities && operation === "save" ? wbs : null, expectedRevision: projectRevision, expectedProjectId: projectId});
       if (currentFolder !== folderGeneration) return;
       if (!result.ok) { status.textContent = result.error; return; }
       for (const name of names) document.getElementById(name).value = result.result.project[name];
       for (const name of managementNames) { document.getElementById(name).value = result.result.management[name].join("\n"); document.getElementById(name).disabled = false; }
       for (const name of registerNames) { document.getElementById(name).value = result.result.register[name].map(item => `${item.status} | ${item.description}`).join("\n"); document.getElementById(name).disabled = false; }
-      const structure = result.result.wbs;
+      stableActivities = Array.isArray(result.result.activity_records);
+      if (stableActivities) document.getElementById("activities").value = result.result.activity_records.map(item => `${item.id} | ${item.title}`).join("\n");
+      document.getElementById("activity-format").textContent = stableActivities ? "One per line: activity ID | title. Add with new | title, then save to obtain an ID." : "Before migration: one activity per line.";
+      document.getElementById("migrate-activities").disabled = stableActivities;
+      const structure = stableActivities ? result.result.wbs_ids : result.result.wbs;
       document.getElementById("wbs-packages").value = structure.packages.map(item => `${item.code} | ${item.parent} | ${item.title}`).join("\n");
       document.getElementById("wbs-links").value = structure.links.map(item => `${item.activity} | ${item.package}`).join("\n");
       document.getElementById("wbs-packages").disabled = false; document.getElementById("wbs-links").disabled = false;
       const tree = []; const seen = new Set();
-      function visit(parent, depth) { if (depth > 100) return; for (const item of structure.packages.filter(entry => entry.parent === parent && !seen.has(entry.code))) { seen.add(item.code); tree.push(`${"  ".repeat(depth)}${item.code}: ${item.title}`); for (const link of structure.links.filter(entry => entry.package === item.code)) tree.push(`${"  ".repeat(depth + 1)}Activity: ${link.activity}`); visit(item.code, depth + 1); } }
+      function visit(parent, depth) { if (depth > 100) return; for (const item of structure.packages.filter(entry => entry.parent === parent && !seen.has(entry.code))) { seen.add(item.code); tree.push(`${"  ".repeat(depth)}${item.code}: ${item.title}`); for (const link of structure.links.filter(entry => entry.package === item.code)) { const found = stableActivities && result.result.activity_records.find(entry => entry.id === link.activity); tree.push(`${"  ".repeat(depth + 1)}Activity: ${found ? found.title : link.activity}`); } visit(item.code, depth + 1); } }
       visit("", 0); document.getElementById("wbs-view").textContent = tree.join("\n") || "No packages.";
       document.getElementById("legacy-records").textContent = JSON.stringify(result.result.legacy, null, 2);
       projectId = result.result.project_id; projectRevision = result.result.revision;
       projectReady = true;
+      dirty = false;
       status.textContent = "Project " + operation + " completed.";
     } catch (error) { if (currentFolder === folderGeneration) status.textContent = String(error); }
   });
@@ -141,6 +154,7 @@ document.getElementById("assistant-apply").addEventListener("click", async () =>
       clearProposal(); assistantStatus.textContent = "Project changed; reopen it and request a new proposal."; return;
     }
     document.getElementById("objective").value = proposal.objective;
+    dirty = true;
     clearProposal();
     assistantStatus.textContent = "Proposal applied to form only; save to persist.";
   } catch (_) { clearProposal(); assistantStatus.textContent = "Could not verify project revision; proposal not applied."; }
