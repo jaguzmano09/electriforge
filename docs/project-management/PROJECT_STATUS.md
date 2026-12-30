@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Bounded synthetic PV AC balance — 2026-12-30
+
+The founder authorized a narrow scientific increment using supplied synthetic AC demand and generation. An experimental Python calculation and predefined analytical cases have been added; this is not connected to the desktop or persistent project state. Linux CPython 3.12.16 isolated standard-library unittest execution passed four tests and compileall passed. Full locked pytest/Ruff/mypy, Windows and desktop tests remain pending. See [specification](evidence/PV_BALANCE_SPEC_001.md) and [evaluation](evidence/PV_BALANCE_EVALUATION_001.md). M1-R2 is unaccepted; general M2/M3 remain gated. No real project data, model, provider, service or expenditure. I-012 and backup/filesystem restrictions remain open.
+
 ## Experimental critical-path calculation — 2026-12-30
 
 CR-061 adds a founder-authorized, synthetic-only, deterministic elapsed-time critical-path calculation over stable activities and finish-to-start links. Unknown durations block calculation; no dates, calendars or resources are inferred. Windows x64 verification passed 40 Python tests, six Rust tests, preregistered hand-derived cases, 1,024 enumerated small graph cases, and normal Tauri/assistant regressions. See `evidence/M1_R2_CRITICAL_PATH_SPEC_001.md` and `evidence/M1_R2_CRITICAL_PATH_EVALUATION_001.md`. I-012, backup/filesystem limits, real-data restrictions and M1-R2 acceptance remain open. USD 0.

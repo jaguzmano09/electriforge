@@ -1,5 +1,7 @@
 # Photovoltaic Engineering — First Specialization
 
+> **Bounded increment, 2026-12-30:** The founder authorized an experimental synthetic-only AC energy balance using supplied demand and generation. Its [specification](../project-management/evidence/PV_BALANCE_SPEC_001.md) and [evaluation](../project-management/evidence/PV_BALANCE_EVALUATION_001.md) state the evidence and limits. This standalone code does not model PV yield or authorize real projects, general M2/M3 scope, or milestone acceptance. Earlier statements below about all implementation awaiting M3 are superseded only for this narrowly scoped experiment.
+
 **Approved:** photovoltaic engineering is ElectriForge's first specialization (DC-002, DT-003).
 **Approved initial project direction (DI-007):** integrated grid-connected photovoltaic energy assessment without storage. The rooftop/commercial-industrial user segment is not specified. Exact metering boundary, input format, model level, jurisdictional claims and acceptance criteria still require design/review; implementation is not authorized before M3 approval.
 

@@ -1,8 +1,8 @@
 # Technical Architecture Proposal
 
-> **Current architectural authority:** [EF-AB-002 master desktop baseline](architecture/DESKTOP_BASELINE.md), approved conceptually 2026-12-19. The original component proposal below is retained where compatible. Desktop presentation, native filesystem-first project workspace, asynchronous transport-independent boundary, early reviewed AI, open extensions and modular distribution supersede historical browser-first targets. Tauri/Electron selection is pending experiment. Existing implementation remains M1-R1; no new runtime capability is implied.
+> **Current architectural authority:** [EF-AB-002 master desktop baseline](architecture/DESKTOP_BASELINE.md), approved conceptually 2026-12-19. The original component proposal below is retained where compatible. Desktop presentation, native filesystem-first project workspace, asynchronous transport-independent boundary, early reviewed AI, open extensions and modular distribution supersede historical browser-first targets. Tauri was selected for the initial experimental desktop workflow. Desktop project and management features are implemented experimentally; the assistant remains synthetic. A bounded synthetic AC PV balance is authorized separately. See the current project status for evidence and limitations.
 
-**Status:** proposed technical design under the approved DT-001–DT-010 baseline. No stack or implementation is approved. This document refines conceptual responsibilities; it does not authorize application code.
+**Status:** architecture direction under EF-AB-002, with Tauri selected for an experimental desktop increment and Python-first core. Specific implementation evidence and outstanding scope are recorded in project status; proposed future capabilities are not automatically implemented.
 
 ## Design constraints
 

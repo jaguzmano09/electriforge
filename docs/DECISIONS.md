@@ -2,6 +2,10 @@
 
 This register distinguishes founder-approved decisions from historical decisions, proposals, and unresolved questions. DT-001–DT-010 and DI-001–DI-012 were explicitly approved by the founder on 2026-12-08. M0 was accepted on 2026-12-10. M1 was separately authorized on Windows with USD 0 on 2026-12-10; M2–M7 remain unauthorized. The subsequent founder-approved direction is recorded in the EF-AB-002 section below, which supersedes the historic local-browser presentation target and revises M1 sequencing. An approved direction does not automatically approve an unreviewed package, version, model, service, implementation detail, or spend.
 
+## Bounded synthetic PV balance authorization — 2026-12-30
+
+The founder authorized one synthetic, deterministic PV AC energy-balance increment using supplied demand and generation and asked for outdated entry documentation to be updated. Scope, reference cases and limits are in [PV_BALANCE_SPEC_001](project-management/evidence/PV_BALANCE_SPEC_001.md). This is a narrowly scoped exception, not blanket authorization or acceptance of M2 or M3, nor a permit for real project data. Record results and remaining checks separately.
+
 ## EF-AB-002 — approved later decisions (2026-12-19)
 
 These 43 post-DT/DI decisions, together with the 22 original decisions, account for 65 numbered approvals. The option letters are the founder's recorded selections. Descriptions are English semantic summaries of the approved direction, not verbatim transcripts. Additional unnumbered strategic choices (desktop application, full project-management rubrics and integrated methodology) are reflected in the baseline. PP-006 is not approved; no weekly capacity, calendar target or cash increase has been established. The founder directed the project to stop conceptual analysis and transition to implementation on 2026-12-19. Work is incremental and acceptance gates still apply.
