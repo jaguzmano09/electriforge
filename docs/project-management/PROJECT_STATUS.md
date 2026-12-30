@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Experimental WBS dictionary — 2026-12-30
+
+CR-059 adds optional user-entered package descriptions, expected deliverables, responsibilities, acceptance criteria and statuses with revision-checked project-local persistence. Existing packages and activity associations are preserved; older revision-aware clients cannot orphan dictionary entries. Windows x64 synthetic checks passed: 28 Python tests, six Rust tests, normal Tauri two-project close/restart and dictionary edit, assistant regressions, Ruff and mypy. See `evidence/M1_R2_WBS_DICTIONARY_001.md`. I-012, filesystem and backup limitations, real-data restrictions and M1-R2 founder acceptance remain open. USD 0.
+
 ## Stable desktop activity identity — 2026-12-30
 
 CR-058 adds explicit revision-checked migration of unambiguous desktop activity/WBS links to project-local IDs, rename-safe links, and preservation of ambiguous records for review. On Windows x64, 26 Python tests, six Rust tests, the normal Tauri native-dialog/two-project/reopen/migration probe, the assistant probe, Node doubles, Ruff and mypy passed; see `evidence/M1_R2_ACTIVITY_IDENTITY_001.md` for methods and limits. Historical browser records remain separate. I-012, backup and filesystem limits, real-data restrictions and M1-R2 acceptance remain open. USD 0.

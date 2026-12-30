@@ -54,3 +54,7 @@ Start M1-R2.1 review, then the equal Tauri/Electron experiment (M1-R2.2). Respec
 ## Desktop activity identity handoff
 
 CR-058 adds explicit, revision-checked migration of uniquely resolvable desktop activity/WBS links to project-local IDs; see `project-management/evidence/M1_R2_ACTIVITY_IDENTITY_001.md`. Preserve ambiguous legacy data for review, historical browser records separately, and reject stale saves. Project revision is not immutable history. I-012, backup/filesystem limitations and synthetic-only restrictions remain open.
+
+## Desktop WBS dictionary handoff
+
+CR-059 adds an optional per-package dictionary, saved transactionally with the project revision. Package codes connect dictionary records to the hierarchy; preserve old-client data and reject orphaning edits. See `project-management/evidence/M1_R2_WBS_DICTIONARY_001.md`. I-012 and synthetic-only, backup and filesystem limits remain open.

@@ -123,3 +123,7 @@ The creation adapter now reports an explicit interrupted-creation message after 
 ## Experimental activity identity migration
 
 Open a synthetic folder project and save or discard form edits before selecting **Migrate saved activities to stable IDs**. Migration is revision checked and stops for ambiguous or invalid legacy links without choosing a match. The original WBS document is retained. After migration use `id | title` for activities, `new | title` to add one (save to obtain its ID), and `id | package code` for WBS links. Remove links when deleting a linked activity. An old revision-aware client cannot alter migrated activities or WBS silently. Read `../docs/project-management/evidence/M1_R2_ACTIVITY_IDENTITY_001.md` for compatibility, backup guidance and limitations. Use synthetic projects only; I-012 and filesystem/backup risks remain open.
+
+## Experimental WBS dictionary
+
+For a synthetic project, define package codes and titles in the existing WBS editor. Add an optional dictionary line as `code | description | expected deliverable | responsible person or role | acceptance criteria | status`; leave unknown fields empty. Status is blank, `open`, `in_progress`, or `closed`, chosen by the user. Save the project to persist it. Remove or update the dictionary entry in the same save before removing or changing its package code. Older clients preserve entries and cannot orphan them. See `../docs/project-management/evidence/M1_R2_WBS_DICTIONARY_001.md` for evidence and limits.

@@ -34,12 +34,12 @@ document.getElementById("assistant-enable").addEventListener("change", (event) =
   if (!event.target.checked) document.getElementById("assistant-context").value = "";
   assistantStatus.textContent = "";
 });
-for (const name of [...names, ...managementNames, ...registerNames, "wbs-packages", "wbs-links", "assistant-context", "assistant-timeout"]) {
+for (const name of [...names, ...managementNames, ...registerNames, "wbs-packages", "wbs-links", "wbs-dictionary", "assistant-context", "assistant-timeout"]) {
   document.getElementById(name).addEventListener("input", () => { clearProposal(); if (!["assistant-context", "assistant-timeout"].includes(name)) dirty = true; });
 }
 document.getElementById("choose").addEventListener("click", async () => {
   projectReady = false; projectId = null; projectRevision = null; stableActivities = false; dirty = false; document.getElementById("migrate-activities").disabled = true; folderGeneration++; clearProposal(); document.getElementById("assistant-context").value = ""; assistantStatus.textContent = "";
-  for (const name of [...managementNames, ...registerNames, "wbs-packages", "wbs-links"]) { document.getElementById(name).value = ""; document.getElementById(name).disabled = true; }
+  for (const name of [...managementNames, ...registerNames, "wbs-packages", "wbs-links", "wbs-dictionary"]) { document.getElementById(name).value = ""; document.getElementById(name).disabled = true; }
   document.getElementById("wbs-view").textContent = "No packages.";
   document.getElementById("legacy-records").textContent = "Open a project to review historical activities and inputs.";
   try { const folder = await invoke("choose_folder"); document.getElementById("folder").textContent = folder || "No folder selected."; for (const name of names) document.getElementById(name).value = ""; status.textContent = ""; }
@@ -72,9 +72,10 @@ for (const operation of ["create", "open", "save", "recover", "migrate_activity_
     const register = Object.fromEntries(registerNames.map(name => [name, document.getElementById(name).value.split(/\r?\n/).map(item => item.trim()).filter(Boolean).map(item => { const split = item.indexOf("|"); return {status: split < 0 ? "" : item.slice(0, split).trim(), description: split < 0 ? item : item.slice(split + 1).trim()}; })]));
     const lines = name => document.getElementById(name).value.split(/\r?\n/).map(item => item.trim()).filter(Boolean);
     const wbs = {packages: lines("wbs-packages").map(line => { const parts = line.split("|"); return {code: (parts[0] || "").trim(), parent: (parts[1] || "").trim(), title: parts.length === 3 ? parts[2].trim() : ""}; }), links: lines("wbs-links").map(line => { const parts = line.split("|"); return {activity: (parts[0] || "").trim(), package: parts.length === 2 ? parts[1].trim() : ""}; })};
+    const wbsDictionary = lines("wbs-dictionary").map(line => { const parts = line.split("|").map(part => part.trim()); const [code, description, deliverable, responsible, acceptance, state] = parts; return {code: code || "", description: description || "", deliverable: deliverable || "", responsible: responsible || "", acceptance: acceptance || "", status: parts.length === 6 ? state : "invalid"}; });
     status.textContent = "Working...";
     try {
-      const result = await invoke("project_request", {operation, project, management, register, wbs: stableActivities ? null : wbs, activityRecords, wbsIds: stableActivities && operation === "save" ? wbs : null, expectedRevision: projectRevision, expectedProjectId: projectId});
+      const result = await invoke("project_request", {operation, project, management, register, wbsDictionary: operation === "save" ? wbsDictionary : null, wbs: stableActivities ? null : wbs, activityRecords, wbsIds: stableActivities && operation === "save" ? wbs : null, expectedRevision: projectRevision, expectedProjectId: projectId});
       if (currentFolder !== folderGeneration) return;
       if (!result.ok) { status.textContent = result.error; return; }
       for (const name of names) document.getElementById(name).value = result.result.project[name];
@@ -88,6 +89,8 @@ for (const operation of ["create", "open", "save", "recover", "migrate_activity_
       document.getElementById("wbs-packages").value = structure.packages.map(item => `${item.code} | ${item.parent} | ${item.title}`).join("\n");
       document.getElementById("wbs-links").value = structure.links.map(item => `${item.activity} | ${item.package}`).join("\n");
       document.getElementById("wbs-packages").disabled = false; document.getElementById("wbs-links").disabled = false;
+      document.getElementById("wbs-dictionary").value = (result.result.wbs_dictionary || []).map(item => `${item.code} | ${item.description} | ${item.deliverable} | ${item.responsible} | ${item.acceptance} | ${item.status}`).join("\n");
+      document.getElementById("wbs-dictionary").disabled = false;
       const tree = []; const seen = new Set();
       function visit(parent, depth) { if (depth > 100) return; for (const item of structure.packages.filter(entry => entry.parent === parent && !seen.has(entry.code))) { seen.add(item.code); tree.push(`${"  ".repeat(depth)}${item.code}: ${item.title}`); for (const link of structure.links.filter(entry => entry.package === item.code)) { const found = stableActivities && result.result.activity_records.find(entry => entry.id === link.activity); tree.push(`${"  ".repeat(depth + 1)}Activity: ${found ? found.title : link.activity}`); } visit(item.code, depth + 1); } }
       visit("", 0); document.getElementById("wbs-view").textContent = tree.join("\n") || "No packages.";

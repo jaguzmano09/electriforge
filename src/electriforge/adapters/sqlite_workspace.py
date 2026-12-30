@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, cast
 from uuid import uuid4
 
-from electriforge.domain.wbs import validate_stable_wbs, validate_wbs
+from electriforge.domain.wbs import validate_dictionary, validate_stable_wbs, validate_wbs
 from electriforge.domain.workspace import Project
 
 
@@ -120,6 +120,10 @@ class WorkspaceStore:
                     project_id TEXT PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
                     document TEXT NOT NULL, legacy_document TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS desktop_wbs_dictionary (
+                    project_id TEXT PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
+                    document TEXT NOT NULL
+                );
                 """
             )
 
@@ -162,6 +166,9 @@ class WorkspaceStore:
                 "SELECT activity_id,content FROM desktop_activity_identity WHERE project_id=? ORDER BY position",
                 (project_id,),
             ).fetchall()
+            dictionary = db.execute(
+                "SELECT document FROM desktop_wbs_dictionary WHERE project_id=?", (project_id,)
+            ).fetchone()
         management: dict[str, list[str]] = {"activities": [], "assumptions": [], "pending": []}
         for item in items:
             management[item["kind"]].append(item["content"])
@@ -186,6 +193,7 @@ class WorkspaceStore:
             if stable
             else None,
             "wbs_ids": json.loads(stable["document"]) if stable else None,
+            "wbs_dictionary": json.loads(dictionary["document"]) if dictionary else [],
             "legacy": {
                 "activities": [dict(item) for item in activities],
                 "inputs": [dict(item) for item in inputs],
@@ -256,6 +264,7 @@ class WorkspaceStore:
         wbs: dict[str, object] | None = None,
         activity_records: list[dict[str, str]] | None = None,
         wbs_ids: dict[str, object] | None = None,
+        wbs_dictionary: list[dict[str, str]] | None = None,
     ) -> None:
         project.validate()
         if type(revision) is not int or revision < 1:
@@ -360,6 +369,23 @@ class WorkspaceStore:
                 ).fetchone()
                 if existing:
                     validate_wbs(json.loads(existing["document"]), management["activities"])
+            existing_dictionary = db.execute(
+                "SELECT document FROM desktop_wbs_dictionary WHERE project_id=?", (project_id,)
+            ).fetchone()
+            current_wbs = wbs_ids if activity_records is not None else wbs
+            if current_wbs is None:
+                stored_wbs = db.execute(
+                    "SELECT document FROM desktop_wbs WHERE project_id=?", (project_id,)
+                ).fetchone()
+                current_wbs = json.loads(stored_wbs["document"]) if stored_wbs else {"packages": []}
+            packages = cast(list[dict[str, str]], current_wbs["packages"])
+            codes = {item["code"] for item in packages}
+            dictionary_entries = (
+                wbs_dictionary
+                if wbs_dictionary is not None
+                else (json.loads(existing_dictionary["document"]) if existing_dictionary else [])
+            )
+            validate_dictionary(dictionary_entries, codes)
             changed = db.execute(
                 "UPDATE projects SET title=?,objective=?,scope=?,exclusions=?,revision=revision+1,"
                 "updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND revision=?",
@@ -394,6 +420,11 @@ class WorkspaceStore:
                 db.execute(
                     "INSERT INTO desktop_wbs(project_id,document) VALUES(?,?) ON CONFLICT(project_id) DO UPDATE SET document=excluded.document",
                     (project_id, json.dumps(wbs)),
+                )
+            if wbs_dictionary is not None:
+                db.execute(
+                    "INSERT INTO desktop_wbs_dictionary(project_id,document) VALUES(?,?) ON CONFLICT(project_id) DO UPDATE SET document=excluded.document",
+                    (project_id, json.dumps(wbs_dictionary)),
                 )
             if activity_records is not None:
                 db.execute(

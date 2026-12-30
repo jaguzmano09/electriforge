@@ -65,3 +65,27 @@ def validate_wbs(value: Any, activities: list[str]) -> None:
 def validate_stable_wbs(value: Any, ids: list[str]) -> None:
     """Reuse hierarchy rules with activity IDs as unambiguous link keys."""
     validate_wbs(value, ids)
+
+
+def validate_dictionary(value: Any, codes: set[str]) -> None:
+    """Validate optional dictionary records against the saved package codes."""
+    if not isinstance(value, list) or len(value) > 100:
+        raise ValueError("Invalid WBS dictionary.")
+    seen: set[str] = set()
+    fields = {"code", "description", "deliverable", "responsible", "acceptance", "status"}
+    for entry in value:
+        if not isinstance(entry, dict) or set(entry) != fields:
+            raise ValueError("Invalid WBS dictionary entry.")
+        if any(
+            not isinstance(entry[field], str)
+            or len(entry[field]) > 500
+            or any(c in entry[field] for c in "|\r\n")
+            for field in fields
+        ):
+            raise ValueError("Invalid WBS dictionary text.")
+        code = entry["code"]
+        if code not in codes or code in seen:
+            raise ValueError("Dictionary code must identify one existing package.")
+        if entry["status"] not in ("", "open", "in_progress", "closed"):
+            raise ValueError("Invalid WBS dictionary status.")
+        seen.add(code)

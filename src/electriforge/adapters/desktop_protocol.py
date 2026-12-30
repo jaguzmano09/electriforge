@@ -140,12 +140,14 @@ def handle_request(request: Any) -> dict[str, object]:
             wbs = request.get("wbs")
             activity_records = request.get("activity_records")
             wbs_ids = request.get("wbs_ids")
+            wbs_dictionary = request.get("wbs_dictionary")
             if (
                 records is None
                 and register is None
                 and wbs is None
                 and activity_records is None
                 and wbs_ids is None
+                and wbs_dictionary is None
             ):
                 if not WorkspaceStore(path).update_project_if_revision(
                     project_id, project, revision
@@ -158,6 +160,7 @@ def handle_request(request: Any) -> dict[str, object]:
                     or (wbs is not None and not isinstance(wbs, dict))
                     or (activity_records is not None and not isinstance(activity_records, list))
                     or (wbs_ids is not None and not isinstance(wbs_ids, dict))
+                    or (wbs_dictionary is not None and not isinstance(wbs_dictionary, list))
                 ):
                     raise ValueError("Invalid management records or register.")
                 WorkspaceStore(path).save_desktop_snapshot(
@@ -169,6 +172,7 @@ def handle_request(request: Any) -> dict[str, object]:
                     cast(dict[str, object] | None, wbs),
                     cast(list[dict[str, str]] | None, activity_records),
                     cast(dict[str, object] | None, wbs_ids),
+                    cast(list[dict[str, str]] | None, wbs_dictionary),
                 )
     elif operation == "recover":
         project_id, project = recover_interrupted_creation(path)

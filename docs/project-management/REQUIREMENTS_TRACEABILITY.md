@@ -81,3 +81,5 @@ Traceability is maintained by stable IDs; this table points to authoritative rec
 M1 evidence is limited to Windows x64 CPython 3.14.3 and the specific workflow in `M1_ACCEPTANCE.md`. It does not establish Linux/macOS execution, project revision history, application security, accessibility conformance, engineering correctness or production readiness.
 
 CR-058 extends DT-005/DI-005 revision-checked project records and DI-012 project-management foundation with project-local activity identities and reviewed migration of legacy WBS references. See `evidence/M1_R2_ACTIVITY_IDENTITY_001.md` for synthetic tests and remaining limits. WBS dictionary, schedule, resources, budget and immutable history remain future work.
+
+CR-059 extends DT-005/DI-005 and DI-012 project-management records with a revision-checked, optional WBS dictionary. Package hierarchy and activity identity remain authoritative; schedule, resources, budget and reporting remain future work. See `evidence/M1_R2_WBS_DICTIONARY_001.md` for tests and limitations.

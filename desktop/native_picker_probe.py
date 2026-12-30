@@ -203,6 +203,9 @@ def main() -> None:
                             f"1 | | Project {index}\n1.1 | 1 | Deliverable {index}"
                         )
                         page.locator("#wbs-links").fill(f"Edited activity {index} | 1.1")
+                        page.locator("#wbs-dictionary").fill(
+                            f"1.1 | Description {index} | Deliverable {index} | Role {index} | Review {index} | open"
+                        )
                         page.locator("#save").click()
                         expect(page.locator("#status")).to_have_text(
                             "Project save completed.", timeout=20000
@@ -236,6 +239,7 @@ def main() -> None:
                             "risks": f"closed | Risk {index}",
                             "wbs-packages": f"1 |  | Project {index}\n1.1 | 1 | Deliverable {index}",
                             "wbs-links": f"Edited activity {index} | 1.1",
+                            "wbs-dictionary": f"1.1 | Description {index} | Deliverable {index} | Role {index} | Review {index} | open",
                         }.items():
                             expect(page.locator(f"#{field}")).to_have_value(value)
                         expect(page.locator("#wbs-view")).to_contain_text(
@@ -251,8 +255,14 @@ def main() -> None:
                         activity_id = page.locator("#activities").input_value().split(" | ")[0]
                         assert len(activity_id) == 32
                         expect(page.locator("#wbs-links")).to_have_value(f"{activity_id} | 1.1")
+                        expect(page.locator("#wbs-dictionary")).to_have_value(
+                            f"1.1 | Description {index} | Deliverable {index} | Role {index} | Review {index} | open"
+                        )
                         page.locator("#activities").fill(
                             f"{activity_id} | Renamed activity {index}\nnew | Added activity {index}"
+                        )
+                        page.locator("#wbs-dictionary").fill(
+                            f"1.1 | Updated {index} | Deliverable {index} | Role {index} | Review {index} | in_progress"
                         )
                         page.locator("#save").click()
                         expect(page.locator("#status")).to_have_text(
@@ -268,6 +278,9 @@ def main() -> None:
                         assert activity_lines[1].endswith(f" | Added activity {index}")
                         expect(page.locator("#wbs-view")).to_contain_text(
                             f"Activity: Renamed activity {index}"
+                        )
+                        expect(page.locator("#wbs-dictionary")).to_have_value(
+                            f"1.1 | Updated {index} | Deliverable {index} | Role {index} | Review {index} | in_progress"
                         )
                 if run == 1:
                     select_native(page, proc.pid, browser_folder)
