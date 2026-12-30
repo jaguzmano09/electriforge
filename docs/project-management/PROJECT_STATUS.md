@@ -1,5 +1,9 @@
 # Project Status Report
 
+## Experimental activity dependencies — 2026-12-30
+
+CR-060 adds optional unit-bearing duration estimates and predecessor links using stable activity IDs, with a reviewable topological order and revision-checked persistence. Unknown durations remain null; cycles and missing IDs are rejected. Windows x64 synthetic tests passed: 30 Python tests, six Rust tests, normal Tauri two-project restart and cycle rejection, assistant regressions, Ruff and mypy. See `evidence/M1_R2_ACTIVITY_DEPENDENCIES_001.md`. No schedule or critical path is calculated. I-012, backup/filesystem limits, real-data restrictions and M1-R2 acceptance remain open. USD 0.
+
 ## Experimental WBS dictionary — 2026-12-30
 
 CR-059 adds optional user-entered package descriptions, expected deliverables, responsibilities, acceptance criteria and statuses with revision-checked project-local persistence. Existing packages and activity associations are preserved; older revision-aware clients cannot orphan dictionary entries. Windows x64 synthetic checks passed: 28 Python tests, six Rust tests, normal Tauri two-project close/restart and dictionary edit, assistant regressions, Ruff and mypy. See `evidence/M1_R2_WBS_DICTIONARY_001.md`. I-012, filesystem and backup limitations, real-data restrictions and M1-R2 founder acceptance remain open. USD 0.

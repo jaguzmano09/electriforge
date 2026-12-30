@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, cast
 from uuid import uuid4
 
+from electriforge.domain.activity_dependencies import dependency_order
 from electriforge.domain.wbs import validate_dictionary, validate_stable_wbs, validate_wbs
 from electriforge.domain.workspace import Project
 
@@ -124,6 +125,10 @@ class WorkspaceStore:
                     project_id TEXT PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
                     document TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS desktop_activity_dependencies (
+                    project_id TEXT PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
+                    document TEXT NOT NULL
+                );
                 """
             )
 
@@ -169,6 +174,16 @@ class WorkspaceStore:
             dictionary = db.execute(
                 "SELECT document FROM desktop_wbs_dictionary WHERE project_id=?", (project_id,)
             ).fetchone()
+            dependency_row = db.execute(
+                "SELECT document FROM desktop_activity_dependencies WHERE project_id=?",
+                (project_id,),
+            ).fetchone()
+        dependencies = (
+            json.loads(dependency_row["document"])
+            if dependency_row
+            else {"durations": [], "edges": []}
+        )
+        order = dependency_order(dependencies, [item["activity_id"] for item in identities])
         management: dict[str, list[str]] = {"activities": [], "assumptions": [], "pending": []}
         for item in items:
             management[item["kind"]].append(item["content"])
@@ -194,6 +209,8 @@ class WorkspaceStore:
             else None,
             "wbs_ids": json.loads(stable["document"]) if stable else None,
             "wbs_dictionary": json.loads(dictionary["document"]) if dictionary else [],
+            "activity_dependencies": dependencies,
+            "dependency_order": order,
             "legacy": {
                 "activities": [dict(item) for item in activities],
                 "inputs": [dict(item) for item in inputs],
@@ -265,6 +282,7 @@ class WorkspaceStore:
         activity_records: list[dict[str, str]] | None = None,
         wbs_ids: dict[str, object] | None = None,
         wbs_dictionary: list[dict[str, str]] | None = None,
+        activity_dependencies: dict[str, object] | None = None,
     ) -> None:
         project.validate()
         if type(revision) is not int or revision < 1:
@@ -386,6 +404,30 @@ class WorkspaceStore:
                 else (json.loads(existing_dictionary["document"]) if existing_dictionary else [])
             )
             validate_dictionary(dictionary_entries, codes)
+            existing_dependencies = db.execute(
+                "SELECT document FROM desktop_activity_dependencies WHERE project_id=?",
+                (project_id,),
+            ).fetchone()
+            dependency_data = (
+                activity_dependencies
+                if activity_dependencies is not None
+                else (
+                    json.loads(existing_dependencies["document"])
+                    if existing_dependencies
+                    else {"durations": [], "edges": []}
+                )
+            )
+            if activity_records is not None:
+                dependency_ids = [item["id"] for item in activity_records]
+            else:
+                dependency_ids = [
+                    item["activity_id"]
+                    for item in db.execute(
+                        "SELECT activity_id FROM desktop_activity_identity WHERE project_id=? ORDER BY position",
+                        (project_id,),
+                    ).fetchall()
+                ]
+            dependency_order(dependency_data, dependency_ids)
             changed = db.execute(
                 "UPDATE projects SET title=?,objective=?,scope=?,exclusions=?,revision=revision+1,"
                 "updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND revision=?",
@@ -425,6 +467,11 @@ class WorkspaceStore:
                 db.execute(
                     "INSERT INTO desktop_wbs_dictionary(project_id,document) VALUES(?,?) ON CONFLICT(project_id) DO UPDATE SET document=excluded.document",
                     (project_id, json.dumps(wbs_dictionary)),
+                )
+            if activity_dependencies is not None:
+                db.execute(
+                    "INSERT INTO desktop_activity_dependencies(project_id,document) VALUES(?,?) ON CONFLICT(project_id) DO UPDATE SET document=excluded.document",
+                    (project_id, json.dumps(activity_dependencies)),
                 )
             if activity_records is not None:
                 db.execute(

@@ -110,8 +110,9 @@ def main() -> None:
         )
     env = os.environ.copy()
     executable = LOCAL / "tauri-target/release/electriforge-workspace-experiment.exe"
+    saved_ids: dict[int, tuple[str, str]] = {}
     with sync_playwright() as playwright:
-        for run in (1, 2):
+        for run in (1, 2, 3):
             with socket.socket() as probe:
                 probe.bind(("127.0.0.1", 0))
                 port = probe.getsockname()[1]
@@ -221,7 +222,7 @@ def main() -> None:
                         expect(page.locator("#status")).to_contain_text(
                             "Invalid project register", timeout=20000
                         )
-                    else:
+                    elif run == 2:
                         page.locator("#open").click()
                         expect(page.locator("#status")).to_have_text(
                             "Project open completed.", timeout=20000
@@ -276,9 +277,48 @@ def main() -> None:
                         assert activity_lines[0] == f"{activity_id} | Renamed activity {index}"
                         assert len(activity_lines[1].split(" | ")[0]) == 32
                         assert activity_lines[1].endswith(f" | Added activity {index}")
+                        second_id = activity_lines[1].split(" | ")[0]
+                        saved_ids[index] = (activity_id, second_id)
                         expect(page.locator("#wbs-view")).to_contain_text(
                             f"Activity: Renamed activity {index}"
                         )
+                        expect(page.locator("#wbs-dictionary")).to_have_value(
+                            f"1.1 | Updated {index} | Deliverable {index} | Role {index} | Review {index} | in_progress"
+                        )
+                        page.locator("#activity-durations").fill(
+                            f"{activity_id} |  | \n{second_id} | 1.5 | h"
+                        )
+                        page.locator("#activity-edges").fill(f"{second_id} | {activity_id}")
+                        page.locator("#save").click()
+                        expect(page.locator("#status")).to_have_text(
+                            "Project save completed.", timeout=20000
+                        )
+                        order = page.locator("#dependency-order").inner_text()
+                        assert order.index(second_id) < order.index(activity_id)
+                        page.locator("#activity-edges").fill(
+                            f"{second_id} | {activity_id}\n{activity_id} | {second_id}"
+                        )
+                        page.locator("#save").click()
+                        expect(page.locator("#status")).to_contain_text("cycle", timeout=20000)
+                        page.locator("#open").click()
+                        expect(page.locator("#status")).to_have_text(
+                            "Project open completed.", timeout=20000
+                        )
+                        expect(page.locator("#activity-edges")).to_have_value(
+                            f"{second_id} | {activity_id}"
+                        )
+                    else:
+                        page.locator("#open").click()
+                        expect(page.locator("#status")).to_have_text(
+                            "Project open completed.", timeout=20000
+                        )
+                        first, second = saved_ids[index]
+                        expect(page.locator("#activity-durations")).to_have_value(
+                            f"{first} |  | \n{second} | 1.5 | h"
+                        )
+                        expect(page.locator("#activity-edges")).to_have_value(f"{second} | {first}")
+                        order = page.locator("#dependency-order").inner_text()
+                        assert order.index(second) < order.index(first)
                         expect(page.locator("#wbs-dictionary")).to_have_value(
                             f"1.1 | Updated {index} | Deliverable {index} | Role {index} | Review {index} | in_progress"
                         )

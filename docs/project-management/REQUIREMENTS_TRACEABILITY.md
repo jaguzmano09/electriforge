@@ -83,3 +83,5 @@ M1 evidence is limited to Windows x64 CPython 3.14.3 and the specific workflow i
 CR-058 extends DT-005/DI-005 revision-checked project records and DI-012 project-management foundation with project-local activity identities and reviewed migration of legacy WBS references. See `evidence/M1_R2_ACTIVITY_IDENTITY_001.md` for synthetic tests and remaining limits. WBS dictionary, schedule, resources, budget and immutable history remain future work.
 
 CR-059 extends DT-005/DI-005 and DI-012 project-management records with a revision-checked, optional WBS dictionary. Package hierarchy and activity identity remain authoritative; schedule, resources, budget and reporting remain future work. See `evidence/M1_R2_WBS_DICTIONARY_001.md` for tests and limitations.
+
+CR-060 extends DT-005/DI-005 and DI-012 project-management records with revision-checked activity estimates and predecessor relationships. Validation and synthetic evidence are in `evidence/M1_R2_ACTIVITY_DEPENDENCIES_001.md`; a topological order is not a schedule or critical path.

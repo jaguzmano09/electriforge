@@ -58,3 +58,7 @@ CR-058 adds explicit, revision-checked migration of uniquely resolvable desktop 
 ## Desktop WBS dictionary handoff
 
 CR-059 adds an optional per-package dictionary, saved transactionally with the project revision. Package codes connect dictionary records to the hierarchy; preserve old-client data and reject orphaning edits. See `project-management/evidence/M1_R2_WBS_DICTIONARY_001.md`. I-012 and synthetic-only, backup and filesystem limits remain open.
+
+## Desktop activity dependency handoff
+
+CR-060 stores optional duration estimates and predecessor links using stable project-local activity IDs with revision checks. Preserve unknown values, older-client compatibility and graph validation. The displayed dependency order is not a schedule. See `project-management/evidence/M1_R2_ACTIVITY_DEPENDENCIES_001.md`. I-012 and synthetic-only, backup and filesystem limits remain open.

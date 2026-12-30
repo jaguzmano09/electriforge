@@ -127,3 +127,7 @@ Open a synthetic folder project and save or discard form edits before selecting 
 ## Experimental WBS dictionary
 
 For a synthetic project, define package codes and titles in the existing WBS editor. Add an optional dictionary line as `code | description | expected deliverable | responsible person or role | acceptance criteria | status`; leave unknown fields empty. Status is blank, `open`, `in_progress`, or `closed`, chosen by the user. Save the project to persist it. Remove or update the dictionary entry in the same save before removing or changing its package code. Older clients preserve entries and cannot orphan them. See `../docs/project-management/evidence/M1_R2_WBS_DICTIONARY_001.md` for evidence and limits.
+
+## Experimental activity dependencies
+
+For a synthetic project, migrate activities to stable IDs and save any new activities first. Enter duration lines as `activity ID | estimate | unit`, using `min`, `h`, or `day`; leave both estimate and unit empty for unknown. Enter dependency lines as `predecessor ID | successor ID`, save, and review the displayed valid ordering. Self-links, missing IDs and cycles are rejected. This is not a schedule or critical path. See `../docs/project-management/evidence/M1_R2_ACTIVITY_DEPENDENCIES_001.md` for compatibility and limits.
